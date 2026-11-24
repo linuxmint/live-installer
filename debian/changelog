@@ -1,3 +1,9 @@
+live-installer (2026.11.24) adrien; urgency=medium
+
+  * l10n: Update translations
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 24 Nov 2026 16:14:44 +0000
+
 live-installer (2026.11.18) adrien; urgency=medium
 
   * user page: Add a password visibility toggle
