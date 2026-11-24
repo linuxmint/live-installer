@@ -7,19 +7,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-11-09 19:08+0000\n"
-"PO-Revision-Date: 2026-11-15 08:57+0000\n"
+"POT-Creation-Date: 2026-11-18 15:13+0000\n"
+"PO-Revision-Date: 2026-11-20 15:37+0000\n"
 "Last-Translator: Alan Mortensen <oversaet@proton.me>\n"
 "Language-Team: Danish <da@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-16 11:51+0000\n"
-"X-Generator: Launchpad (build 72ba15af7e009b17d4aa1467977127ac8392a4de)\n"
+"X-Launchpad-Export-Date: 2026-11-24 11:51+0000\n"
+"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
 
 #: usr/lib/live-installer/dialogs.py:43 usr/lib/live-installer/dialogs.py:54
 #: usr/lib/live-installer/dialogs.py:59
-#: usr/lib/live-installer/partitioning.py:738
+#: usr/lib/live-installer/partitioning.py:753
 msgid "OK"
 msgstr "OK"
 
@@ -31,51 +31,51 @@ msgstr "Nej"
 msgid "Yes"
 msgstr "Ja"
 
-#: usr/lib/live-installer/installer.py:185
-#: usr/lib/live-installer/installer.py:377
+#: usr/lib/live-installer/installer.py:268
+#: usr/lib/live-installer/installer.py:462
 msgid "Adding new user to the system"
 msgstr "Tilføjer ny bruger til systemet"
 
-#: usr/lib/live-installer/installer.py:188
-#: usr/lib/live-installer/installer.py:641
+#: usr/lib/live-installer/installer.py:271
+#: usr/lib/live-installer/installer.py:750
 msgid "Setting hostname"
 msgstr "Sætter værtsnavn op"
 
-#: usr/lib/live-installer/installer.py:191
-#: usr/lib/live-installer/installer.py:644
+#: usr/lib/live-installer/installer.py:274
+#: usr/lib/live-installer/installer.py:753
 msgid "Setting locale"
 msgstr "Sætter regionsinformation op"
 
-#: usr/lib/live-installer/installer.py:194
-#: usr/lib/live-installer/installer.py:647
+#: usr/lib/live-installer/installer.py:277
+#: usr/lib/live-installer/installer.py:756
 msgid "Setting timezone"
 msgstr "Indstilling af tidszone"
 
-#: usr/lib/live-installer/installer.py:197
-#: usr/lib/live-installer/installer.py:650
+#: usr/lib/live-installer/installer.py:280
+#: usr/lib/live-installer/installer.py:759
 msgid "Localizing packages"
 msgstr "Lokalisering af pakker"
 
-#: usr/lib/live-installer/installer.py:200
-#: usr/lib/live-installer/installer.py:685
+#: usr/lib/live-installer/installer.py:283
+#: usr/lib/live-installer/installer.py:794
 msgid "Setting keyboard options"
 msgstr "Sætter tastaturindstillinger op"
 
-#: usr/lib/live-installer/installer.py:203
-#: usr/lib/live-installer/installer.py:756
+#: usr/lib/live-installer/installer.py:286
+#: usr/lib/live-installer/installer.py:867
 msgid "Cleaning APT"
 msgstr "Renser APT"
 
-#: usr/lib/live-installer/installer.py:208
+#: usr/lib/live-installer/installer.py:291
 msgid "Cleaning OEM configuration"
 msgstr "Rydder op i OEM-konfigurationen"
 
-#: usr/lib/live-installer/installer.py:216
-#: usr/lib/live-installer/installer.py:789 usr/lib/live-installer/main.py:1437
+#: usr/lib/live-installer/installer.py:301
+#: usr/lib/live-installer/installer.py:902 usr/lib/live-installer/main.py:1557
 msgid "Installation finished"
 msgstr "Installationen er fuldført"
 
-#: usr/lib/live-installer/installer.py:226
+#: usr/lib/live-installer/installer.py:311
 msgid ""
 "ERROR: You must first manually mount your target filesystem(s) at /target to "
 "do a custom install!"
@@ -83,37 +83,37 @@ msgstr ""
 "FEJL: Du skal første montere dine målfilsystemer på /mål for at lave en "
 "brugerdefineret installation!"
 
-#: usr/lib/live-installer/installer.py:242
+#: usr/lib/live-installer/installer.py:327
 msgid "Mounting partitions..."
 msgstr "Monterer partitioner …"
 
-#: usr/lib/live-installer/installer.py:246
+#: usr/lib/live-installer/installer.py:331
 msgid "Live medium not found!"
 msgstr "Livemediet blev ikke fundet!"
 
-#: usr/lib/live-installer/installer.py:298
+#: usr/lib/live-installer/installer.py:383
 msgid "Copying files..."
 msgstr "Kopierer filer …"
 
-#: usr/lib/live-installer/installer.py:303
+#: usr/lib/live-installer/installer.py:388
 msgid "Entering the system..."
 msgstr "Går ind i systemet …"
 
-#: usr/lib/live-installer/installer.py:358
+#: usr/lib/live-installer/installer.py:443
 msgid "Removing live configuration (packages)"
 msgstr "Fjerner live-opsætningen (pakker)"
 
-#: usr/lib/live-installer/installer.py:387
+#: usr/lib/live-installer/installer.py:472
 msgid "Writing filesystem mount information to /etc/fstab"
 msgstr "Skriver information om filsystemets montering i /etc/fstab"
 
-#: usr/lib/live-installer/installer.py:424
+#: usr/lib/live-installer/installer.py:509
 #, python-format
 msgid "Creating partitions on %s"
 msgstr "Opretter partitioner på %s"
 
-#: usr/lib/live-installer/installer.py:445
-#: usr/lib/live-installer/partitioning.py:559
+#: usr/lib/live-installer/installer.py:530
+#: usr/lib/live-installer/partitioning.py:574
 #, python-format
 msgid ""
 "The partition %s could not be formatted. The installation will stop. Restart "
@@ -122,24 +122,24 @@ msgstr ""
 "Partitionen %s kunne ikke formateres. Installationen vil standse. Genstart "
 "computeren og prøv igen."
 
-#: usr/lib/live-installer/installer.py:495
+#: usr/lib/live-installer/installer.py:580
 msgid "Formatting partitions..."
 msgstr "Formaterer partitioner …"
 
-#: usr/lib/live-installer/installer.py:521
+#: usr/lib/live-installer/installer.py:606
 #, python-format
 msgid "Mounting %(partition)s on %(mountpoint)s"
 msgstr "Monterer %(partition)s på %(mountpoint)s"
 
-#: usr/lib/live-installer/installer.py:656
+#: usr/lib/live-installer/installer.py:765
 msgid "Installing drivers"
 msgstr "Installerer drivere"
 
-#: usr/lib/live-installer/installer.py:714
+#: usr/lib/live-installer/installer.py:825
 msgid "Installing bootloader"
 msgstr "Installerer opstartsindlæser"
 
-#: usr/lib/live-installer/installer.py:727
+#: usr/lib/live-installer/installer.py:838
 msgid ""
 "WARNING: The grub bootloader was not configured properly! You need to "
 "configure it manually."
@@ -147,143 +147,156 @@ msgstr ""
 "ADVARSEL: Grub-opstartsindlæseren blev ikke konfigureret ordentligt! Du er "
 "nødt til at foretage konfigurationen manuelt."
 
-#: usr/lib/live-installer/installer.py:798
+#: usr/lib/live-installer/installer.py:911
 msgid "Configuring bootloader"
 msgstr "Konfigurerer opstartsindlæseren"
 
-#: usr/lib/live-installer/installer.py:807
+#: usr/lib/live-installer/installer.py:920
 msgid "Checking bootloader"
 msgstr "Tjekker opstartsindlæseren"
 
-#: usr/lib/live-installer/main.py:138 usr/lib/live-installer/main.py:377
-#: usr/lib/live-installer/main.py:417
+#: usr/lib/live-installer/main.py:182 usr/lib/live-installer/main.py:442
+#: usr/lib/live-installer/main.py:482
 msgid "Language"
 msgstr "Sprog"
 
-#: usr/lib/live-installer/main.py:258 usr/lib/live-installer/main.py:422
+#: usr/lib/live-installer/main.py:294 usr/lib/live-installer/main.py:619
+msgid "Show the password"
+msgstr "Vis adsgangskoden"
+
+#: usr/lib/live-installer/main.py:323 usr/lib/live-installer/main.py:489
 msgid "Layout"
 msgstr "Udseende"
 
-#: usr/lib/live-installer/main.py:265 usr/lib/live-installer/main.py:423
+#: usr/lib/live-installer/main.py:330 usr/lib/live-installer/main.py:490
 msgid "Variant"
 msgstr "Variant"
 
-#: usr/lib/live-installer/main.py:359 usr/lib/live-installer/main.py:1146
-#: usr/lib/live-installer/main.py:1159 usr/lib/live-installer/main.py:1226
-#: usr/lib/live-installer/main.py:1230 usr/lib/live-installer/main.py:1249
-#: usr/lib/live-installer/main.py:1252 usr/lib/live-installer/main.py:1259
-#: usr/lib/live-installer/main.py:1263 usr/lib/live-installer/main.py:1271
+#: usr/lib/live-installer/main.py:424 usr/lib/live-installer/main.py:1275
+#: usr/lib/live-installer/main.py:1288 usr/lib/live-installer/main.py:1346
+#: usr/lib/live-installer/main.py:1350 usr/lib/live-installer/main.py:1369
+#: usr/lib/live-installer/main.py:1372 usr/lib/live-installer/main.py:1379
+#: usr/lib/live-installer/main.py:1383 usr/lib/live-installer/main.py:1391
+#: usr/lib/live-installer/partitioning.py:356
 msgid "Installer"
 msgstr "Installationsprogram"
 
-#: usr/lib/live-installer/main.py:363
+#: usr/lib/live-installer/main.py:428
 msgid "Initial Setup"
 msgstr "Førstegangsopsætning"
 
-#: usr/lib/live-installer/main.py:377
+#: usr/lib/live-installer/main.py:442
 msgid "What language would you like to use?"
 msgstr "Hvilket sprog ønsker du at bruge?"
 
-#: usr/lib/live-installer/main.py:378
+#: usr/lib/live-installer/main.py:443
 msgid "Timezone"
 msgstr "Tidszone"
 
-#: usr/lib/live-installer/main.py:378
+#: usr/lib/live-installer/main.py:443
 msgid "Where are you?"
 msgstr "Hvor befinder du dig?"
 
-#: usr/lib/live-installer/main.py:379
+#: usr/lib/live-installer/main.py:444
 msgid "Keyboard layout"
 msgstr "Tastaturlayout"
 
-#: usr/lib/live-installer/main.py:379
+#: usr/lib/live-installer/main.py:444
 msgid "What is your keyboard layout?"
 msgstr "Hvad er dit tastaturlayout?"
 
-#: usr/lib/live-installer/main.py:380
+#: usr/lib/live-installer/main.py:445
 msgid "User account"
 msgstr "Brugerkonto"
 
-#: usr/lib/live-installer/main.py:380
+#: usr/lib/live-installer/main.py:445
 msgid "Who are you?"
 msgstr "Hvem er du?"
 
-#: usr/lib/live-installer/main.py:381
+#: usr/lib/live-installer/main.py:446
 msgid "Installation Type"
 msgstr "Installationstype"
 
-#: usr/lib/live-installer/main.py:381 usr/lib/live-installer/main.py:382
+#: usr/lib/live-installer/main.py:446 usr/lib/live-installer/main.py:447
 #, python-format
 msgid "Where do you want to install %s?"
 msgstr "Hvor vil du installere %s?"
 
-#: usr/lib/live-installer/main.py:382
+#: usr/lib/live-installer/main.py:447
 msgid "Partitioning"
 msgstr "Partitionering"
 
-#: usr/lib/live-installer/main.py:383
+#: usr/lib/live-installer/main.py:448
 msgid "Advanced options"
 msgstr "Avancerede indstillinger"
 
-#: usr/lib/live-installer/main.py:383
-msgid "Configure the boot menu"
-msgstr "Konfigurér opstartsmenuen"
+#: usr/lib/live-installer/main.py:448
+msgid "Anything else to set up?"
+msgstr "Er der andet, der skal indstilles?"
 
-#: usr/lib/live-installer/main.py:384
+#: usr/lib/live-installer/main.py:449
 msgid "Summary"
 msgstr "Oversigt"
 
-#: usr/lib/live-installer/main.py:384
+#: usr/lib/live-installer/main.py:449
 msgid "Check that everything is correct"
 msgstr "Kontrollér, at alt er rigtigt"
 
-#: usr/lib/live-installer/main.py:385
+#: usr/lib/live-installer/main.py:450
 msgid "Installing"
 msgstr "Installerer"
 
-#: usr/lib/live-installer/main.py:386 usr/lib/live-installer/main.py:464
-#: usr/share/live-installer/interface.ui:1462
+#: usr/lib/live-installer/main.py:451 usr/lib/live-installer/main.py:531
+#: usr/share/live-installer/interface.ui:1463
 msgid "Expert mode"
 msgstr "Eksperttilstand"
 
-#: usr/lib/live-installer/main.py:387 usr/lib/live-installer/main.py:1452
+#: usr/lib/live-installer/main.py:452 usr/lib/live-installer/main.py:1572
 msgid "Installation paused"
 msgstr "Installationen er sat på pause"
 
-#: usr/lib/live-installer/main.py:390
+#: usr/lib/live-installer/main.py:455
 msgid "Quit"
 msgstr "Afslut"
 
-#: usr/lib/live-installer/main.py:391
+#: usr/lib/live-installer/main.py:456
 msgid "Back"
 msgstr "Tilbage"
 
-#: usr/lib/live-installer/main.py:392 usr/lib/live-installer/main.py:1311
-#: usr/lib/live-installer/main.py:1447
+#: usr/lib/live-installer/main.py:457 usr/lib/live-installer/main.py:1431
+#: usr/lib/live-installer/main.py:1567
 msgid "Next"
 msgstr "Næste"
 
-#: usr/lib/live-installer/main.py:399
+#: usr/lib/live-installer/main.py:464
 msgid "Welcome to your new computer!"
 msgstr "Velkommen til din nye computer!"
 
-#: usr/lib/live-installer/main.py:400
+#: usr/lib/live-installer/main.py:465
 msgid "Start"
 msgstr "Start"
 
-#: usr/lib/live-installer/main.py:418 usr/share/live-installer/interface.ui:412
+#: usr/lib/live-installer/main.py:483 usr/share/live-installer/interface.ui:412
 msgid "Location"
 msgstr "Sted"
 
-#: usr/lib/live-installer/main.py:421 usr/share/live-installer/interface.ui:694
+#: usr/lib/live-installer/main.py:484 usr/share/live-installer/interface.ui:503
+msgid "Region"
+msgstr "Region"
+
+#: usr/lib/live-installer/main.py:485 usr/share/live-installer/interface.ui:544
+msgid "City"
+msgstr "By"
+
+#: usr/lib/live-installer/main.py:488 usr/share/live-installer/interface.ui:695
 msgid "Keyboard Model:"
 msgstr "Tastaturmodel:"
 
-#: usr/lib/live-installer/main.py:424 usr/share/live-installer/interface.ui:797
+#: usr/lib/live-installer/main.py:491 usr/share/live-installer/interface.ui:798
 msgid "Type here to test your keyboard layout"
 msgstr "Skriv her for at teste dit tastaturlayout"
 
-#: usr/lib/live-installer/main.py:426
+#: usr/lib/live-installer/main.py:493
 msgid ""
 "* Your username, your computer's name and your password should only contain "
 "Latin characters. In addition to your selected layout, English (US) is set "
@@ -293,85 +306,85 @@ msgstr ""
 "latinske bogstaver. Ud over det valgte layout er engelsk (US) sat som "
 "standard. Du kan skifte layout ved at trykke Super+mellemrum."
 
-#: usr/lib/live-installer/main.py:429 usr/share/live-installer/interface.ui:839
+#: usr/lib/live-installer/main.py:496 usr/share/live-installer/interface.ui:840
 msgid "Your name:"
 msgstr "Dit navn:"
 
-#: usr/lib/live-installer/main.py:430 usr/share/live-installer/interface.ui:882
+#: usr/lib/live-installer/main.py:497 usr/share/live-installer/interface.ui:883
 msgid "Your computer's name:"
 msgstr "Navnet på din computer:"
 
-#: usr/lib/live-installer/main.py:431 usr/share/live-installer/interface.ui:916
+#: usr/lib/live-installer/main.py:498 usr/share/live-installer/interface.ui:917
 msgid "The name it uses when it talks to other computers."
 msgstr "Navnet som bruges ved kommunikation med andre computere."
 
-#: usr/lib/live-installer/main.py:432 usr/share/live-installer/interface.ui:900
+#: usr/lib/live-installer/main.py:499 usr/share/live-installer/interface.ui:901
 msgid "Pick a username:"
 msgstr "Vælg et brugernavn:"
 
-#: usr/lib/live-installer/main.py:433 usr/share/live-installer/interface.ui:948
+#: usr/lib/live-installer/main.py:500 usr/share/live-installer/interface.ui:949
 msgid "Choose a password:"
 msgstr "Vælg en adgangskode:"
 
-#: usr/lib/live-installer/main.py:434 usr/share/live-installer/interface.ui:993
+#: usr/lib/live-installer/main.py:501 usr/share/live-installer/interface.ui:994
 msgid "Confirm your password:"
 msgstr "Bekræft din adgangskode:"
 
-#: usr/lib/live-installer/main.py:436
+#: usr/lib/live-installer/main.py:503
 msgid "Require my password to log in"
 msgstr "Kræv min adgangskode for at logge ind"
 
-#: usr/lib/live-installer/main.py:437
+#: usr/lib/live-installer/main.py:504
 msgid "Encrypt my home folder"
 msgstr "Kryptér min Hjem-mappe"
 
-#: usr/lib/live-installer/main.py:440
-#: usr/share/live-installer/interface.ui:1183
+#: usr/lib/live-installer/main.py:507
+#: usr/share/live-installer/interface.ui:1184
 msgid "Automated Installation"
 msgstr "Automatiseret installation"
 
-#: usr/lib/live-installer/main.py:441
+#: usr/lib/live-installer/main.py:508
 #, python-format
 msgid "Erase a disk and install %s on it."
 msgstr "Slet en disk og installér %s på den."
 
-#: usr/lib/live-installer/main.py:442
-#: usr/share/live-installer/interface.ui:1238
+#: usr/lib/live-installer/main.py:509
+#: usr/share/live-installer/interface.ui:1239
 msgid "Disk:"
 msgstr "Disk:"
 
-#: usr/lib/live-installer/main.py:443 usr/lib/live-installer/main.py:1377
-#: usr/share/live-installer/interface.ui:1288
+#: usr/lib/live-installer/main.py:510 usr/lib/live-installer/main.py:1497
+#: usr/share/live-installer/interface.ui:1289
 msgid "All data on the selected disk will be erased."
 msgstr "Alle data på den valgte disk vil blive slettet."
 
-#: usr/lib/live-installer/main.py:444
+#: usr/lib/live-installer/main.py:511
 msgid "Passphrase"
 msgstr "Adgangskode"
 
-#: usr/lib/live-installer/main.py:445
+#: usr/lib/live-installer/main.py:512
 msgid "Confirm passphrase"
 msgstr "Bekræft adgangskode"
 
-#: usr/lib/live-installer/main.py:446
-#: usr/share/live-installer/interface.ui:1347
+#: usr/lib/live-installer/main.py:513
+#: usr/share/live-installer/interface.ui:1348
 msgid "Manual Partitioning"
 msgstr "Manuel partitionering"
 
-#: usr/lib/live-installer/main.py:447
+#: usr/lib/live-installer/main.py:514
 #, python-format
 msgid "Manually create, resize or choose partitions for %s."
 msgstr "Opret, ændr størrelse på eller vælg partitioner manuelt for %s."
 
-#: usr/lib/live-installer/main.py:449
+#: usr/lib/live-installer/main.py:516
 msgid "Create a swapfile"
 msgstr "Opret en swapfil"
 
-#: usr/lib/live-installer/main.py:450
+#: usr/lib/live-installer/main.py:517
 msgid "Swapfile size (GB)"
 msgstr "Swapfilens størrelse (GB)"
 
-#: usr/lib/live-installer/main.py:451
+#: usr/lib/live-installer/main.py:518
 msgid ""
 "Swap is disk space the system uses when its memory is full. It can also be "
 "used for hibernation if it is larger than the memory."
@@ -379,7 +392,7 @@ msgstr ""
 "Swap er den diskplads, som systemet bruger, når hukommelsen er fyldt. Den "
 "kan også bruges til dvaletilstand, hvis den er større end hukommelsen."
 
-#: usr/lib/live-installer/main.py:452
+#: usr/lib/live-installer/main.py:519
 msgid ""
 "The defaults on this page suit most computers. If you are unsure, leave them "
 "as they are."
@@ -387,11 +400,11 @@ msgstr ""
 "Standardindstillingerne på denne side passer til de fleste computere. Hvis "
 "du er usikker, så lad dem være."
 
-#: usr/lib/live-installer/main.py:453
+#: usr/lib/live-installer/main.py:520
 msgid "Encrypt the system partition"
 msgstr "Kryptér systempartitionen"
 
-#: usr/lib/live-installer/main.py:454
+#: usr/lib/live-installer/main.py:521
 msgid ""
 "This encrypts the partition the system is installed on, including the "
 "swapfile and temporary files. Every user needs the passphrase, which is "
@@ -401,59 +414,59 @@ msgstr ""
 "swapfilen og midlertidige filer. Alle brugere skal kende adgangskoden, som "
 "bliver spurgt om inden opstartssekvensen."
 
-#: usr/lib/live-installer/main.py:461
-#: usr/lib/live-installer/partitioning.py:262
-#: usr/share/live-installer/interface.ui:1475
+#: usr/lib/live-installer/main.py:528
+#: usr/lib/live-installer/partitioning.py:272
+#: usr/share/live-installer/interface.ui:1476
 msgid "Edit"
 msgstr "Redigér"
 
-#: usr/lib/live-installer/main.py:462
-#: usr/share/live-installer/interface.ui:1502
+#: usr/lib/live-installer/main.py:529
+#: usr/share/live-installer/interface.ui:1503
 msgid "Launch GParted"
 msgstr "Start GParted"
 
-#: usr/lib/live-installer/main.py:463
+#: usr/lib/live-installer/main.py:530
 msgid "Refresh"
 msgstr "Opdatér"
 
-#: usr/lib/live-installer/main.py:466
+#: usr/lib/live-installer/main.py:533
 msgid "Device"
 msgstr "Enhed"
 
-#: usr/lib/live-installer/main.py:467
+#: usr/lib/live-installer/main.py:534
 msgid "Type"
 msgstr "Type"
 
-#: usr/lib/live-installer/main.py:468
+#: usr/lib/live-installer/main.py:535
 msgid "Mount point"
 msgstr "Monteringspunkt"
 
-#: usr/lib/live-installer/main.py:469
+#: usr/lib/live-installer/main.py:536
 msgid "Format as"
 msgstr "Formatér som"
 
-#: usr/lib/live-installer/main.py:470
+#: usr/lib/live-installer/main.py:537
 msgid "Operating system"
 msgstr "Styresystem"
 
-#: usr/lib/live-installer/main.py:471
+#: usr/lib/live-installer/main.py:538
 msgid "Size"
 msgstr "Størrelse"
 
-#: usr/lib/live-installer/main.py:472
-#: usr/lib/live-installer/partitioning.py:613
+#: usr/lib/live-installer/main.py:539
+#: usr/lib/live-installer/partitioning.py:628
 msgid "Free space"
 msgstr "Ledig plads"
 
-#: usr/lib/live-installer/main.py:476
+#: usr/lib/live-installer/main.py:547
 msgid "Install the GRUB boot menu"
 msgstr "Installér GRUB-opstartsmenuen"
 
-#: usr/lib/live-installer/main.py:477
+#: usr/lib/live-installer/main.py:548
 msgid "Install on:"
 msgstr "Installér på:"
 
-#: usr/lib/live-installer/main.py:478
+#: usr/lib/live-installer/main.py:549
 msgid ""
 "Change this only if you know your computer starts from another disk, or if "
 "you use a different boot manager."
@@ -461,8 +474,8 @@ msgstr ""
 "Du bør kun ændre dette, hvis du ved, at din computer starter op fra en anden "
 "disk, eller hvis du bruger en anden opstartshåndtering."
 
-#: usr/lib/live-installer/main.py:481
-#: usr/share/live-installer/interface.ui:2084
+#: usr/lib/live-installer/main.py:552
+#: usr/share/live-installer/interface.ui:2086
 msgid ""
 "You selected to manage your partitions manually, this feature is for "
 "ADVANCED USERS ONLY."
@@ -470,19 +483,19 @@ msgstr ""
 "Du har valgt at håndtere dine partitioner selv. Denne funktion er kun for "
 "øvede brugere."
 
-#: usr/lib/live-installer/main.py:482 usr/lib/live-installer/main.py:1271
-#: usr/share/live-installer/interface.ui:2122
+#: usr/lib/live-installer/main.py:553 usr/lib/live-installer/main.py:1391
+#: usr/share/live-installer/interface.ui:2124
 msgid "Before continuing, mount your target filesystem(s) on /target."
 msgstr "Montér dine målfilsystemer på /mål, før du fortsætter"
 
-#: usr/lib/live-installer/main.py:483
-#: usr/share/live-installer/interface.ui:2160
+#: usr/lib/live-installer/main.py:554
+#: usr/share/live-installer/interface.ui:2162
 msgid ""
 "Do NOT mount virtual devices such as /dev, /proc, /sys, etc on /target/."
 msgstr "Montér ikke virtuelle enheder såsom /dev, /proc, /sys osv. på /mål/."
 
-#: usr/lib/live-installer/main.py:484
-#: usr/share/live-installer/interface.ui:2198
+#: usr/lib/live-installer/main.py:555
+#: usr/share/live-installer/interface.ui:2200
 msgid ""
 "During the install, you will be given time to chroot into /target and "
 "install any packages that will be needed to boot your new system."
@@ -490,19 +503,19 @@ msgstr ""
 "Under installationen vil du få lejlighed til at “chroot” ind i /mål og "
 "installere pakker, som er påkrævede for at boote dit nye system."
 
-#: usr/lib/live-installer/main.py:485
-#: usr/share/live-installer/interface.ui:2236
+#: usr/lib/live-installer/main.py:556
+#: usr/share/live-installer/interface.ui:2238
 msgid ""
 "During the install, you will be required to write your own /etc/fstab."
 msgstr "Under installationen skal du lave din egen /etc/fstab."
 
-#: usr/lib/live-installer/main.py:488
-#: usr/share/live-installer/interface.ui:2273
+#: usr/lib/live-installer/main.py:559
+#: usr/share/live-installer/interface.ui:2275
 msgid "Do the following and then click Next to finish installation:"
 msgstr "Gør følgende og klik Næste for at færdiggøre installationen:"
 
-#: usr/lib/live-installer/main.py:489
-#: usr/share/live-installer/interface.ui:2304
+#: usr/lib/live-installer/main.py:560
+#: usr/share/live-installer/interface.ui:2306
 msgid ""
 "Create /target/etc/fstab for the filesystems as they will be mounted in your "
 "new system, matching those currently mounted at /target (without using the "
@@ -512,8 +525,8 @@ msgstr ""
 "system. Filsystemerne vil matche dem, som for tiden er monterede på /mål "
 "(uden at anvende /mål som præfiks i monteringsstierne)."
 
-#: usr/lib/live-installer/main.py:490
-#: usr/share/live-installer/interface.ui:2342
+#: usr/lib/live-installer/main.py:561
+#: usr/share/live-installer/interface.ui:2344
 msgid ""
 "Install any packages that may be needed for first boot (mdadm, cryptsetup, "
 "dmraid, etc) by calling \"sudo chroot /target\" followed by the relevant apt-"
@@ -523,8 +536,8 @@ msgstr ""
 "cryptsetup, dmraid osv.) ved at køre “sudo chroot /mål” efterfulgt af de "
 "relevante installeringer med apt-get/aptitude."
 
-#: usr/lib/live-installer/main.py:491
-#: usr/share/live-installer/interface.ui:2380
+#: usr/lib/live-installer/main.py:562
+#: usr/share/live-installer/interface.ui:2382
 msgid ""
 "Note that in order for update-initramfs to work properly in some cases (such "
 "as dm-crypt), you may need to have drives currently mounted using the same "
@@ -534,8 +547,8 @@ msgstr ""
 "monterede med de samme blokenhedsnavne som de optræder med i /mål/etc/fstab "
 "for at få update-initramfs til at fungere ordentligt."
 
-#: usr/lib/live-installer/main.py:492
-#: usr/share/live-installer/interface.ui:2418
+#: usr/lib/live-installer/main.py:563
+#: usr/share/live-installer/interface.ui:2420
 msgid ""
 "Double-check that your /target/etc/fstab is correct, matches what your new "
 "system will have at first boot, and matches what is currently mounted at "
@@ -544,52 +557,62 @@ msgstr ""
 "Dobbelttjek at din /mål/etc/fstab er korrekt, matcher hvad dit nye system "
 "vil have under den første opstart og hvad der lige nu er monteret på /mål."
 
-#: usr/lib/live-installer/main.py:494
+#: usr/lib/live-installer/main.py:565
 msgid "Calculating file indexes ..."
 msgstr "Beregner filindekser …"
 
-#: usr/lib/live-installer/main.py:505
+#: usr/lib/live-installer/main.py:576
 msgid "The values do not match."
 msgstr "Værdierne er ikke ens."
 
-#: usr/lib/live-installer/main.py:508
+#: usr/lib/live-installer/main.py:579
 msgid "This field cannot be empty."
 msgstr "Feltet kan ikke være tomt."
 
-#: usr/lib/live-installer/main.py:511
+#: usr/lib/live-installer/main.py:582
 msgid "This field may not contain space characters."
 msgstr "Feltet må ikke indeholde mellemrum."
 
-#: usr/lib/live-installer/main.py:514
+#: usr/lib/live-installer/main.py:585
 msgid "This field must be lower case."
 msgstr "Feltet skal være med små bogstaver."
 
-#: usr/lib/live-installer/main.py:517
+#: usr/lib/live-installer/main.py:588
 msgid "This field cannot start or end with a hyphen or period."
 msgstr ""
 "Dette felt kan ikke begynde eller slutte med en bindestreg eller et punktum."
 
-#: usr/lib/live-installer/main.py:521
+#: usr/lib/live-installer/main.py:592
 msgid "The entry is too short."
 msgstr "Det indtastede er for kort."
 
-#: usr/lib/live-installer/main.py:523
+#: usr/lib/live-installer/main.py:594
 msgid "The entry is too long."
 msgstr "Det indtastede er for langt."
 
-#: usr/lib/live-installer/main.py:528
+#: usr/lib/live-installer/main.py:599
 msgid "This field contains invalid characters."
 msgstr "Feltet indeholder ugyldige tegn."
 
-#: usr/lib/live-installer/main.py:679
+#: usr/lib/live-installer/main.py:619
+msgid "Hide the password"
+msgstr "Skjul adgangskoden"
+
+#: usr/lib/live-installer/main.py:758
 msgid "Quit?"
 msgstr "Afslut?"
 
-#: usr/lib/live-installer/main.py:679
+#: usr/lib/live-installer/main.py:758
 msgid "Are you sure you want to quit?"
 msgstr "Er du sikker på, du vil afslutte?"
 
-#: usr/lib/live-installer/main.py:962
+#: usr/lib/live-installer/main.py:1088 usr/lib/live-installer/main.py:1546
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
+msgid "GB"
+msgstr "GB"
+
+#: usr/lib/live-installer/main.py:1091
 #, python-format
 msgid ""
 "This computer seems to be a laptop. A large swapfile of %(size)s is "
@@ -598,7 +621,7 @@ msgstr ""
 "Computeren lader til at være en bærbar. En stor swapfil på %(size)s "
 "anbefales til dvale."
 
-#: usr/lib/live-installer/main.py:964
+#: usr/lib/live-installer/main.py:1093
 #, python-format
 msgid ""
 "This computer seems to be a laptop, but there is not enough disk space for "
@@ -607,7 +630,7 @@ msgstr ""
 "Computeren lader til at være en bærbar, men der er ikke nok diskplads til "
 "dvale. En swapfil på %(size)s anbefales."
 
-#: usr/lib/live-installer/main.py:966
+#: usr/lib/live-installer/main.py:1095
 #, python-format
 msgid ""
 "This computer doesn't seem to be a laptop, so you probably don't need "
@@ -616,45 +639,45 @@ msgstr ""
 "Denne computer lader ikke til at være en bærbar, så du har sandsynligvis "
 "ikke brug for dvale. En lille swapfil på %(size)s anbefales."
 
-#: usr/lib/live-installer/main.py:1136
+#: usr/lib/live-installer/main.py:1265
 msgid "Unmount required"
 msgstr "Afmontering er nødvendig"
 
-#: usr/lib/live-installer/main.py:1137
+#: usr/lib/live-installer/main.py:1266
 msgid "The following partitions must be unmounted before proceeding:"
 msgstr "Følgende partitioner skal afmonteres, før du fortsætter:"
 
-#: usr/lib/live-installer/main.py:1139
+#: usr/lib/live-installer/main.py:1268
 msgid "Unmount"
 msgstr "Afmontér"
 
-#: usr/lib/live-installer/main.py:1139
-#: usr/lib/live-installer/partitioning.py:737
+#: usr/lib/live-installer/main.py:1268
+#: usr/lib/live-installer/partitioning.py:752
 msgid "Cancel"
 msgstr "Annullér"
 
-#: usr/lib/live-installer/main.py:1146
+#: usr/lib/live-installer/main.py:1275
 msgid "Failed to unmount one or more partitions."
 msgstr "Kunne ikke afmontere en eller flere partitioner."
 
-#: usr/lib/live-installer/main.py:1159
+#: usr/lib/live-installer/main.py:1288
 msgid "Please choose a language"
 msgstr "Vælg venligst et sprog"
 
-#: usr/lib/live-installer/main.py:1199 usr/lib/live-installer/main.py:1278
+#: usr/lib/live-installer/main.py:1319 usr/lib/live-installer/main.py:1398
 msgid "Install"
 msgstr "Installér"
 
-#: usr/lib/live-installer/main.py:1205
+#: usr/lib/live-installer/main.py:1325
 msgid "Warning"
 msgstr "Advarsel"
 
-#: usr/lib/live-installer/main.py:1205
+#: usr/lib/live-installer/main.py:1325
 #, python-format
 msgid "This will delete all the data on %s. Are you sure?"
 msgstr "Al data på %s vil blive slettet. Er du sikker?"
 
-#: usr/lib/live-installer/main.py:1226
+#: usr/lib/live-installer/main.py:1346
 msgid ""
 "Please indicate a filesystem to format the root (/) partition with before "
 "proceeding."
@@ -662,11 +685,11 @@ msgstr ""
 "Vælg venligst et filsystem som rodpartitionen (/) formateres med, før du "
 "fortsætter."
 
-#: usr/lib/live-installer/main.py:1230
+#: usr/lib/live-installer/main.py:1350
 msgid "Please select a root (/) partition."
 msgstr "Vælg venligst en rodpartition (/)."
 
-#: usr/lib/live-installer/main.py:1231
+#: usr/lib/live-installer/main.py:1351
 msgid ""
 "A root partition is needed to install Linux Mint on.\n"
 "\n"
@@ -680,7 +703,7 @@ msgstr ""
 " - Anbefalet størrelse: 30 GB\n"
 " - Anbefalet format til filsystemet: ext4\n"
 
-#: usr/lib/live-installer/main.py:1249
+#: usr/lib/live-installer/main.py:1369
 #, python-format
 msgid ""
 "%s is not an EFI System Partition. Please edit the partition type or flags, "
@@ -689,21 +712,21 @@ msgstr ""
 "%s er ikke en EFI-systempartition. Redigér venligst partitionstypen eller "
 "flagene, eller vælg en anden partition."
 
-#: usr/lib/live-installer/main.py:1252
+#: usr/lib/live-installer/main.py:1372
 #, python-format
 msgid "The EFI partition (%s) is too small. It must be at least 35MB."
 msgstr "EFI-partitionen (%s) er for lille. Den skal være mindst 35 MB."
 
-#: usr/lib/live-installer/main.py:1259
+#: usr/lib/live-installer/main.py:1379
 #, python-format
 msgid "The EFI partition (%s) must be formatted as vfat."
 msgstr "EFI-partitionen (%s)  skal formateres som vfat."
 
-#: usr/lib/live-installer/main.py:1263
+#: usr/lib/live-installer/main.py:1383
 msgid "Please select an EFI partition."
 msgstr "Vælg venligst en EFI-partition."
 
-#: usr/lib/live-installer/main.py:1263
+#: usr/lib/live-installer/main.py:1383
 msgid ""
 "An EFI system partition is needed with the following requirements:\n"
 "\n"
@@ -727,99 +750,99 @@ msgstr ""
 "første partition som EFI-systempartition.\n"
 " "
 
-#: usr/lib/live-installer/main.py:1344
+#: usr/lib/live-installer/main.py:1464
 msgid "On"
 msgstr "Til"
 
-#: usr/lib/live-installer/main.py:1344
+#: usr/lib/live-installer/main.py:1464
 msgid "Off"
 msgstr "Fra"
 
-#: usr/lib/live-installer/main.py:1396
+#: usr/lib/live-installer/main.py:1516
 msgid "Localization"
 msgstr "Lokalisering"
 
-#: usr/lib/live-installer/main.py:1397
+#: usr/lib/live-installer/main.py:1517
 msgid "Language: "
 msgstr "Sprog: "
 
-#: usr/lib/live-installer/main.py:1398
+#: usr/lib/live-installer/main.py:1518
 msgid "Timezone: "
 msgstr "Tidszone: "
 
-#: usr/lib/live-installer/main.py:1399
+#: usr/lib/live-installer/main.py:1519
 msgid "Keyboard layout: "
 msgstr "Tastaturlayout: "
 
-#: usr/lib/live-installer/main.py:1401
+#: usr/lib/live-installer/main.py:1521
 msgid "User settings"
 msgstr "Brugerindstillinger"
 
-#: usr/lib/live-installer/main.py:1402
+#: usr/lib/live-installer/main.py:1522
 msgid "Real name: "
 msgstr "Rigtige navn: "
 
-#: usr/lib/live-installer/main.py:1403
+#: usr/lib/live-installer/main.py:1523
 msgid "Username: "
 msgstr "Brugernavn: "
 
-#: usr/lib/live-installer/main.py:1404
+#: usr/lib/live-installer/main.py:1524
 msgid "Automatic login: "
 msgstr "Automatisk login: "
 
-#: usr/lib/live-installer/main.py:1405
+#: usr/lib/live-installer/main.py:1525
 msgid "Home encryption: "
 msgstr "Hjemkryptering: "
 
-#: usr/lib/live-installer/main.py:1407
+#: usr/lib/live-installer/main.py:1527
 msgid "System settings"
 msgstr "Systemindstillinger"
 
-#: usr/lib/live-installer/main.py:1408
+#: usr/lib/live-installer/main.py:1528
 msgid "Computer's name: "
 msgstr "Computerens navn: "
 
-#: usr/lib/live-installer/main.py:1411
+#: usr/lib/live-installer/main.py:1531
 msgid "Filesystem operations"
 msgstr "Filsystemhandlinger"
 
-#: usr/lib/live-installer/main.py:1412
+#: usr/lib/live-installer/main.py:1532
 #, python-format
 msgid "Install bootloader on %s"
 msgstr "Installér opstartsindlæser på %s"
 
-#: usr/lib/live-installer/main.py:1412
+#: usr/lib/live-installer/main.py:1532
 msgid "Do not install bootloader"
 msgstr "Installér ikke opstartsindlæser"
 
-#: usr/lib/live-installer/main.py:1414
+#: usr/lib/live-installer/main.py:1534
 msgid "Use already-mounted /target."
 msgstr "Anvend det allerede monterede /mål."
 
-#: usr/lib/live-installer/main.py:1416
+#: usr/lib/live-installer/main.py:1536
 #, python-format
 msgid "Automated installation on %s"
 msgstr "Automatiseret installation på %s"
 
-#: usr/lib/live-installer/main.py:1417
+#: usr/lib/live-installer/main.py:1537
 msgid "Disk Encryption: "
 msgstr "Diskkryptering: "
 
-#: usr/lib/live-installer/main.py:1421
+#: usr/lib/live-installer/main.py:1541
 #, python-format
 msgid "Format %(path)s as %(filesystem)s"
 msgstr "Formatér %(path)s som %(filesystem)s"
 
-#: usr/lib/live-installer/main.py:1424
+#: usr/lib/live-installer/main.py:1544
 #, python-format
 msgid "Mount %(path)s as %(mount)s"
 msgstr "Montér %(path)s som %(mount)s"
 
-#: usr/lib/live-installer/main.py:1426
+#: usr/lib/live-installer/main.py:1546
 msgid "Swapfile: "
 msgstr "Swapfil: "
 
-#: usr/lib/live-installer/main.py:1437
+#: usr/lib/live-installer/main.py:1557
 msgid ""
 "The installation is now complete. Do you want to restart your computer to "
 "use the new system?"
@@ -827,7 +850,7 @@ msgstr ""
 "Installationen er nu færdig. Vil du genstarte din computer og tage det nye "
 "system i brug?"
 
-#: usr/lib/live-installer/main.py:1452
+#: usr/lib/live-installer/main.py:1572
 msgid ""
 "The installation is now paused. Please read the instructions on the page "
 "carefully before clicking Next to finish the installation."
@@ -835,11 +858,11 @@ msgstr ""
 "Installationen er sat på pause. Læs instruktionerne på siden omhyggeligt, "
 "før du klikker Næste og færdiggør installationen."
 
-#: usr/lib/live-installer/main.py:1476
+#: usr/lib/live-installer/main.py:1596
 msgid "OEM config error"
 msgstr "OEM-konfigurationsfejl"
 
-#: usr/lib/live-installer/main.py:1531
+#: usr/lib/live-installer/main.py:1651
 msgid "Installation error"
 msgstr "Installationsfejl"
 
@@ -847,55 +870,47 @@ msgstr "Installationsfejl"
 msgid "unknown error"
 msgstr "ukendt fejl"
 
-#: usr/lib/live-installer/partitioning.py:167
+#: usr/lib/live-installer/partitioning.py:174
 msgid "B"
 msgstr "B"
 
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
 msgid "kB"
 msgstr "kB"
 
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
 msgid "MB"
 msgstr "MB"
 
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
-msgid "GB"
-msgstr "GB"
-
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
 msgid "TB"
 msgstr "TB"
 
-#: usr/lib/live-installer/partitioning.py:172
+#: usr/lib/live-installer/partitioning.py:180
+#: usr/lib/live-installer/partitioning.py:181
 msgid "Removable:"
 msgstr "Flytbar:"
 
-#: usr/lib/live-installer/partitioning.py:269
+#: usr/lib/live-installer/partitioning.py:279
 msgid "Assign to /"
 msgstr "Tildel til /"
 
-#: usr/lib/live-installer/partitioning.py:272
+#: usr/lib/live-installer/partitioning.py:282
 msgid "Assign to /home"
 msgstr "Tildel til /home"
 
-#: usr/lib/live-installer/partitioning.py:278
+#: usr/lib/live-installer/partitioning.py:288
 msgid "Assign to /boot/efi"
 msgstr "Tildel til /boot/efi"
 
-#: usr/lib/live-installer/partitioning.py:284
+#: usr/lib/live-installer/partitioning.py:294
 msgid "Assign to swap"
 msgstr "Tildel til swap"
 
-#: usr/lib/live-installer/partitioning.py:344
-msgid "Installation Tool"
-msgstr "Installationsværktøj"
-
-#: usr/lib/live-installer/partitioning.py:345
+#: usr/lib/live-installer/partitioning.py:357
 #, python-format
 msgid ""
 "No partition table was found on the hard drive: %s. Do you want the "
@@ -906,7 +921,7 @@ msgstr ""
 "installationsprogrammet oprette partitionerne for dig? Bemærk: Dette vil "
 "SLETTE ALLE DATA på harddisken."
 
-#: usr/lib/live-installer/partitioning.py:511
+#: usr/lib/live-installer/partitioning.py:526
 #, python-format
 msgid ""
 "The partition table couldn't be written for %s. Restart the computer and try "
@@ -915,7 +930,7 @@ msgstr ""
 "Partitionstabellen for %s kunne ikke skrives. Genstart computeren og prøv "
 "igen."
 
-#: usr/lib/live-installer/partitioning.py:552
+#: usr/lib/live-installer/partitioning.py:567
 #, python-format
 msgid ""
 "The partition %s could not be created. The installation will stop. Restart "
@@ -924,35 +939,35 @@ msgstr ""
 "Partitionen %s kunne ikke oprettes. Installationen vil stoppe. Genstart "
 "computeren og prøv igen."
 
-#: usr/lib/live-installer/partitioning.py:611
+#: usr/lib/live-installer/partitioning.py:626
 msgid "Logical partition"
 msgstr "Logisk partition"
 
-#: usr/lib/live-installer/partitioning.py:612
+#: usr/lib/live-installer/partitioning.py:627
 msgid "Extended partition"
 msgstr "Udvidet partition"
 
-#: usr/lib/live-installer/partitioning.py:616
+#: usr/lib/live-installer/partitioning.py:631
 msgid "Unknown"
 msgstr "Ukendt"
 
-#: usr/lib/live-installer/partitioning.py:732
+#: usr/lib/live-installer/partitioning.py:747
 msgid "Edit partition"
 msgstr "Redigér partition"
 
-#: usr/lib/live-installer/partitioning.py:733
+#: usr/lib/live-installer/partitioning.py:748
 msgid "Device:"
 msgstr "Enhed:"
 
-#: usr/lib/live-installer/partitioning.py:735
+#: usr/lib/live-installer/partitioning.py:750
 msgid "Format as:"
 msgstr "Formatér som:"
 
-#: usr/lib/live-installer/partitioning.py:736
+#: usr/lib/live-installer/partitioning.py:751
 msgid "Mount point:"
 msgstr "Monteringspunkt:"
 
-#: usr/lib/live-installer/timezones.py:146
+#: usr/lib/live-installer/timezones.py:145
 msgid "Select timezone"
 msgstr "Vælg tidszone"
 
@@ -961,19 +976,11 @@ msgstr "Vælg tidszone"
 msgid " "
 msgstr " "
 
-#: usr/share/live-installer/interface.ui:503
-msgid "Region"
-msgstr "Region"
-
-#: usr/share/live-installer/interface.ui:544
-msgid "City"
-msgstr "By"
-
-#: usr/share/live-installer/interface.ui:1199
+#: usr/share/live-installer/interface.ui:1200
 msgid "Erase a disk and install LMDE on it."
 msgstr "Slet en disk og installér LMDE derpå."
 
-#: usr/share/live-installer/interface.ui:1363
+#: usr/share/live-installer/interface.ui:1364
 msgid "Manually create, resize or choose partitions for LMDE."
 msgstr ""
 "Manuel oprettelse, størrelsesændring eller valg af partitioner til LMDE."

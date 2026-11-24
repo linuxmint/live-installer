@@ -7,19 +7,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
-"POT-Creation-Date: 2026-11-09 19:08+0000\n"
-"PO-Revision-Date: 2026-06-19 14:15+0000\n"
+"POT-Creation-Date: 2026-11-18 15:13+0000\n"
+"PO-Revision-Date: 2026-11-19 13:38+0000\n"
 "Last-Translator: Jung-Kyu Park <bagjunggyu@gmail.com>\n"
 "Language-Team: Korean <ko@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-16 11:51+0000\n"
-"X-Generator: Launchpad (build 72ba15af7e009b17d4aa1467977127ac8392a4de)\n"
+"X-Launchpad-Export-Date: 2026-11-24 11:51+0000\n"
+"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
 
 #: usr/lib/live-installer/dialogs.py:43 usr/lib/live-installer/dialogs.py:54
 #: usr/lib/live-installer/dialogs.py:59
-#: usr/lib/live-installer/partitioning.py:738
+#: usr/lib/live-installer/partitioning.py:753
 msgid "OK"
 msgstr "확인"
 
@@ -31,253 +31,266 @@ msgstr "아니요"
 msgid "Yes"
 msgstr "예"
 
-#: usr/lib/live-installer/installer.py:185
-#: usr/lib/live-installer/installer.py:377
+#: usr/lib/live-installer/installer.py:268
+#: usr/lib/live-installer/installer.py:462
 msgid "Adding new user to the system"
 msgstr "시스템에 새로운 사용자를 추가합니다"
 
-#: usr/lib/live-installer/installer.py:188
-#: usr/lib/live-installer/installer.py:641
+#: usr/lib/live-installer/installer.py:271
+#: usr/lib/live-installer/installer.py:750
 msgid "Setting hostname"
 msgstr "호스트 이름을 설정합니다"
 
-#: usr/lib/live-installer/installer.py:191
-#: usr/lib/live-installer/installer.py:644
+#: usr/lib/live-installer/installer.py:274
+#: usr/lib/live-installer/installer.py:753
 msgid "Setting locale"
 msgstr "로케일을 설정합니다"
 
-#: usr/lib/live-installer/installer.py:194
-#: usr/lib/live-installer/installer.py:647
+#: usr/lib/live-installer/installer.py:277
+#: usr/lib/live-installer/installer.py:756
 msgid "Setting timezone"
-msgstr ""
+msgstr "시간대를 설정합니다"
 
-#: usr/lib/live-installer/installer.py:197
-#: usr/lib/live-installer/installer.py:650
+#: usr/lib/live-installer/installer.py:280
+#: usr/lib/live-installer/installer.py:759
 msgid "Localizing packages"
 msgstr "패키지를 지역에 맞춥니다"
 
-#: usr/lib/live-installer/installer.py:200
-#: usr/lib/live-installer/installer.py:685
+#: usr/lib/live-installer/installer.py:283
+#: usr/lib/live-installer/installer.py:794
 msgid "Setting keyboard options"
 msgstr "키보드 옵션을 설정합니다"
 
-#: usr/lib/live-installer/installer.py:203
-#: usr/lib/live-installer/installer.py:756
+#: usr/lib/live-installer/installer.py:286
+#: usr/lib/live-installer/installer.py:867
 msgid "Cleaning APT"
 msgstr "APT를 지웁니다"
 
-#: usr/lib/live-installer/installer.py:208
+#: usr/lib/live-installer/installer.py:291
 msgid "Cleaning OEM configuration"
-msgstr ""
+msgstr "OEM 설정을 지웁니다"
 
-#: usr/lib/live-installer/installer.py:216
-#: usr/lib/live-installer/installer.py:789 usr/lib/live-installer/main.py:1437
+#: usr/lib/live-installer/installer.py:301
+#: usr/lib/live-installer/installer.py:902 usr/lib/live-installer/main.py:1557
 msgid "Installation finished"
 msgstr "설치를 마쳤습니다"
 
-#: usr/lib/live-installer/installer.py:226
+#: usr/lib/live-installer/installer.py:311
 msgid ""
 "ERROR: You must first manually mount your target filesystem(s) at /target to "
 "do a custom install!"
 msgstr "오류: 사용자 지정 설치를 하려면 먼저 대상 파일시스템을 /target에 직접 마운트 해야합니다!"
 
-#: usr/lib/live-installer/installer.py:242
+#: usr/lib/live-installer/installer.py:327
 msgid "Mounting partitions..."
-msgstr ""
+msgstr "파티션 마운트 중..."
 
-#: usr/lib/live-installer/installer.py:246
+#: usr/lib/live-installer/installer.py:331
 msgid "Live medium not found!"
-msgstr ""
+msgstr "설치 도구가 없습니다!"
 
-#: usr/lib/live-installer/installer.py:298
+#: usr/lib/live-installer/installer.py:383
 msgid "Copying files..."
-msgstr ""
+msgstr "파일 복사 중..."
 
-#: usr/lib/live-installer/installer.py:303
+#: usr/lib/live-installer/installer.py:388
 msgid "Entering the system..."
-msgstr ""
+msgstr "시스템 진입 중..."
 
-#: usr/lib/live-installer/installer.py:358
+#: usr/lib/live-installer/installer.py:443
 msgid "Removing live configuration (packages)"
 msgstr "라이브 설정을 지웁니다 (패키지)"
 
-#: usr/lib/live-installer/installer.py:387
+#: usr/lib/live-installer/installer.py:472
 msgid "Writing filesystem mount information to /etc/fstab"
 msgstr "/etc/fstab에 파일시스템 마운트 정보를 씁니다"
 
-#: usr/lib/live-installer/installer.py:424
+#: usr/lib/live-installer/installer.py:509
 #, python-format
 msgid "Creating partitions on %s"
 msgstr "%s에 파티션을 만듭니다"
 
-#: usr/lib/live-installer/installer.py:445
-#: usr/lib/live-installer/partitioning.py:559
+#: usr/lib/live-installer/installer.py:530
+#: usr/lib/live-installer/partitioning.py:574
 #, python-format
 msgid ""
 "The partition %s could not be formatted. The installation will stop. Restart "
 "the computer and try again."
-msgstr ""
+msgstr "%s 파티션을 포맷할 수 없습니다. 설치가 중단됩니다. 컴퓨터를 다시 시작한 후 다시 해보세요."
 
-#: usr/lib/live-installer/installer.py:495
+#: usr/lib/live-installer/installer.py:580
 msgid "Formatting partitions..."
-msgstr ""
+msgstr "파티션 포맷 중..."
 
-#: usr/lib/live-installer/installer.py:521
+#: usr/lib/live-installer/installer.py:606
 #, python-format
 msgid "Mounting %(partition)s on %(mountpoint)s"
 msgstr "%(partition)s를 %(mountpoint)s에 마운트 합니다"
 
-#: usr/lib/live-installer/installer.py:656
+#: usr/lib/live-installer/installer.py:765
 msgid "Installing drivers"
 msgstr "드라이버를 설치합니다"
 
-#: usr/lib/live-installer/installer.py:714
+#: usr/lib/live-installer/installer.py:825
 msgid "Installing bootloader"
 msgstr "부트로더를 설치합니다"
 
-#: usr/lib/live-installer/installer.py:727
+#: usr/lib/live-installer/installer.py:838
 msgid ""
 "WARNING: The grub bootloader was not configured properly! You need to "
 "configure it manually."
 msgstr "알림: 부트로더 grub의 설정이 제대로 되지 않았습니다! 수동으로 설정하셔야 합니다."
 
-#: usr/lib/live-installer/installer.py:798
+#: usr/lib/live-installer/installer.py:911
 msgid "Configuring bootloader"
 msgstr "부트로더를 설정합니다"
 
-#: usr/lib/live-installer/installer.py:807
+#: usr/lib/live-installer/installer.py:920
 msgid "Checking bootloader"
 msgstr "부트로더를 확인합니다"
 
-#: usr/lib/live-installer/main.py:138 usr/lib/live-installer/main.py:377
-#: usr/lib/live-installer/main.py:417
+#: usr/lib/live-installer/main.py:182 usr/lib/live-installer/main.py:442
+#: usr/lib/live-installer/main.py:482
 msgid "Language"
 msgstr "언어"
 
-#: usr/lib/live-installer/main.py:258 usr/lib/live-installer/main.py:422
+#: usr/lib/live-installer/main.py:294 usr/lib/live-installer/main.py:619
+msgid "Show the password"
+msgstr "비밀번호 보이기"
+
+#: usr/lib/live-installer/main.py:323 usr/lib/live-installer/main.py:489
 msgid "Layout"
 msgstr "키보드"
 
-#: usr/lib/live-installer/main.py:265 usr/lib/live-installer/main.py:423
+#: usr/lib/live-installer/main.py:330 usr/lib/live-installer/main.py:490
 msgid "Variant"
 msgstr "변형"
 
-#: usr/lib/live-installer/main.py:359 usr/lib/live-installer/main.py:1146
-#: usr/lib/live-installer/main.py:1159 usr/lib/live-installer/main.py:1226
-#: usr/lib/live-installer/main.py:1230 usr/lib/live-installer/main.py:1249
-#: usr/lib/live-installer/main.py:1252 usr/lib/live-installer/main.py:1259
-#: usr/lib/live-installer/main.py:1263 usr/lib/live-installer/main.py:1271
+#: usr/lib/live-installer/main.py:424 usr/lib/live-installer/main.py:1275
+#: usr/lib/live-installer/main.py:1288 usr/lib/live-installer/main.py:1346
+#: usr/lib/live-installer/main.py:1350 usr/lib/live-installer/main.py:1369
+#: usr/lib/live-installer/main.py:1372 usr/lib/live-installer/main.py:1379
+#: usr/lib/live-installer/main.py:1383 usr/lib/live-installer/main.py:1391
+#: usr/lib/live-installer/partitioning.py:356
 msgid "Installer"
 msgstr "설치 프로그램"
 
-#: usr/lib/live-installer/main.py:363
+#: usr/lib/live-installer/main.py:428
 msgid "Initial Setup"
-msgstr ""
+msgstr "초기 설정"
 
-#: usr/lib/live-installer/main.py:377
+#: usr/lib/live-installer/main.py:442
 msgid "What language would you like to use?"
 msgstr "사용하실 언어를 선택해 주세요."
 
-#: usr/lib/live-installer/main.py:378
+#: usr/lib/live-installer/main.py:443
 msgid "Timezone"
 msgstr "시간대"
 
-#: usr/lib/live-installer/main.py:378
+#: usr/lib/live-installer/main.py:443
 msgid "Where are you?"
 msgstr "어디에 계시나요?"
 
-#: usr/lib/live-installer/main.py:379
+#: usr/lib/live-installer/main.py:444
 msgid "Keyboard layout"
 msgstr "키보드"
 
-#: usr/lib/live-installer/main.py:379
+#: usr/lib/live-installer/main.py:444
 msgid "What is your keyboard layout?"
 msgstr "어떤 키보드를 사용하고자 하시나요?"
 
-#: usr/lib/live-installer/main.py:380
+#: usr/lib/live-installer/main.py:445
 msgid "User account"
 msgstr "사용자 계정"
 
-#: usr/lib/live-installer/main.py:380
+#: usr/lib/live-installer/main.py:445
 msgid "Who are you?"
 msgstr "당신은 누구십니까?"
 
-#: usr/lib/live-installer/main.py:381
+#: usr/lib/live-installer/main.py:446
 msgid "Installation Type"
 msgstr "설치 형태"
 
-#: usr/lib/live-installer/main.py:381 usr/lib/live-installer/main.py:382
+#: usr/lib/live-installer/main.py:446 usr/lib/live-installer/main.py:447
 #, python-format
 msgid "Where do you want to install %s?"
-msgstr ""
+msgstr "%s를 어디에 설치할까요?"
 
-#: usr/lib/live-installer/main.py:382
+#: usr/lib/live-installer/main.py:447
 msgid "Partitioning"
 msgstr "파티션 만들기"
 
-#: usr/lib/live-installer/main.py:383
+#: usr/lib/live-installer/main.py:448
 msgid "Advanced options"
 msgstr "고급 설정"
 
-#: usr/lib/live-installer/main.py:383
-msgid "Configure the boot menu"
-msgstr ""
+#: usr/lib/live-installer/main.py:448
+msgid "Anything else to set up?"
+msgstr "더 설정할 것이 있나요?"
 
-#: usr/lib/live-installer/main.py:384
+#: usr/lib/live-installer/main.py:449
 msgid "Summary"
 msgstr "요약"
 
-#: usr/lib/live-installer/main.py:384
+#: usr/lib/live-installer/main.py:449
 msgid "Check that everything is correct"
-msgstr ""
+msgstr "모든 설정이 제대로 되어 있는지 확인하기"
 
-#: usr/lib/live-installer/main.py:385
+#: usr/lib/live-installer/main.py:450
 msgid "Installing"
-msgstr "설치"
+msgstr "설치하기"
 
-#: usr/lib/live-installer/main.py:386 usr/lib/live-installer/main.py:464
-#: usr/share/live-installer/interface.ui:1462
+#: usr/lib/live-installer/main.py:451 usr/lib/live-installer/main.py:531
+#: usr/share/live-installer/interface.ui:1463
 msgid "Expert mode"
 msgstr "전문가 모드"
 
-#: usr/lib/live-installer/main.py:387 usr/lib/live-installer/main.py:1452
+#: usr/lib/live-installer/main.py:452 usr/lib/live-installer/main.py:1572
 msgid "Installation paused"
-msgstr "설치가 일시 정지되었습니다"
+msgstr "설치가 잠시 중단되었습니다."
 
-#: usr/lib/live-installer/main.py:390
+#: usr/lib/live-installer/main.py:455
 msgid "Quit"
 msgstr "끝내기"
 
-#: usr/lib/live-installer/main.py:391
+#: usr/lib/live-installer/main.py:456
 msgid "Back"
 msgstr "뒤로"
 
-#: usr/lib/live-installer/main.py:392 usr/lib/live-installer/main.py:1311
-#: usr/lib/live-installer/main.py:1447
+#: usr/lib/live-installer/main.py:457 usr/lib/live-installer/main.py:1431
+#: usr/lib/live-installer/main.py:1567
 msgid "Next"
 msgstr "다음"
 
-#: usr/lib/live-installer/main.py:399
+#: usr/lib/live-installer/main.py:464
 msgid "Welcome to your new computer!"
-msgstr ""
+msgstr "새 컴퓨터에 오신 걸 환영합니다!"
 
-#: usr/lib/live-installer/main.py:400
+#: usr/lib/live-installer/main.py:465
 msgid "Start"
-msgstr ""
+msgstr "시작"
 
-#: usr/lib/live-installer/main.py:418 usr/share/live-installer/interface.ui:412
+#: usr/lib/live-installer/main.py:483 usr/share/live-installer/interface.ui:412
 msgid "Location"
+msgstr "위치"
+
+#: usr/lib/live-installer/main.py:484 usr/share/live-installer/interface.ui:503
+msgid "Region"
 msgstr "지역"
 
-#: usr/lib/live-installer/main.py:421 usr/share/live-installer/interface.ui:694
+#: usr/lib/live-installer/main.py:485 usr/share/live-installer/interface.ui:544
+msgid "City"
+msgstr "시"
+
+#: usr/lib/live-installer/main.py:488 usr/share/live-installer/interface.ui:695
 msgid "Keyboard Model:"
 msgstr "키보드 모델:"
 
-#: usr/lib/live-installer/main.py:424 usr/share/live-installer/interface.ui:797
+#: usr/lib/live-installer/main.py:491 usr/share/live-installer/interface.ui:798
 msgid "Type here to test your keyboard layout"
 msgstr "타이핑해서 키보드를 확인해 보세요"
 
-#: usr/lib/live-installer/main.py:426
+#: usr/lib/live-installer/main.py:493
 msgid ""
 "* Your username, your computer's name and your password should only contain "
 "Latin characters. In addition to your selected layout, English (US) is set "
@@ -286,185 +299,189 @@ msgstr ""
 "* 사용자 아이디, 컴퓨터 이름 및 비밀번호에는 라틴 문자만 사용할 수 있습니다. 선택하신 레이아웃 외에 영어 English(US)가 "
 "기본으로 설정됩니다. Super+Space 키를 눌러 레이아웃을 바꿀 수 있습니다."
 
-#: usr/lib/live-installer/main.py:429 usr/share/live-installer/interface.ui:839
+#: usr/lib/live-installer/main.py:496 usr/share/live-installer/interface.ui:840
 msgid "Your name:"
 msgstr "이름:"
 
-#: usr/lib/live-installer/main.py:430 usr/share/live-installer/interface.ui:882
+#: usr/lib/live-installer/main.py:497 usr/share/live-installer/interface.ui:883
 msgid "Your computer's name:"
 msgstr "컴퓨터 이름:"
 
-#: usr/lib/live-installer/main.py:431 usr/share/live-installer/interface.ui:916
+#: usr/lib/live-installer/main.py:498 usr/share/live-installer/interface.ui:917
 msgid "The name it uses when it talks to other computers."
 msgstr "다른 컴퓨터에 보이는 이름입니다."
 
-#: usr/lib/live-installer/main.py:432 usr/share/live-installer/interface.ui:900
+#: usr/lib/live-installer/main.py:499 usr/share/live-installer/interface.ui:901
 msgid "Pick a username:"
 msgstr "사용자 아이디 선택:"
 
-#: usr/lib/live-installer/main.py:433 usr/share/live-installer/interface.ui:948
+#: usr/lib/live-installer/main.py:500 usr/share/live-installer/interface.ui:949
 msgid "Choose a password:"
 msgstr "비밀번호 선택:"
 
-#: usr/lib/live-installer/main.py:434 usr/share/live-installer/interface.ui:993
+#: usr/lib/live-installer/main.py:501 usr/share/live-installer/interface.ui:994
 msgid "Confirm your password:"
 msgstr "비밀번호 확인:"
 
-#: usr/lib/live-installer/main.py:436
+#: usr/lib/live-installer/main.py:503
 msgid "Require my password to log in"
 msgstr "로그인할 때 비밀번호 입력하기"
 
-#: usr/lib/live-installer/main.py:437
+#: usr/lib/live-installer/main.py:504
 msgid "Encrypt my home folder"
 msgstr "홈 폴더 암호화"
 
-#: usr/lib/live-installer/main.py:440
-#: usr/share/live-installer/interface.ui:1183
+#: usr/lib/live-installer/main.py:507
+#: usr/share/live-installer/interface.ui:1184
 msgid "Automated Installation"
 msgstr "자동 설치"
 
-#: usr/lib/live-installer/main.py:441
+#: usr/lib/live-installer/main.py:508
 #, python-format
 msgid "Erase a disk and install %s on it."
-msgstr ""
+msgstr "디스크를 지우고 %s 설치하기."
 
-#: usr/lib/live-installer/main.py:442
-#: usr/share/live-installer/interface.ui:1238
+#: usr/lib/live-installer/main.py:509
+#: usr/share/live-installer/interface.ui:1239
 msgid "Disk:"
 msgstr "디스크:"
 
-#: usr/lib/live-installer/main.py:443 usr/lib/live-installer/main.py:1377
-#: usr/share/live-installer/interface.ui:1288
+#: usr/lib/live-installer/main.py:510 usr/lib/live-installer/main.py:1497
+#: usr/share/live-installer/interface.ui:1289
 msgid "All data on the selected disk will be erased."
-msgstr ""
+msgstr "선택한 디스크의 모든 데이터를 삭제합니다."
 
-#: usr/lib/live-installer/main.py:444
+#: usr/lib/live-installer/main.py:511
 msgid "Passphrase"
 msgstr "암호문"
 
-#: usr/lib/live-installer/main.py:445
+#: usr/lib/live-installer/main.py:512
 msgid "Confirm passphrase"
 msgstr "암호문 확인"
 
-#: usr/lib/live-installer/main.py:446
-#: usr/share/live-installer/interface.ui:1347
+#: usr/lib/live-installer/main.py:513
+#: usr/share/live-installer/interface.ui:1348
 msgid "Manual Partitioning"
 msgstr "수동 파티션 작업"
 
-#: usr/lib/live-installer/main.py:447
+#: usr/lib/live-installer/main.py:514
 #, python-format
 msgid "Manually create, resize or choose partitions for %s."
-msgstr ""
+msgstr "%s에 쓰일 파티션을 수동으로 만들거나, 크기를 조절하거나 선택합니다."
 
-#: usr/lib/live-installer/main.py:449
+#: usr/lib/live-installer/main.py:516
 msgid "Create a swapfile"
-msgstr ""
+msgstr "스왑 파일 만들기"
 
-#: usr/lib/live-installer/main.py:450
+#: usr/lib/live-installer/main.py:517
 msgid "Swapfile size (GB)"
-msgstr ""
+msgstr "스왑 파일 크기 (GB)"
 
-#: usr/lib/live-installer/main.py:451
+#: usr/lib/live-installer/main.py:518
 msgid ""
 "Swap is disk space the system uses when its memory is full. It can also be "
 "used for hibernation if it is larger than the memory."
 msgstr ""
+"스왑은 메모리가 가득 찼을 때 시스템이 사용하는 디스크 공간입니다. 메모리보다 용량이 크다면 최대 절전 모드를 위해서도 사용할 수 "
+"있습니다."
 
-#: usr/lib/live-installer/main.py:452
+#: usr/lib/live-installer/main.py:519
 msgid ""
 "The defaults on this page suit most computers. If you are unsure, leave them "
 "as they are."
-msgstr ""
+msgstr "이 페이지의 기본 설정은 대부분의 컴퓨터에 적합합니다. 내용을 잘 아는 경우에만 수정하세요."
 
-#: usr/lib/live-installer/main.py:453
+#: usr/lib/live-installer/main.py:520
 msgid "Encrypt the system partition"
-msgstr ""
+msgstr "시스템 파티션 암호화"
 
-#: usr/lib/live-installer/main.py:454
+#: usr/lib/live-installer/main.py:521
 msgid ""
 "This encrypts the partition the system is installed on, including the "
 "swapfile and temporary files. Every user needs the passphrase, which is "
 "asked before the boot sequence."
 msgstr ""
+"스왑 파일과 임시 파일을 포함하여 시스템이 설치된 파티션을 암호화합니다. 모든 사용자는 암호 문구를 사용해야 하며, 부팅 과정이 시작되기 "
+"전에 입력 창이 뜰 겁니다."
 
-#: usr/lib/live-installer/main.py:461
-#: usr/lib/live-installer/partitioning.py:262
-#: usr/share/live-installer/interface.ui:1475
+#: usr/lib/live-installer/main.py:528
+#: usr/lib/live-installer/partitioning.py:272
+#: usr/share/live-installer/interface.ui:1476
 msgid "Edit"
 msgstr "편집"
 
-#: usr/lib/live-installer/main.py:462
-#: usr/share/live-installer/interface.ui:1502
+#: usr/lib/live-installer/main.py:529
+#: usr/share/live-installer/interface.ui:1503
 msgid "Launch GParted"
 msgstr "GParted 실행"
 
-#: usr/lib/live-installer/main.py:463
+#: usr/lib/live-installer/main.py:530
 msgid "Refresh"
 msgstr "새로고침"
 
-#: usr/lib/live-installer/main.py:466
+#: usr/lib/live-installer/main.py:533
 msgid "Device"
 msgstr "장치"
 
-#: usr/lib/live-installer/main.py:467
+#: usr/lib/live-installer/main.py:534
 msgid "Type"
 msgstr "형식"
 
-#: usr/lib/live-installer/main.py:468
+#: usr/lib/live-installer/main.py:535
 msgid "Mount point"
 msgstr "마운트 포인트"
 
-#: usr/lib/live-installer/main.py:469
+#: usr/lib/live-installer/main.py:536
 msgid "Format as"
 msgstr "포맷 형식"
 
-#: usr/lib/live-installer/main.py:470
+#: usr/lib/live-installer/main.py:537
 msgid "Operating system"
 msgstr "운영체제"
 
-#: usr/lib/live-installer/main.py:471
+#: usr/lib/live-installer/main.py:538
 msgid "Size"
 msgstr "크기"
 
-#: usr/lib/live-installer/main.py:472
-#: usr/lib/live-installer/partitioning.py:613
+#: usr/lib/live-installer/main.py:539
+#: usr/lib/live-installer/partitioning.py:628
 msgid "Free space"
 msgstr "남은 공간"
 
-#: usr/lib/live-installer/main.py:476
+#: usr/lib/live-installer/main.py:547
 msgid "Install the GRUB boot menu"
-msgstr ""
+msgstr "GRUB 부트 메뉴 설치"
 
-#: usr/lib/live-installer/main.py:477
+#: usr/lib/live-installer/main.py:548
 msgid "Install on:"
-msgstr ""
+msgstr "설치 위치:"
 
-#: usr/lib/live-installer/main.py:478
+#: usr/lib/live-installer/main.py:549
 msgid ""
 "Change this only if you know your computer starts from another disk, or if "
 "you use a different boot manager."
-msgstr ""
+msgstr "컴퓨터가 다른 디스크에서 부팅되도록 설정되어 있거나, 별도의 부트 매니저를 사용하는 경우에만 이 설정을 변경하십시오."
 
-#: usr/lib/live-installer/main.py:481
-#: usr/share/live-installer/interface.ui:2084
+#: usr/lib/live-installer/main.py:552
+#: usr/share/live-installer/interface.ui:2086
 msgid ""
 "You selected to manage your partitions manually, this feature is for "
 "ADVANCED USERS ONLY."
 msgstr "파티션 직접 관리를 선택하셨습니다. 이 기능은 고급 사용자 전용입니다."
 
-#: usr/lib/live-installer/main.py:482 usr/lib/live-installer/main.py:1271
-#: usr/share/live-installer/interface.ui:2122
+#: usr/lib/live-installer/main.py:553 usr/lib/live-installer/main.py:1391
+#: usr/share/live-installer/interface.ui:2124
 msgid "Before continuing, mount your target filesystem(s) on /target."
 msgstr "계속하시기 전에 /target에 해당 파일 시스템을 마운트 하세요."
 
-#: usr/lib/live-installer/main.py:483
-#: usr/share/live-installer/interface.ui:2160
+#: usr/lib/live-installer/main.py:554
+#: usr/share/live-installer/interface.ui:2162
 msgid ""
 "Do NOT mount virtual devices such as /dev, /proc, /sys, etc on /target/."
 msgstr "/target/에 /dev, /proc, /sys, 등과 같은 가상 장치를 장착하지 말아 주세요."
 
-#: usr/lib/live-installer/main.py:484
-#: usr/share/live-installer/interface.ui:2198
+#: usr/lib/live-installer/main.py:555
+#: usr/share/live-installer/interface.ui:2200
 msgid ""
 "During the install, you will be given time to chroot into /target and "
 "install any packages that will be needed to boot your new system."
@@ -472,19 +489,19 @@ msgstr ""
 "설치하는 동안에, /target에 사용자가 chroot를 하는 것과 사용자의 새로운 시스템을 부트하는데 필요한 패키지를 설치할 시간이 "
 "주어집니다."
 
-#: usr/lib/live-installer/main.py:485
-#: usr/share/live-installer/interface.ui:2236
+#: usr/lib/live-installer/main.py:556
+#: usr/share/live-installer/interface.ui:2238
 msgid ""
 "During the install, you will be required to write your own /etc/fstab."
 msgstr "설치하는 동안에, /etc/fstab에 사용자가 직접 등록해주셔야 합니다."
 
-#: usr/lib/live-installer/main.py:488
-#: usr/share/live-installer/interface.ui:2273
+#: usr/lib/live-installer/main.py:559
+#: usr/share/live-installer/interface.ui:2275
 msgid "Do the following and then click Next to finish installation:"
 msgstr "아래 내용 수행 후 다음을 클릭하여 설치를 마쳐주세요:"
 
-#: usr/lib/live-installer/main.py:489
-#: usr/share/live-installer/interface.ui:2304
+#: usr/lib/live-installer/main.py:560
+#: usr/share/live-installer/interface.ui:2306
 msgid ""
 "Create /target/etc/fstab for the filesystems as they will be mounted in your "
 "new system, matching those currently mounted at /target (without using the "
@@ -493,8 +510,8 @@ msgstr ""
 "앞으로 새 시스템에 장착될 파일시스템용 /target/etc/fstab을 생성해서, 지금 /target에(장착 경로 자체의 /target "
 "prefix를 사용하지 않고) 장착된 파일시스템과 일치하도록 합니다."
 
-#: usr/lib/live-installer/main.py:490
-#: usr/share/live-installer/interface.ui:2342
+#: usr/lib/live-installer/main.py:561
+#: usr/share/live-installer/interface.ui:2344
 msgid ""
 "Install any packages that may be needed for first boot (mdadm, cryptsetup, "
 "dmraid, etc) by calling \"sudo chroot /target\" followed by the relevant apt-"
@@ -503,8 +520,8 @@ msgstr ""
 "첫 부팅에 필요할(mdam, cryptsetup, dmraid, 등등) 패키지들을 \"sudo chroot /target\"을 통해 "
 "알맞은 apt-get/aptitude로 설치해주세요."
 
-#: usr/lib/live-installer/main.py:491
-#: usr/share/live-installer/interface.ui:2380
+#: usr/lib/live-installer/main.py:562
+#: usr/share/live-installer/interface.ui:2382
 msgid ""
 "Note that in order for update-initramfs to work properly in some cases (such "
 "as dm-crypt), you may need to have drives currently mounted using the same "
@@ -513,8 +530,8 @@ msgstr ""
 "몇몇 경우에서(dm-crpyt와 같은) update-initramfs를 제대로 작동시키기 위해서는, /target/etc/fstab에 "
 "등록된 것과 같은 블록 장치 이름을 사용하여 지금 장착된 하드 드라이브가 있어야 할 수 있습니다."
 
-#: usr/lib/live-installer/main.py:492
-#: usr/share/live-installer/interface.ui:2418
+#: usr/lib/live-installer/main.py:563
+#: usr/share/live-installer/interface.ui:2420
 msgid ""
 "Double-check that your /target/etc/fstab is correct, matches what your new "
 "system will have at first boot, and matches what is currently mounted at "
@@ -523,120 +540,132 @@ msgstr ""
 "/target/etc/fstab이 맞는지, 첫 부팅에서 새 시스템에 이용될 장치가 일치하는지, 지금 /target에 장착된 장치가 "
 "일치하는지를 한 번 더 확인해주세요."
 
-#: usr/lib/live-installer/main.py:494
+#: usr/lib/live-installer/main.py:565
 msgid "Calculating file indexes ..."
 msgstr "파일 인덱스를 계산하고 있습니다 ..."
 
-#: usr/lib/live-installer/main.py:505
+#: usr/lib/live-installer/main.py:576
 msgid "The values do not match."
 msgstr "입력값이 일치하지 않습니다."
 
-#: usr/lib/live-installer/main.py:508
+#: usr/lib/live-installer/main.py:579
 msgid "This field cannot be empty."
 msgstr "내용을 꼭 입력하셔야 합니다."
 
-#: usr/lib/live-installer/main.py:511
+#: usr/lib/live-installer/main.py:582
 msgid "This field may not contain space characters."
 msgstr "글자 사이에 빈칸이 있으면 안 됩니다."
 
-#: usr/lib/live-installer/main.py:514
+#: usr/lib/live-installer/main.py:585
 msgid "This field must be lower case."
 msgstr "소문자여야 합니다."
 
-#: usr/lib/live-installer/main.py:517
+#: usr/lib/live-installer/main.py:588
 msgid "This field cannot start or end with a hyphen or period."
 msgstr "이 칸은 붙임표나 마침표로 시작하거나 끝나서는 안 됩니다."
 
-#: usr/lib/live-installer/main.py:521
+#: usr/lib/live-installer/main.py:592
 msgid "The entry is too short."
 msgstr "너무 짧습니다."
 
-#: usr/lib/live-installer/main.py:523
+#: usr/lib/live-installer/main.py:594
 msgid "The entry is too long."
 msgstr "너무 깁니다."
 
-#: usr/lib/live-installer/main.py:528
+#: usr/lib/live-installer/main.py:599
 msgid "This field contains invalid characters."
 msgstr "틀린 문자를 포함하고 있습니다."
 
-#: usr/lib/live-installer/main.py:679
+#: usr/lib/live-installer/main.py:619
+msgid "Hide the password"
+msgstr "비밀번호 감추기"
+
+#: usr/lib/live-installer/main.py:758
 msgid "Quit?"
 msgstr "끝내시겠습니까?"
 
-#: usr/lib/live-installer/main.py:679
+#: usr/lib/live-installer/main.py:758
 msgid "Are you sure you want to quit?"
-msgstr ""
+msgstr "정말로 끝내시겠습니까?"
 
-#: usr/lib/live-installer/main.py:962
+#: usr/lib/live-installer/main.py:1088 usr/lib/live-installer/main.py:1546
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
+msgid "GB"
+msgstr "GB"
+
+#: usr/lib/live-installer/main.py:1091
 #, python-format
 msgid ""
 "This computer seems to be a laptop. A large swapfile of %(size)s is "
 "recommended for hibernation."
-msgstr ""
+msgstr "이 컴퓨터는 노트북으로 보입니다. 최대 절전 모드를 사용하시려면 %(size)s의 큰 스왑 파일을 권합니다."
 
-#: usr/lib/live-installer/main.py:964
+#: usr/lib/live-installer/main.py:1093
 #, python-format
 msgid ""
 "This computer seems to be a laptop, but there is not enough disk space for "
 "hibernation. A swapfile of %(size)s is recommended."
 msgstr ""
+"이 컴퓨터는 노트북으로 보이지만, 최대 절전 모드를 사용하기에는 디스크 용량이 부족합니다. %(size)s의 스왑 파일을 권합니다."
 
-#: usr/lib/live-installer/main.py:966
+#: usr/lib/live-installer/main.py:1095
 #, python-format
 msgid ""
 "This computer doesn't seem to be a laptop, so you probably don't need "
 "hibernation. A small swapfile of %(size)s is recommended."
 msgstr ""
+"이 컴퓨터는 노트북 같지 않네요, 그러므로 최대 절전 모드가 필요하지 않을 겁니다. %(size)s의 작은 스왑 파일을 권합니다."
 
-#: usr/lib/live-installer/main.py:1136
+#: usr/lib/live-installer/main.py:1265
 msgid "Unmount required"
-msgstr ""
+msgstr "마운트 해제 필요"
 
-#: usr/lib/live-installer/main.py:1137
+#: usr/lib/live-installer/main.py:1266
 msgid "The following partitions must be unmounted before proceeding:"
-msgstr ""
+msgstr "작업을 진행하기 전에 마운트를 해제해야 합니다:"
 
-#: usr/lib/live-installer/main.py:1139
+#: usr/lib/live-installer/main.py:1268
 msgid "Unmount"
-msgstr ""
+msgstr "마운트 해제"
 
-#: usr/lib/live-installer/main.py:1139
-#: usr/lib/live-installer/partitioning.py:737
+#: usr/lib/live-installer/main.py:1268
+#: usr/lib/live-installer/partitioning.py:752
 msgid "Cancel"
 msgstr "취소"
 
-#: usr/lib/live-installer/main.py:1146
+#: usr/lib/live-installer/main.py:1275
 msgid "Failed to unmount one or more partitions."
-msgstr ""
+msgstr "한 개 또는 그 이상의 파티션의 마운트를 해제하지 못했습니다."
 
-#: usr/lib/live-installer/main.py:1159
+#: usr/lib/live-installer/main.py:1288
 msgid "Please choose a language"
 msgstr "언어를 선택해 주세요"
 
-#: usr/lib/live-installer/main.py:1199 usr/lib/live-installer/main.py:1278
+#: usr/lib/live-installer/main.py:1319 usr/lib/live-installer/main.py:1398
 msgid "Install"
 msgstr "설치하기"
 
-#: usr/lib/live-installer/main.py:1205
+#: usr/lib/live-installer/main.py:1325
 msgid "Warning"
 msgstr "알림"
 
-#: usr/lib/live-installer/main.py:1205
+#: usr/lib/live-installer/main.py:1325
 #, python-format
 msgid "This will delete all the data on %s. Are you sure?"
 msgstr "%s의 모든 데이터를 삭제합니다. 진행할까요?"
 
-#: usr/lib/live-installer/main.py:1226
+#: usr/lib/live-installer/main.py:1346
 msgid ""
 "Please indicate a filesystem to format the root (/) partition with before "
 "proceeding."
 msgstr "진행하시기 전에 루트 (/) 파티션을 포맷할 파일시스템을 지정해 주세요."
 
-#: usr/lib/live-installer/main.py:1230
+#: usr/lib/live-installer/main.py:1350
 msgid "Please select a root (/) partition."
 msgstr "루트 (/) 파티션을 선택해 주세요."
 
-#: usr/lib/live-installer/main.py:1231
+#: usr/lib/live-installer/main.py:1351
 msgid ""
 "A root partition is needed to install Linux Mint on.\n"
 "\n"
@@ -650,28 +679,28 @@ msgstr ""
 " - 권장 크기: 30GB\n"
 " - 권장 파일시스템 포맷: ext4\n"
 
-#: usr/lib/live-installer/main.py:1249
+#: usr/lib/live-installer/main.py:1369
 #, python-format
 msgid ""
 "%s is not an EFI System Partition. Please edit the partition type or flags, "
 "or select another partition."
-msgstr ""
+msgstr "%s는 EFI 시스템 파티션이 아닙니다. 파티션 형식이나 플래그를 수정하거나, 다른 파티션을 선택하세요."
 
-#: usr/lib/live-installer/main.py:1252
+#: usr/lib/live-installer/main.py:1372
 #, python-format
 msgid "The EFI partition (%s) is too small. It must be at least 35MB."
-msgstr ""
+msgstr "EFI 파티션 (%s)의 크기가 너무 작습니다. 35MB 이상이어야 합니다."
 
-#: usr/lib/live-installer/main.py:1259
+#: usr/lib/live-installer/main.py:1379
 #, python-format
 msgid "The EFI partition (%s) must be formatted as vfat."
-msgstr ""
+msgstr "EFI 파티션 (%s)은 반드시 vfat로 포맷해야 합니다."
 
-#: usr/lib/live-installer/main.py:1263
+#: usr/lib/live-installer/main.py:1383
 msgid "Please select an EFI partition."
 msgstr "EFI 파티션을 선택해 주세요."
 
-#: usr/lib/live-installer/main.py:1263
+#: usr/lib/live-installer/main.py:1383
 msgid ""
 "An EFI system partition is needed with the following requirements:\n"
 "\n"
@@ -684,172 +713,173 @@ msgid ""
 "partition of the disk as the EFI system partition.\n"
 " "
 msgstr ""
+"EFI 시스템 파티션에 필요한 항목입니다:\n"
+"\n"
+" - 마운트 포인트: /boot/efi\n"
+" - 파티션 형식: EFI 시스템 파티션 ('esp' 플래그)\n"
+" - 크기: 최소 35MB (100MB 이상을 추천합니다)\n"
+" - 포맷: vfat 또는 fat32\n"
+"\n"
+"Windows와의 호환성 보장을 위해, 디스크의 첫 번째 파티션을 EFI 시스템 파티션으로 사용하시길 권합니다.\n"
+" "
 
-#: usr/lib/live-installer/main.py:1344
+#: usr/lib/live-installer/main.py:1464
 msgid "On"
-msgstr ""
+msgstr "켜기"
 
-#: usr/lib/live-installer/main.py:1344
+#: usr/lib/live-installer/main.py:1464
 msgid "Off"
-msgstr ""
+msgstr "끄기"
 
-#: usr/lib/live-installer/main.py:1396
+#: usr/lib/live-installer/main.py:1516
 msgid "Localization"
 msgstr "현지화"
 
-#: usr/lib/live-installer/main.py:1397
+#: usr/lib/live-installer/main.py:1517
 msgid "Language: "
 msgstr "언어: "
 
-#: usr/lib/live-installer/main.py:1398
+#: usr/lib/live-installer/main.py:1518
 msgid "Timezone: "
 msgstr "시간대: "
 
-#: usr/lib/live-installer/main.py:1399
+#: usr/lib/live-installer/main.py:1519
 msgid "Keyboard layout: "
 msgstr "키보드: "
 
-#: usr/lib/live-installer/main.py:1401
+#: usr/lib/live-installer/main.py:1521
 msgid "User settings"
 msgstr "사용자 설정"
 
-#: usr/lib/live-installer/main.py:1402
+#: usr/lib/live-installer/main.py:1522
 msgid "Real name: "
 msgstr "실명: "
 
-#: usr/lib/live-installer/main.py:1403
+#: usr/lib/live-installer/main.py:1523
 msgid "Username: "
 msgstr "사용자 아이디: "
 
-#: usr/lib/live-installer/main.py:1404
+#: usr/lib/live-installer/main.py:1524
 msgid "Automatic login: "
 msgstr "자동 로그인: "
 
-#: usr/lib/live-installer/main.py:1405
+#: usr/lib/live-installer/main.py:1525
 msgid "Home encryption: "
 msgstr "홈 암호화: "
 
-#: usr/lib/live-installer/main.py:1407
+#: usr/lib/live-installer/main.py:1527
 msgid "System settings"
 msgstr "시스템 설정"
 
-#: usr/lib/live-installer/main.py:1408
+#: usr/lib/live-installer/main.py:1528
 msgid "Computer's name: "
 msgstr "컴퓨터 이름: "
 
-#: usr/lib/live-installer/main.py:1411
+#: usr/lib/live-installer/main.py:1531
 msgid "Filesystem operations"
 msgstr "파일시스템 작업"
 
-#: usr/lib/live-installer/main.py:1412
+#: usr/lib/live-installer/main.py:1532
 #, python-format
 msgid "Install bootloader on %s"
 msgstr "%s에 부트로더를 설치합니다"
 
-#: usr/lib/live-installer/main.py:1412
+#: usr/lib/live-installer/main.py:1532
 msgid "Do not install bootloader"
 msgstr "부트로더를 설치하지 않습니다"
 
-#: usr/lib/live-installer/main.py:1414
+#: usr/lib/live-installer/main.py:1534
 msgid "Use already-mounted /target."
 msgstr "이미-장착된 /target을 사용합니다."
 
-#: usr/lib/live-installer/main.py:1416
+#: usr/lib/live-installer/main.py:1536
 #, python-format
 msgid "Automated installation on %s"
 msgstr "%s에 자동 설치"
 
-#: usr/lib/live-installer/main.py:1417
+#: usr/lib/live-installer/main.py:1537
 msgid "Disk Encryption: "
 msgstr "디스크 암호화: "
 
-#: usr/lib/live-installer/main.py:1421
+#: usr/lib/live-installer/main.py:1541
 #, python-format
 msgid "Format %(path)s as %(filesystem)s"
 msgstr "%(path)s를 %(filesystem)s로 포맷합니다"
 
-#: usr/lib/live-installer/main.py:1424
+#: usr/lib/live-installer/main.py:1544
 #, python-format
 msgid "Mount %(path)s as %(mount)s"
 msgstr "%(path)s를 %(mount)s로 마운트 합니다"
 
-#: usr/lib/live-installer/main.py:1426
+#: usr/lib/live-installer/main.py:1546
 msgid "Swapfile: "
-msgstr ""
+msgstr "스왑 파일: "
 
-#: usr/lib/live-installer/main.py:1437
+#: usr/lib/live-installer/main.py:1557
 msgid ""
 "The installation is now complete. Do you want to restart your computer to "
 "use the new system?"
 msgstr "설치를 마쳤습니다 다시 시작해서 새로운 시스템을 사용하시겠습니까?"
 
-#: usr/lib/live-installer/main.py:1452
+#: usr/lib/live-installer/main.py:1572
 msgid ""
 "The installation is now paused. Please read the instructions on the page "
 "carefully before clicking Next to finish the installation."
 msgstr "설치를 멈췄습니다. 설치를 마치기 전에 안내 사항을 잘 읽어 주세요."
 
-#: usr/lib/live-installer/main.py:1476
+#: usr/lib/live-installer/main.py:1596
 msgid "OEM config error"
-msgstr ""
+msgstr "OEM 설정 오류"
 
-#: usr/lib/live-installer/main.py:1531
+#: usr/lib/live-installer/main.py:1651
 msgid "Installation error"
 msgstr "설치 중 오류가 생겼습니다"
 
 #: usr/lib/live-installer/partitioning.py:103
 msgid "unknown error"
-msgstr ""
+msgstr "알 수 없는 오류"
 
-#: usr/lib/live-installer/partitioning.py:167
+#: usr/lib/live-installer/partitioning.py:174
 msgid "B"
 msgstr "B"
 
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
 msgid "kB"
 msgstr "kB"
 
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
 msgid "MB"
 msgstr "MB"
 
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
-msgid "GB"
-msgstr "GB"
-
-#: usr/lib/live-installer/partitioning.py:167
-#: usr/lib/live-installer/partitioning.py:567
+#: usr/lib/live-installer/partitioning.py:174
+#: usr/lib/live-installer/partitioning.py:582
 msgid "TB"
 msgstr "TB"
 
-#: usr/lib/live-installer/partitioning.py:172
+#: usr/lib/live-installer/partitioning.py:180
+#: usr/lib/live-installer/partitioning.py:181
 msgid "Removable:"
 msgstr "이동식 장치:"
 
-#: usr/lib/live-installer/partitioning.py:269
+#: usr/lib/live-installer/partitioning.py:279
 msgid "Assign to /"
 msgstr "/로 할당합니다"
 
-#: usr/lib/live-installer/partitioning.py:272
+#: usr/lib/live-installer/partitioning.py:282
 msgid "Assign to /home"
 msgstr "/home으로 할당합니다"
 
-#: usr/lib/live-installer/partitioning.py:278
+#: usr/lib/live-installer/partitioning.py:288
 msgid "Assign to /boot/efi"
 msgstr "/boot/efi로 할당합니다"
 
-#: usr/lib/live-installer/partitioning.py:284
+#: usr/lib/live-installer/partitioning.py:294
 msgid "Assign to swap"
-msgstr ""
+msgstr "스왑에 할당"
 
-#: usr/lib/live-installer/partitioning.py:344
-msgid "Installation Tool"
-msgstr "설치 도구"
-
-#: usr/lib/live-installer/partitioning.py:345
+#: usr/lib/live-installer/partitioning.py:357
 #, python-format
 msgid ""
 "No partition table was found on the hard drive: %s. Do you want the "
@@ -859,69 +889,61 @@ msgstr ""
 "하드 드라이브에서 파티션 테이블이 발견되지 않았습니다: %s. 설치 프로그램이 사용자를 위한 여러 개의 파티션을 생성하도록 하시겠습니까? "
 "참고: 이는 현재 디스크에 있는 모든 데이터를 지울 것입니다."
 
-#: usr/lib/live-installer/partitioning.py:511
+#: usr/lib/live-installer/partitioning.py:526
 #, python-format
 msgid ""
 "The partition table couldn't be written for %s. Restart the computer and try "
 "again."
 msgstr "%s 파티션 테이블을 쓸 수 없습니다. 컴퓨터를 다시 시작한 후 다시 시도해 보세요."
 
-#: usr/lib/live-installer/partitioning.py:552
+#: usr/lib/live-installer/partitioning.py:567
 #, python-format
 msgid ""
 "The partition %s could not be created. The installation will stop. Restart "
 "the computer and try again."
 msgstr "%s 파티션을 만들 수 없습니다. 설치를 멈춥니다. 컴퓨터를 다시 시작한 후 다시 시도해 보세요."
 
-#: usr/lib/live-installer/partitioning.py:611
+#: usr/lib/live-installer/partitioning.py:626
 msgid "Logical partition"
 msgstr "논리 파티션"
 
-#: usr/lib/live-installer/partitioning.py:612
+#: usr/lib/live-installer/partitioning.py:627
 msgid "Extended partition"
 msgstr "확장 파티션"
 
-#: usr/lib/live-installer/partitioning.py:616
+#: usr/lib/live-installer/partitioning.py:631
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: usr/lib/live-installer/partitioning.py:732
+#: usr/lib/live-installer/partitioning.py:747
 msgid "Edit partition"
 msgstr "파티션 편집하기"
 
-#: usr/lib/live-installer/partitioning.py:733
+#: usr/lib/live-installer/partitioning.py:748
 msgid "Device:"
 msgstr "장치:"
 
-#: usr/lib/live-installer/partitioning.py:735
+#: usr/lib/live-installer/partitioning.py:750
 msgid "Format as:"
 msgstr "포맷 형식:"
 
-#: usr/lib/live-installer/partitioning.py:736
+#: usr/lib/live-installer/partitioning.py:751
 msgid "Mount point:"
 msgstr "마운트 포인트:"
 
-#: usr/lib/live-installer/timezones.py:146
+#: usr/lib/live-installer/timezones.py:145
 msgid "Select timezone"
-msgstr ""
+msgstr "시간대 설정"
 
 #: usr/share/live-installer/interface.ui:15
 #: usr/share/live-installer/interface.ui:26
 msgid " "
 msgstr " "
 
-#: usr/share/live-installer/interface.ui:503
-msgid "Region"
-msgstr ""
-
-#: usr/share/live-installer/interface.ui:544
-msgid "City"
-msgstr ""
-
-#: usr/share/live-installer/interface.ui:1199
+#: usr/share/live-installer/interface.ui:1200
 msgid "Erase a disk and install LMDE on it."
 msgstr "디스크를 지우고 LMDE를 설치합니다."
 
-#: usr/share/live-installer/interface.ui:1363
+#: usr/share/live-installer/interface.ui:1364
 msgid "Manually create, resize or choose partitions for LMDE."
 msgstr "LMDE를 위한 파티션을 수동으로 만들거나, 크기를 조절하거나 선택할 수 있습니다."
