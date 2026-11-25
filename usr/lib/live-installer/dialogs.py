@@ -3,6 +3,8 @@ import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
 
+ACCEPT_RESPONSES = (Gtk.ResponseType.YES, Gtk.ResponseType.APPLY, Gtk.ResponseType.OK, Gtk.ResponseType.ACCEPT)
+
 def main_window():
     ''' The installer window, which the dialogs belong to '''
     for window in Gtk.Window.list_toplevels():
@@ -26,28 +28,36 @@ class Dialog(Gtk.MessageDialog):
             self.set_transient_for(parent)
             self.set_modal(True)
 
-    def show(self):
+    def close(self):
+        self.destroy()
+        if self.parent_window is not None:
+            self.parent_window.present()
+
+    def show(self, callback=None):
+        ''' With a callback, the dialog isn't modal and its answer is passed to the callback '''
+        if callback is not None:
+            def on_response(dialog, response):
+                self.close()
+                callback(response in ACCEPT_RESPONSES)
+            self.set_modal(False)
+            self.connect("response", on_response)
+            self.present()
+            return None
         try:
-            response = self.run()
-            if response in (Gtk.ResponseType.YES, Gtk.ResponseType.APPLY, Gtk.ResponseType.OK, Gtk.ResponseType.ACCEPT):
-                return True
-            else:
-                return False
+            return self.run() in ACCEPT_RESPONSES
         finally:
-            self.destroy()
-            if self.parent_window is not None:
-                self.parent_window.present()
+            self.close()
 
 def MessageDialog(*args):
     dialog = Dialog(Gtk.MessageType.INFO, Gtk.ButtonsType.NONE, *args)
     dialog.add_button(_("OK"), Gtk.ResponseType.OK)
     return dialog.show()
 
-def QuestionDialog(*args):
+def QuestionDialog(*args, callback=None):
     dialog = Dialog(Gtk.MessageType.QUESTION, Gtk.ButtonsType.NONE, *args)
     dialog.add_button(_("No"), Gtk.ResponseType.NO)
     dialog.add_button(_("Yes"), Gtk.ResponseType.YES)
-    return dialog.show()
+    return dialog.show(callback)
 
 def WarningDialog(*args):
     dialog = Dialog(Gtk.MessageType.WARNING, Gtk.ButtonsType.NONE, *args)

@@ -1554,11 +1554,11 @@ class InstallerWindow:
 
     @idle
     def show_reboot_dialog(self):
-        reboot = QuestionDialog(_("Installation finished"), _("The installation is now complete. Do you want to restart your computer to use the new system?"))
-        if self.showing_last_dialog:
+        def on_answer(reboot):
             self.showing_last_dialog = False
-        if reboot:
-            os.system('reboot')
+            if reboot:
+                os.system('reboot')
+        QuestionDialog(_("Installation finished"), _("The installation is now complete. Do you want to restart your computer to use the new system?"), callback=on_answer)
 
     @idle
     def pause_installation(self):
