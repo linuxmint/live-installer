@@ -3,6 +3,7 @@
 from installer import InstallerEngine, Setup
 from dialogs import MessageDialog, QuestionDialog, ErrorDialog, WarningDialog, ConfirmDialog
 import distro
+import mint_detect
 import timezones
 import partitioning
 import gettext
@@ -52,7 +53,7 @@ HAS_LOWER_REGEX = r"[A-Z]+"
 
 DISTRIBUTION = distro.name()
 VERSION = distro.version()
-IS_MINT = os.path.exists("/usr/share/doc/ubuntu-system-adjustments/copyright") or "ubuntu" in distro.like()
+IS_MINT = mint_detect.is_mint()
 
 KEYBOARD_OVERRIDES = {
     "nl_NL": ("us", "intl"),
