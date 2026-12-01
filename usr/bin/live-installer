@@ -16,6 +16,10 @@ fi
 
 optimize='OO'; case "$*" in *--debug*) unset optimize; esac
 
+# Set LC_CTYPE to en_US. en_US has support to choose the right font for Asian languages.
+# See https://github.com/linuxmint/mint27-beta/issues/72
+export LC_CTYPE=en_US.UTF-8
+
 # Slideshow is broken in virtualbox without this.
 export WEBKIT_DISABLE_COMPOSITING_MODE=1
 
