@@ -220,6 +220,13 @@ class InstallerWindow:
 
         self.builder.get_object("entry_passphrase").connect("changed", self.assign_passphrase)
         self.builder.get_object("entry_passphrase2").connect("changed", self.assign_passphrase)
+
+        entry = self.builder.get_object("entry_passphrase")
+        entry.set_icon_from_icon_name(Gtk.EntryIconPosition.SECONDARY, "view-reveal-symbolic")
+        entry.set_icon_activatable(Gtk.EntryIconPosition.SECONDARY, True)
+        entry.set_icon_tooltip_text(Gtk.EntryIconPosition.SECONDARY, _("Show the password"))
+        entry.connect("icon-press", self.toggle_password_visibility, ("entry_passphrase", "entry_passphrase2"))
+
         self.builder.get_object("radio_automated").connect("toggled", self.assign_type_options)
         self.builder.get_object("radio_manual").connect("toggled", self.assign_type_options)
         self.builder.get_object("check_encrypt").connect("notify::active", self.assign_type_options)
@@ -292,7 +299,7 @@ class InstallerWindow:
         entry.set_icon_from_icon_name(Gtk.EntryIconPosition.SECONDARY, "view-reveal-symbolic")
         entry.set_icon_activatable(Gtk.EntryIconPosition.SECONDARY, True)
         entry.set_icon_tooltip_text(Gtk.EntryIconPosition.SECONDARY, _("Show the password"))
-        entry.connect("icon-press", self.toggle_password_visibility)
+        entry.connect("icon-press", self.toggle_password_visibility, ("entry_password", "entry_confirm"))
 
         for name in ("switch_password_login", "switch_encrypt_home"):
             self.builder.get_object(name).connect("notify::active", self.assign_login_options)
@@ -611,11 +618,11 @@ class InstallerWindow:
 
         return error
 
-    def toggle_password_visibility(self, entry, icon_pos, event):
+    def toggle_password_visibility(self, entry, icon_pos, event, names):
         if icon_pos != Gtk.EntryIconPosition.SECONDARY:
             return
         visible = not entry.get_visibility()
-        for name in ("entry_password", "entry_confirm"):
+        for name in names:
             self.builder.get_object(name).set_visibility(visible)
         entry.set_icon_from_icon_name(Gtk.EntryIconPosition.SECONDARY, "view-conceal-symbolic" if visible else "view-reveal-symbolic")
         entry.set_icon_tooltip_text(Gtk.EntryIconPosition.SECONDARY, _("Hide the password") if visible else _("Show the password"))
@@ -743,7 +750,6 @@ class InstallerWindow:
         self.setup.passphrase1 = self.builder.get_object("entry_passphrase").get_text()
         self.setup.passphrase2 = self.builder.get_object("entry_passphrase2").get_text()
 
-        self.validate_entry(self.builder.get_object("entry_passphrase"), self.get_password_regex(), PASSWORD_LENGTHS, also_true=self.setup.luks)
         self.validate_entry(self.builder.get_object("entry_passphrase2"), self.get_password_regex(), PASSWORD_LENGTHS, check_match=self.setup.passphrase1, also_true=self.setup.luks)
 
         self.update_next_button()
