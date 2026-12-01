@@ -20,6 +20,7 @@ class InstallerEngine:
 
     swapfile_created = False
     resume_arguments = []
+    online_packages = []
 
     def __init__(self, setup):
         self.setup = setup
@@ -152,6 +153,58 @@ class InstallerEngine:
         except Exception as e:
             print("Failed to copy the logs: %s" % e)
 
+    def write_choices(self, name):
+        print(" --> Writing the installation choices")
+        setup = self.setup
+        lines = ["Language: %s" % setup.language,
+                 "Timezone: %s" % setup.timezone,
+                 "Keyboard model: %s (%s)" % (setup.keyboard_model_description, setup.keyboard_model),
+                 "Keyboard layout: %s (%s)" % (setup.keyboard_layout_description, setup.keyboard_layout),
+                 "Keyboard variant: %s (%s)" % (setup.keyboard_variant_description, setup.keyboard_variant),
+                 "",
+                 "Real name: %s" % setup.real_name,
+                 "Username: %s" % setup.username,
+                 "Automatic login: %s" % setup.autologin,
+                 "Home encryption: %s" % setup.ecryptfs,
+                 "Computer's name: %s" % setup.hostname,
+                 ""]
+        if not setup.oem_config:
+            if setup.skip_mount:
+                lines.append("Installation type: custom, using the filesystems already mounted at /target")
+            elif setup.automated:
+                lines.append("Installation type: automated, on %s (%s)" % (setup.disk, setup.diskname))
+                lines.append("Disk encryption: %s" % setup.luks)
+            else:
+                lines.append("Installation type: manual partitioning")
+                for partition in setup.partitions:
+                    if partition.format_as:
+                        lines.append("Format %s as %s" % (partition.path, partition.format_as))
+                for partition in setup.partitions:
+                    if partition.mount_as:
+                        lines.append("Mount %s as %s" % (partition.path, partition.mount_as))
+            lines.append("Bootloader: %s" % (setup.grub_device or "not installed"))
+            if self.swapfile_created:
+                lines.append("Swapfile: %d MB" % (os.path.getsize("/target/swapfile") // (1024 * 1024)))
+            else:
+                lines.append("Swapfile: none")
+            if self.resume_arguments:
+                lines.append("Hibernation: %s" % " ".join(self.resume_arguments))
+            lines.append("")
+        lines.append("Packages installed from the network:")
+        if self.online_packages:
+            lines.extend("  " + package for package in self.online_packages)
+        else:
+            lines.append("  none")
+        try:
+            os.makedirs("/target/var/log/installer", exist_ok=True)
+            path = "/target/var/log/installer/" + name
+            with open(path, "w", encoding="utf-8") as fd:
+                fd.write("\n".join(lines) + "\n")
+            os.chmod(path, 0o640)
+            shutil.chown(path, group="adm")
+        except Exception as e:
+            print("Failed to write the installation choices: %s" % e)
+
     def setup_locale(self):
         print(" --> Setting the locale")
         os.system("echo \"%s.UTF-8 UTF-8\" >> /target/etc/locale.gen" % self.setup.language)
@@ -249,8 +302,18 @@ class InstallerEngine:
             print("    No language packages to install")
             return
         print("    Installing %s" % " ".join(packages))
+        installed_before = {package.name for package in cache if package.is_installed}
         if self.do_run_in_chroot("DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends %s" % " ".join(packages)) != 0:
             print("    The language packages could not be installed")
+        # The packages we asked for, and the ones apt added to them
+        cache = apt.Cache(rootdir="/target")
+        names = set(packages) | {package.name for package in cache if package.is_installed and package.name not in installed_before}
+        self.online_packages = []
+        for name in sorted(names):
+            if cache[name].is_installed:
+                self.online_packages.append("%s %s" % (name, cache[name].installed.version))
+            else:
+                self.online_packages.append("%s [Failed]" % name)
 
     def setup_keyboard(self):
         print(" --> Setting the keyboard")
@@ -335,6 +398,7 @@ class InstallerEngine:
             live_packages = self.keep_language_packages(fd.read().split())
         os.system("apt-get remove --purge --yes --force-yes %s" % " ".join(live_packages))
         os.system("rm -f /oem/live-packages.list")
+        self.write_choices("choices-oem-config.log")
         os.system("rm -f /target")
         os.system("touch /oem/done.flag") # Leave a flag for mintsystem to clean up the OEM user account
 
@@ -916,6 +980,7 @@ class InstallerEngine:
         self.update_progress(95, True, False, _("Cleaning APT"))
         self.clean_apt()
 
+        self.write_choices("choices.log")
         self.copy_logs()
 
         # now unmount it
