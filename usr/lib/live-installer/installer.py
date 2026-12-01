@@ -62,8 +62,11 @@ class InstallerEngine:
         fp = open("/target/dev/shm/.passwd", "w")
         fp.write(self.setup.username +  ":" + self.setup.password1 + "\n")
         fp.close()
-        self.do_run_in_chroot("cat /dev/shm/.passwd | chpasswd")
-        os.system("rm -f /target/dev/shm/.passwd")
+        try:
+            if self.do_run_in_chroot("chpasswd < /dev/shm/.passwd") != 0:
+                raise Exception(_("The password could not be set. The installation will stop."))
+        finally:
+            os.system("rm -f /target/dev/shm/.passwd")
 
         # Set autologin
         if self.setup.oem_mode:
@@ -905,7 +908,7 @@ class InstallerEngine:
     def do_run_in_chroot(self, command):
         command = command.replace('"', "'").strip()
         print("chroot /target/ /bin/sh -c \"%s\"" % command)
-        os.system("chroot /target/ /bin/sh -c \"%s\"" % command)
+        return os.system("chroot /target/ /bin/sh -c \"%s\"" % command)
 
     def do_configure_grub(self):
         self.update_progress(85, True, False, _("Configuring bootloader"))
