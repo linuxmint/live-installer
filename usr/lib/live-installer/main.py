@@ -493,7 +493,7 @@ class InstallerWindow:
         self.column11.set_title(_("Variant"))
         self.builder.get_object("entry_test_kb").set_placeholder_text(_("Type here to test your keyboard layout"))
         self.builder.get_object("entry_test_kb").set_icon_from_icon_name(Gtk.EntryIconPosition.PRIMARY, "input-keyboard-symbolic")
-        self.builder.get_object("label_non_latin").set_text(_("* Your username, your computer's name and your password should only contain Latin characters. In addition to your selected layout, English (US) is set as the default. You can switch layouts by pressing Super+Space."))
+        self.builder.get_object("label_non_latin").set_text(_("* Your username, your computer's name and your password should only contain ASCII characters. In addition to your selected layout, English (US) is set as the default. You can switch layouts by pressing Super+Space."))
 
         # User page
         self.builder.get_object("label_name").set_text(_("Your name:"))
