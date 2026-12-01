@@ -480,7 +480,10 @@ class InstallerWindow:
 
         # Language page
         self.language_column.set_title(_("Language"))
-        self.builder.get_object("label_location").set_label(_("Location"))
+        self.builder.get_object("label_location").set_label(_("Formats"))
+        tooltip = _("The format used for numbers, dates and currencies.")
+        self.builder.get_object("label_location").set_tooltip_text(tooltip)
+        self.builder.get_object("combo_location").set_tooltip_text(tooltip)
         self.builder.get_object("label_region").set_label(_("Region"))
         self.builder.get_object("label_city").set_label(_("City"))
 
