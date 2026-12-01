@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import time
 import gettext
+import apt
 import parted
 import partitioning
 from functools import cmp_to_key
@@ -165,25 +166,36 @@ class InstallerEngine:
         os.system("rm -f /target/etc/localtime")
         os.system("ln -s /usr/share/zoneinfo/%s /target/etc/localtime" % self.setup.timezone)
 
-    def keep_language_packages(self, packages):
+    def get_language_packages(self):
+        # The packages of the chosen language with the package they depend on, from the mintlocale table
         language, _separator, country = self.setup.language.partition("_")
         country = country.split("@")[0].lower()
-        removable = set(packages)
-        keep = set()
+        packages = []
         try:
             with open("/usr/share/linuxmint/mintlocale/language_packs", "r", encoding="utf-8") as fd:
                 for line in fd:
                     columns = line.strip().split(":")
                     if len(columns) != 4 or columns[1] not in ("", language):
                         continue
-                    package = columns[3]
+                    dependency, package = columns[2], columns[3]
                     names = [package + "LANG", package + "LANG-COUNTRY"] if package.endswith("-") else [package]
                     for name in names:
-                        name = name.replace("LANG", language).replace("COUNTRY", country)
-                        if name in removable:
-                            keep.add(name)
+                        packages.append((name.replace("LANG", language).replace("COUNTRY", country), dependency))
         except OSError as e:
             print("Could not read the mintlocale language packs: %s" % e)
+        if language == "zh":
+            # The language packs of Chinese are named after the script, not the language or the country
+            if country in ("tw", "hk"):
+                script = "hant"
+            else:
+                script = "hans"
+            packages.append(("language-pack-zh-%s" % script, ""))
+            packages.append(("language-pack-gnome-zh-%s" % script, "gvfs"))
+        return packages
+
+    def keep_language_packages(self, packages):
+        removable = set(packages)
+        keep = {name for name, dependency in self.get_language_packages() if name in removable}
         to_scan = set(keep)
         while to_scan:
             output = subprocess.getoutput("dpkg-query -W -f='${Pre-Depends},${Depends},${Recommends}\\n' %s 2>/dev/null" % " ".join(to_scan))
@@ -217,6 +229,28 @@ class InstallerEngine:
                 os.system("cp %s /target/debs/" % l10n)
             self.do_run_in_chroot("dpkg -i /debs/*")
             os.system("rm -rf /target/debs")
+
+    def install_language_support(self):
+        print(" --> Installing language support")
+        if self.setup.oem_mode or self.setup.language == "en_US":
+            return
+        # Without a network connection nothing is installed and the installation carries on
+        self.do_run_in_chroot("apt-get update")
+        cache = apt.Cache(rootdir="/target")
+        packages = []
+        for name, dependency in self.get_language_packages():
+            if name not in cache or cache[name].is_installed or name in packages:
+                continue
+            # The translations of an application are only installed with the application
+            if dependency != "" and (dependency not in cache or not cache[dependency].is_installed):
+                continue
+            packages.append(name)
+        if not packages:
+            print("    No language packages to install")
+            return
+        print("    Installing %s" % " ".join(packages))
+        if self.do_run_in_chroot("DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends %s" % " ".join(packages)) != 0:
+            print("    The language packages could not be installed")
 
     def setup_keyboard(self):
         print(" --> Setting the keyboard")
@@ -282,6 +316,9 @@ class InstallerEngine:
 
         self.update_progress(50, False, False, _("Localizing packages"))
         self.setup_localization()
+
+        self.update_progress(55, False, False, _("Installing language support..."))
+        self.install_language_support()
 
         self.update_progress(60, False, False, _("Setting keyboard options"))
         self.setup_keyboard()
@@ -767,6 +804,9 @@ class InstallerEngine:
 
         self.update_progress(65, False, False, _("Localizing packages"))
         self.setup_localization()
+
+        self.update_progress(67, False, False, _("Installing language support..."))
+        self.install_language_support()
 
         if os.path.exists("/etc/linuxmint/info"):
             # drivers
