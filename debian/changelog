@@ -1,3 +1,21 @@
+live-installer (2026.12.01) adrien; urgency=medium
+
+  [ Michael Webster ]
+  * Speed up the slideshow
+  * dialogs: Don't block the installer window with the reboot dialog
+
+  [ Clement Lefebvre ]
+  * l10n: Update POT
+  * password: Check the return code for chpasswd
+  * password: Fix ASCII password error message
+  * password: Allow non-ASCII characters
+  * advanced mode: Set /target permissions/ownership, mention crypttab
+  * Set LC_CTYPE to en_US. en_US has support to choose the right font for Asian languages.
+  * Download missing language packages for the selected locale
+  * debug: Add more info to /var/log/installer
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 01 Dec 2026 16:12:40 +0000
+
 live-installer (2026.11.24) adrien; urgency=medium
 
   * l10n: Update translations
