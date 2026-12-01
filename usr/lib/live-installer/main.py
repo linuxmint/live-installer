@@ -529,6 +529,7 @@ class InstallerWindow:
         self.builder.get_object("label_advanced_intro").set_label(_("The defaults on this page suit most computers. If you are unsure, leave them as they are."))
         self.builder.get_object("label_encrypt").set_text(_("Encrypt the system partition"))
         self.builder.get_object("label_encrypt_hint").set_label(_("This encrypts the partition the system is installed on, including the swapfile and temporary files. Every user needs the passphrase, which is asked before the boot sequence."))
+        self.builder.get_object("label_passphrase_tip").set_label(_("Avoid accents and special characters. If the keyboard layout ever failed to load at startup, English (US) would be used instead. This could make these characters hard to type and prevent you from accessing your computer."))
         for hint in ("label_encrypt_hint",):
             label = self.builder.get_object(hint)
             label.set_no_show_all(True)
