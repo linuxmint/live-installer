@@ -353,6 +353,9 @@ class InstallerEngine:
         self.do_run_in_chroot("rm /etc/default/keyboard")
         self.do_run_in_chroot("mv /etc/default/keyboard.new /etc/default/keyboard")
 
+        # Regenerate the cached console keymap (/etc/console-setup/cached_*).
+        self.do_run_in_chroot("setupcon --save-only")
+
     def clean_apt(self):
         print(" --> Cleaning APT")
         os.system("chroot /target/ /bin/sh -c \"dpkg --configure -a\"")
