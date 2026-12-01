@@ -363,6 +363,12 @@ class InstallerEngine:
                 self.mount_partitions()
             self.create_swapfile()
 
+        if self.setup.skip_mount:
+            # In advanced mode, the target filesystem is mounted by the user
+            # make sure its permissions/ownership are set properly
+            os.system("chown root:root /target")
+            os.system("chmod 755 /target")
+
         # Transfer the files
         SOURCE = "/source/"
         DEST = "/target/"
