@@ -597,7 +597,6 @@ class InstallerWindow:
                     error = _("The entry is too long.")
                     break
 
-            r = re.fullmatch(validate_regex, value)
             if validate_regex != None and (not re.fullmatch(validate_regex, value)):
                 error = _("This field contains invalid characters.")
                 break
@@ -682,11 +681,17 @@ class InstallerWindow:
         self.validate_user_page()
         self.setup.print_setup()
 
+    def get_password_regex(self):
+        # Passwords and passphrases have to be typeable on the English (US) layout which is added to the non-Latin ones
+        if "us," in self.setup.keyboard_layout:
+            return PASSWORD_REGEX
+        return None
+
     def assign_password(self, widget):
         self.setup.password1 = self.builder.get_object("entry_password").get_text()
         self.setup.password2 = self.builder.get_object("entry_confirm").get_text()
 
-        self.validate_entry(self.builder.get_object("entry_confirm"), PASSWORD_REGEX, PASSWORD_LENGTHS, check_match=self.setup.password1)
+        self.validate_entry(self.builder.get_object("entry_confirm"), self.get_password_regex(), PASSWORD_LENGTHS, check_match=self.setup.password1)
         self.validate_user_page()
         self.setup.print_setup()
 
@@ -738,8 +743,8 @@ class InstallerWindow:
         self.setup.passphrase1 = self.builder.get_object("entry_passphrase").get_text()
         self.setup.passphrase2 = self.builder.get_object("entry_passphrase2").get_text()
 
-        self.validate_entry(self.builder.get_object("entry_passphrase"), PASSWORD_REGEX, PASSWORD_LENGTHS, also_true=self.setup.luks)
-        self.validate_entry(self.builder.get_object("entry_passphrase2"), PASSWORD_REGEX, PASSWORD_LENGTHS, check_match=self.setup.passphrase1, also_true=self.setup.luks)
+        self.validate_entry(self.builder.get_object("entry_passphrase"), self.get_password_regex(), PASSWORD_LENGTHS, also_true=self.setup.luks)
+        self.validate_entry(self.builder.get_object("entry_passphrase2"), self.get_password_regex(), PASSWORD_LENGTHS, check_match=self.setup.passphrase1, also_true=self.setup.luks)
 
         self.update_next_button()
         self.setup.print_setup()
