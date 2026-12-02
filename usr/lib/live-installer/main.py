@@ -278,11 +278,17 @@ class InstallerWindow:
             elif i == partitioning.IDX_PART_DESCRIPTION:
                 text.set_property("ellipsize", Pango.EllipsizeMode.END)
                 col.set_min_width(170)
+            elif i == partitioning.IDX_PART_TYPE:
+                # The subvolumes of a btrfs partition follow its type, the minimum width is set when there are any
+                text.set_property("ellipsize", Pango.EllipsizeMode.END)
+                col.set_min_width(70)
+                col.set_max_width(190)
             else:
                 col.set_min_width({partitioning.IDX_PART_MOUNT_AS: 100, partitioning.IDX_PART_FORMAT_AS: 90,
                                    partitioning.IDX_PART_SIZE: 70, partitioning.IDX_PART_FREE_SPACE: 80}.get(i, 0))
             self.builder.get_object("treeview_disks").append_column(col)
-        self.builder.get_object("treeview_disks").set_tooltip_column(partitioning.IDX_PART_PATH)
+        self.builder.get_object("treeview_disks").set_has_tooltip(True)
+        self.builder.get_object("treeview_disks").connect("query-tooltip", partitioning.partitions_tooltip)
         # The disks are always expanded, so no expander arrows: the partitions are only slightly indented
         self.builder.get_object("treeview_disks").set_show_expanders(False)
         self.builder.get_object("treeview_disks").set_level_indentation(12)

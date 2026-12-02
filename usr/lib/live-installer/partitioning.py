@@ -189,6 +189,23 @@ def get_disks():
             print("Could not parse blkid output: %s (%s)" % (line, detail))
     return disks
 
+def partitions_tooltip(treeview, x, y, keyboard_mode, tooltip):
+    is_row, tree_x, tree_y, model, path, iter = treeview.get_tooltip_context(x, y, keyboard_mode)
+    if not is_row:
+        return False
+    row = model[iter]
+    partition = row[IDX_PART_OBJECT]
+    if partition is None:
+        tooltip.set_markup(row[IDX_PART_PATH])  # the name of a disk, which may be cut in the table
+        return True
+    if not row[IDX_PART_PATH]:
+        return False
+    text = row[IDX_PART_PATH]
+    if partition.subvolumes:
+        text += "\n" + _("Subvolumes: %s") % ", ".join(partition.subvolumes)
+    tooltip.set_text(text)
+    return True
+
 def build_partitions(_installer):
     global installer
     installer = _installer
@@ -207,6 +224,12 @@ def build_partitions(_installer):
     for mount_point in (EFI_MOUNT_POINT, SWAP_MOUNT_POINT):
         auto_assign_mount_point(mount_point)
     installer.builder.get_object("treeview_disks").expand_all()
+    # The type of a btrfs partition is followed by its subvolumes, as in "btrfs (@, @home)"
+    if any(partition.type == "btrfs" for partition in installer.setup.partitions):
+        type_width = 130
+    else:
+        type_width = 70
+    installer.builder.get_object("treeview_disks").get_column(IDX_PART_TYPE).set_min_width(type_width)
     installer.window.get_window().set_cursor(None)
     installer.window.set_sensitive(True)
 
@@ -235,6 +258,8 @@ def edit_partition_dialog(*args):
     if not iter: return
     row = model[iter]
     partition = row[IDX_PART_OBJECT]
+    if partition is None:
+        return  # a disk
     if (partition.partition.type != parted.PARTITION_EXTENDED and
         partition.partition.number != -1):
         dlg = PartitionDialog(partition.path,
@@ -448,8 +473,11 @@ class PartitionSetup(Gtk.TreeStore):
                 print("        . Appending partition %s..." % partition.name)
                 partition.size_percent = math.floor(partition.size_percent / sum_size_percent * 1000) / 10  # always rounded down
                 installer.setup.partitions.append(partition)
+                type_markup = '<span foreground="{}">{}</span>'.format(partition.color, partition.type)
+                if partition.subvolumes:
+                    type_markup += " (%s)" % GLib.markup_escape_text(", ".join(partition.subvolumes))
                 self.append(disk_iter, (os.path.basename(partition.name),
-                                        '<span foreground="{}">{}</span>'.format(partition.color, partition.type),
+                                        type_markup,
                                         partition.description,
                                         partition.format_as,
                                         partition.mount_as,
@@ -615,6 +643,7 @@ class Partition(object):
     format_as = ''
     mount_as = ''
     auto_mount_as = ''
+    subvolumes = []
 
     def __init__(self, partition):
         assert partition.type not in (parted.PARTITION_METADATA, parted.PARTITION_EXTENDED)
@@ -728,6 +757,15 @@ class Partition(object):
                 description = getoutput("su -c '{{ . {0}/etc/lsb-release && echo $DISTRIB_DESCRIPTION; }} || \
                                                 {{ . {0}/etc/os-release && echo $PRETTY_NAME; }}' mint".format(mount_point)) or 'Unix'
             self.description = description
+            if self.type == 'btrfs':
+                # Find the top subvolumes, such as @ and @home (not the ones nested in them).
+                subvolumes = []
+                for line in getoutput("btrfs subvolume list %s" % TMP_MOUNTPOINT).split("\n"):
+                    # That command prints one line per subvolume, ending with its path: "ID 256 gen 12 top level 5 path @home"
+                    match = re.search(r" path (.+)$", line)
+                    if match and "/" not in match.group(1):
+                        subvolumes.append(match.group(1))
+                self.subvolumes = sorted(subvolumes)
             self.os_fs_info = ': {0.description} ({0.type}; {0.size}; {0.free_space})'.format(self) if description else ': ' + self.type
             print("                  . self.description %s self.os_fs_info %s" % (self.description, self.os_fs_info))
         finally:
