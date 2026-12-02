@@ -262,15 +262,18 @@ def edit_partition_dialog(*args):
         return  # a disk
     if (partition.partition.type != parted.PARTITION_EXTENDED and
         partition.partition.number != -1):
+        # The system of a btrfs partition can be replaced, with its @ subvolume, while keeping the others
+        can_keep_subvolumes = partition.type == "btrfs" and "@" in partition.subvolumes
         dlg = PartitionDialog(partition.path,
                               row[IDX_PART_MOUNT_AS],
-                              row[IDX_PART_FORMAT_AS],
-                              row[IDX_PART_TYPE])
-        response_is_ok, mount_as, format_as = dlg.show()
+                              partition.format_as,
+                              partition.keep_subvolumes,
+                              can_keep_subvolumes)
+        response_is_ok, mount_as, format_as, keep_subvolumes = dlg.show()
         if response_is_ok:
-            assign_mount_point(partition, mount_as, format_as)
+            assign_mount_point(partition, mount_as, format_as, keep_subvolumes)
 
-def assign_mount_point(partition, mount_point, filesystem):
+def assign_mount_point(partition, mount_point, filesystem, keep_subvolumes=False):
     # Assign it in the treeview
     model = installer.builder.get_object("treeview_disks").get_model()
     for disk in model:
@@ -278,15 +281,17 @@ def assign_mount_point(partition, mount_point, filesystem):
             if partition == part[IDX_PART_OBJECT]:
                 part[IDX_PART_MOUNT_AS] = mount_point
                 part[IDX_PART_FORMAT_AS] = filesystem
+                if keep_subvolumes:
+                    part[IDX_PART_FORMAT_AS] = filesystem + " (new @)"
             elif mount_point == part[IDX_PART_MOUNT_AS]:
                 part[IDX_PART_MOUNT_AS] = ""
                 part[IDX_PART_FORMAT_AS] = ""
     # Assign it in our setup
     for part in installer.setup.partitions:
         if part == partition:
-            partition.mount_as, partition.format_as = mount_point, filesystem
+            partition.mount_as, partition.format_as, partition.keep_subvolumes = mount_point, filesystem, keep_subvolumes
         elif part.mount_as == mount_point:
-            part.mount_as, part.format_as = '', ''
+            part.mount_as, part.format_as, part.keep_subvolumes = '', '', False
     installer.setup.partition_setup.auto_assigned.pop(mount_point, None)
     if mount_point == '/':
         auto_assign_mount_point(EFI_MOUNT_POINT, partition.partition.disk.device.path)
@@ -644,6 +649,7 @@ class Partition(object):
     mount_as = ''
     auto_mount_as = ''
     subvolumes = []
+    keep_subvolumes = False  # a btrfs partition which keeps its subvolumes, except @, instead of being formatted
 
     def __init__(self, partition):
         assert partition.type not in (parted.PARTITION_METADATA, parted.PARTITION_EXTENDED)
@@ -807,7 +813,7 @@ class Partition(object):
 
 
 class PartitionDialog(object):
-    def __init__(self, path, mount_as, format_as, type):
+    def __init__(self, path, mount_as, format_as, keep_subvolumes, can_keep_subvolumes):
         glade_file = RESOURCE_DIR + 'interface.ui'
         self.builder = Gtk.Builder()
         self.builder.add_from_file(glade_file)
@@ -819,16 +825,20 @@ class PartitionDialog(object):
         self.builder.get_object("label_mount_point").set_markup(_("Mount point:"))
         self.builder.get_object("button_cancel").set_label(_("Cancel"))
         self.builder.get_object("button_ok").set_label(_("OK"))
-        # Build supported filesystems list
-        model = Gtk.ListStore(str)
-        model.append([""])
-        filesystems = ["", "ext4", "ext3", "ext2", "btrfs", "jfs", "xfs", "fat", "vfat", "swap"]
-        for fs in filesystems:
+        # Build supported filesystems list: what is shown, the filesystem and whether the subvolumes are kept
+        model = Gtk.ListStore(str, str, bool)
+        model.append(["", "", False])
+        for fs in ["ext4", "ext3", "ext2", "btrfs", "jfs", "xfs", "fat", "vfat"]:
             if os.path.exists(f"/usr/bin/mkfs.{fs}") or os.path.exists(f"/usr/sbin/mkfs.{fs}"):
-                model.append([fs])
-        model.append(["swap"])
+                model.append([fs, fs, False])
+                if fs == "btrfs" and can_keep_subvolumes:
+                    model.append([_("btrfs (preserve subvolumes except @)"), "btrfs", True])
+        model.append(["swap", "swap", False])
         self.builder.get_object("combobox_use_as").set_model(model)
-        self.builder.get_object("combobox_use_as").set_active(filesystems.index(format_as))
+        for index, row in enumerate(model):
+            if row[1] == format_as and row[2] == keep_subvolumes:
+                self.builder.get_object("combobox_use_as").set_active(index)
+                break
         # Build list of pre-provided mountpoints
         combobox = self.builder.get_object("comboboxentry_mount_point")
         model = Gtk.ListStore(str, str)
@@ -844,10 +854,11 @@ class PartitionDialog(object):
         w = self.builder.get_object("comboboxentry_mount_point")
         mount_as = w.get_child().get_text().strip()
         w = self.builder.get_object("combobox_use_as")
-        format_as = w.get_model()[w.get_active()][0]
+        format_as = w.get_model()[w.get_active()][1]
+        keep_subvolumes = w.get_model()[w.get_active()][2]
         self.window.destroy()
         if response in (Gtk.ResponseType.YES, Gtk.ResponseType.APPLY, Gtk.ResponseType.OK, Gtk.ResponseType.ACCEPT):
             response_is_ok = True
         else:
             response_is_ok = False
-        return response_is_ok, mount_as, format_as
+        return response_is_ok, mount_as, format_as, keep_subvolumes

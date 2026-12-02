@@ -1550,7 +1550,9 @@ class InstallerWindow:
                 add(_("Disk Encryption: "), on_off(self.setup.luks))
             else:
                 for p in self.setup.partitions:
-                    if p.format_as:
+                    if p.keep_subvolumes:
+                        add(None, escape(_("Replace the @ subvolume of %s and keep the other subvolumes") % p.path))
+                    elif p.format_as:
                         add(None, escape(_("Format %(path)s as %(filesystem)s") % {'path': p.path, 'filesystem': p.format_as}))
                 for p in self.setup.partitions:
                     if p.mount_as:

@@ -177,7 +177,9 @@ class InstallerEngine:
             else:
                 lines.append("Installation type: manual partitioning")
                 for partition in setup.partitions:
-                    if partition.format_as:
+                    if partition.keep_subvolumes:
+                        lines.append("Replace the @ subvolume of %s and keep the other subvolumes" % partition.path)
+                    elif partition.format_as:
                         lines.append("Format %s as %s" % (partition.path, partition.format_as))
                 for partition in setup.partitions:
                     if partition.mount_as:
@@ -708,6 +710,19 @@ class InstallerEngine:
             if(partition.format_as is not None and partition.format_as != ""):
                 # report it. should grab the total count of filesystems to be formatted ..
                 self.update_progress(25, True, False, _("Formatting partitions..."))
+
+                if partition.keep_subvolumes:
+                    # Not formatted, only the @ subvolume is deleted. The new one is created when the partition is mounted.
+                    print("EXECUTING: deleting the @ subvolume of %s" % partition.path)
+                    os.system("mkdir -p %s" % partitioning.TMP_MOUNTPOINT)
+                    if os.system("mount %s %s" % (partition.path, partitioning.TMP_MOUNTPOINT)) != 0:
+                        raise Exception(_("The partition %s could not be mounted. The installation will stop. Restart the computer and try again.") % partition.path)
+                    deleted = os.system("btrfs subvolume delete --recursive %s/@" % partitioning.TMP_MOUNTPOINT)
+                    os.system("umount %s" % partitioning.TMP_MOUNTPOINT)
+                    if deleted != 0:
+                        raise Exception(_("The @ subvolume of %s could not be deleted. The installation will stop. Restart the computer and try again.") % partition.path)
+                    partition.type = "btrfs"
+                    continue
 
                 #Format it
                 if partition.format_as == "swap":
