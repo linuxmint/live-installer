@@ -839,10 +839,8 @@ class InstallerEngine:
     def write_fstab(self, path="/target/etc/fstab"):
         # write the /etc/fstab
         print(" --> Writing fstab")
-        # make sure fstab has default /proc and /sys entries
         fstab = open(path, "w")
         fstab.write("#### Static Filesystem Table File\n")
-        fstab.write("proc\t/proc\tproc\tdefaults\t0\t0\n")
         if(not self.setup.skip_mount):
             if self.setup.automated:
                 fstab.write("# %s\n" % self.auto_root_partition)
