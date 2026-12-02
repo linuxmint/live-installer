@@ -1,5 +1,58 @@
 #!/bin/bash
 
+# A dummy disk, attached as a loop device, to try the partitions page. The installer finds it in debug mode.
+DUMMY_DISK=/tmp/live-installer/dummy-disk.img
+
+make_btrfs() {
+    # make_btrfs partition subvolume...
+    local partition=$1
+    shift
+    local directory=$(mktemp -d)
+    local subvolumes=()
+    for name in "$@"; do
+        mkdir "$directory/$name"
+        subvolumes+=(--subvol "rw:$name")
+    done
+    sudo mkfs.btrfs -q -f --rootdir "$directory" "${subvolumes[@]}" "$partition"
+    rm -rf "$directory"
+}
+
+use_dummy=false
+created=false
+if [ -e $DUMMY_DISK ]; then
+    echo "Dummy HDD detected at $DUMMY_DISK"
+    use_dummy=true
+else
+    read -p "No dummy HDD found at $DUMMY_DISK. Do you want to create it? [y/N] " answer
+    if [ "$answer" = "y" ] || [ "$answer" = "Y" ]; then
+        sudo mkdir -p $(dirname $DUMMY_DISK)
+        sudo truncate -s 30G $DUMMY_DISK
+        sudo parted -s $DUMMY_DISK mklabel gpt \
+            mkpart ESP fat32 1MiB 513MiB set 1 esp on \
+            mkpart btrfs-both btrfs 513MiB 10GiB \
+            mkpart btrfs-home btrfs 10GiB 14GiB \
+            mkpart btrfs-root btrfs 14GiB 18GiB \
+            mkpart home ext4 18GiB 26GiB \
+            mkpart swap linux-swap 26GiB 100%
+        use_dummy=true
+        created=true
+    fi
+fi
+
+if $use_dummy; then
+    LOOP=$(sudo losetup -fP --show $DUMMY_DISK)
+    trap 'sudo losetup -d $LOOP' EXIT
+    sudo udevadm settle
+    if $created; then
+        sudo mkfs.fat -F32 ${LOOP}p1 > /dev/null
+        make_btrfs ${LOOP}p2 @ @home
+        make_btrfs ${LOOP}p3 @home
+        make_btrfs ${LOOP}p4 @
+        sudo mkfs.ext4 -q -F ${LOOP}p5
+        sudo mkswap -q ${LOOP}p6 > /dev/null
+    fi
+fi
+
 sudo rm -rf /usr/bin/live-installer
 sudo rm -rf /usr/lib/live-installer
 sudo rm -rf /usr/share/live-installer

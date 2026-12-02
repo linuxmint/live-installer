@@ -49,6 +49,7 @@ def path_exists(*args):
     return os.path.exists(os.path.join(*args))
 
 TMP_MOUNTPOINT = '/tmp/live-installer/tmpmount'
+DUMMY_DISK = '/tmp/live-installer/dummy-disk.img'
 RESOURCE_DIR = '/usr/share/live-installer/'
 
 EFI_MOUNT_POINT = '/boot/efi'
@@ -143,6 +144,9 @@ def get_disks():
                 model = elements[1]
             else:
                 model = elements[4]
+
+            if __debug__ and device_type == "loop" and subprocess.getoutput("losetup -nO BACK-FILE /dev/%s" % device) == DUMMY_DISK:
+                device_type, model = "disk", "Dummy HDD"  # the disk image of ./test
 
             # Exclude non-disk devices (/dev/loop0 for instance)
             if device_type != "disk":
