@@ -852,7 +852,7 @@ class InstallerEngine:
                     fstab.write("%s /boot  ext4 errors=remount-ro 0 1\n" % self.get_blkid(self.auto_boot_partition))
                 if (self.auto_efi_partition is not None):
                     fstab.write("# %s\n" % self.auto_efi_partition)
-                    fstab.write("%s /boot/efi  vfat defaults 0 1\n" % self.get_blkid(self.auto_efi_partition))
+                    fstab.write("%s /boot/efi  vfat umask=0077 0 1\n" % self.get_blkid(self.auto_efi_partition))
             else:
                 for partition in self.setup.partitions:
                     if (partition.mount_as is not None and partition.mount_as != "" and partition.mount_as != "None"):
@@ -869,6 +869,8 @@ class InstallerEngine:
                             fstab_mount_options = "subvol=@,defaults,noatime,compress=zstd:1"
                         elif fs == "btrfs" and partition.mount_as == "/home":
                             fstab_mount_options = "subvol=@home,defaults,noatime,compress=zstd:1"
+                        elif fs == "vfat" and partition.mount_as == "/boot/efi":
+                            fstab_mount_options = "umask=0077"
                         else:
                             fstab_mount_options = "defaults"
 
