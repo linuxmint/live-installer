@@ -1369,15 +1369,7 @@ class InstallerWindow:
                     return
 
                 if self.setup.gptonefi:
-                    # Several ESPs may have been pre-assigned during detection,
-                    # keep the one on the same disk as the root partition.
                     efi_partitions = [p for p in self.setup.partitions if p.mount_as == partitioning.EFI_MOUNT_POINT]
-                    if len(efi_partitions) > 1:
-                        root_disk = [p for p in self.setup.partitions if p.mount_as == "/"][0].partition.disk.device.path
-                        same_disk = [p for p in efi_partitions if p.partition.disk.device.path == root_disk]
-                        preferred = same_disk[0] if same_disk else efi_partitions[0]
-                        partitioning.assign_mount_point(preferred, partitioning.EFI_MOUNT_POINT, preferred.format_as)
-                        efi_partitions = [preferred]
 
                     for partition in efi_partitions:
                         if not partition.is_esp:

@@ -200,6 +200,8 @@ def build_partitions(_installer):
     print("Showing the partition screen")
     installer.builder.get_object("scrolled_partitions").show_all()
     installer.builder.get_object("treeview_disks").set_model(partition_setup)
+    for mount_point in (EFI_MOUNT_POINT, SWAP_MOUNT_POINT):
+        auto_assign_mount_point(mount_point)
     installer.builder.get_object("treeview_disks").expand_all()
     installer.window.get_window().set_cursor(None)
     installer.window.set_sensitive(True)
@@ -256,7 +258,27 @@ def assign_mount_point(partition, mount_point, filesystem):
             partition.mount_as, partition.format_as = mount_point, filesystem
         elif part.mount_as == mount_point:
             part.mount_as, part.format_as = '', ''
+    installer.setup.partition_setup.auto_assigned.pop(mount_point, None)
+    if mount_point == '/':
+        auto_assign_mount_point(EFI_MOUNT_POINT, partition.partition.disk.device.path)
     installer.setup.print_setup()
+
+def auto_assign_mount_point(mount_point, preferred_disk=None):
+    # Pre-assign an existing partition to a mount point it was detected for,
+    # as long as the user didn't make that choice already.
+    auto_assigned = installer.setup.partition_setup.auto_assigned
+    current = [p for p in installer.setup.partitions if p.mount_as == mount_point]
+    if current and auto_assigned.get(mount_point) not in current:
+        return
+    candidates = [p for p in installer.setup.partitions if p.auto_mount_as == mount_point]
+    on_preferred_disk = [p for p in candidates if p.partition.disk.device.path == preferred_disk]
+    if current and not on_preferred_disk:
+        return
+    chosen = (on_preferred_disk or candidates or [None])[0]
+    if chosen is None or chosen in current:
+        return
+    assign_mount_point(chosen, mount_point, '')
+    auto_assigned[mount_point] = chosen
 
 def partitions_popup_menu(widget, event):
     if event.button != 3: return
@@ -329,6 +351,7 @@ class PartitionSetup(Gtk.TreeStore):
                                              str)  # disk device path
         installer.setup.partitions = []
         installer.setup.partition_setup = self
+        self.auto_assigned = {}
         self.html_disks, self.html_chunks = {}, defaultdict(list)
 
         os.system('mkdir -p ' + TMP_MOUNTPOINT)
@@ -587,6 +610,7 @@ def to_human_readable(size):
 class Partition(object):
     format_as = ''
     mount_as = ''
+    auto_mount_as = ''
 
     def __init__(self, partition):
         assert partition.type not in (parted.PARTITION_METADATA, parted.PARTITION_EXTENDED)
@@ -645,7 +669,9 @@ class Partition(object):
         if self.is_esp:
             print("                  . is an EFI System Partition")
             if installer.setup.gptonefi:
-                self.mount_as = EFI_MOUNT_POINT
+                self.auto_mount_as = EFI_MOUNT_POINT
+        elif "swap" in self.type:
+            self.auto_mount_as = SWAP_MOUNT_POINT
 
         # identify partition's description and used space
         try:
