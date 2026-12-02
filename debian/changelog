@@ -1,3 +1,11 @@
+live-installer (2026.12.02) adrien; urgency=medium
+
+  * keyboard: Regenerate the cached console keymap
+  * luks: Add a reveal icon in the entry
+  * luks: Add a warning against accents and special characters
+
+ -- Clement Lefebvre <root@linuxmint.com>  Wed, 02 Dec 2026 00:03:56 +0000
+
 live-installer (2026.12.01) adrien; urgency=medium
 
   [ Michael Webster ]
