@@ -846,10 +846,10 @@ class InstallerEngine:
         if(not self.setup.skip_mount):
             if self.setup.automated:
                 fstab.write("# %s\n" % self.auto_root_partition)
-                fstab.write("%s /  ext4 defaults 0 1\n" % self.get_blkid(self.auto_root_partition))
+                fstab.write("%s /  ext4 errors=remount-ro 0 1\n" % self.get_blkid(self.auto_root_partition))
                 if (self.auto_boot_partition is not None):
                     fstab.write("# %s\n" % self.auto_boot_partition)
-                    fstab.write("%s /boot  ext4 defaults 0 1\n" % self.get_blkid(self.auto_boot_partition))
+                    fstab.write("%s /boot  ext4 errors=remount-ro 0 1\n" % self.get_blkid(self.auto_boot_partition))
                 if (self.auto_efi_partition is not None):
                     fstab.write("# %s\n" % self.auto_efi_partition)
                     fstab.write("%s /boot/efi  vfat defaults 0 1\n" % self.get_blkid(self.auto_efi_partition))
