@@ -182,6 +182,7 @@ class InstallerEngine:
                 for partition in setup.partitions:
                     if partition.mount_as:
                         lines.append("Mount %s as %s" % (partition.path, partition.mount_as))
+            lines.append("Boot mode: %s" % ("UEFI" if setup.gptonefi else "BIOS"))
             lines.append("Bootloader: %s" % (setup.grub_device or "not installed"))
             if self.swapfile_created:
                 lines.append("Swapfile: %d MB" % (os.path.getsize("/target/swapfile") // (1024 * 1024)))
@@ -409,10 +410,26 @@ class InstallerEngine:
         print(" --> All done")
 
 
+    def log_boot_environment(self, title, firmware_entries=False):
+        # Information needed to diagnose bootloader problems, written to live-installer.log
+        print(" --> Boot environment (%s)" % title)
+        print("     Booted in UEFI mode: %s (/sys/firmware/efi %s, /proc/efi %s)" % (
+            self.setup.gptonefi,
+            "exists" if os.path.exists("/sys/firmware/efi") else "missing",
+            "exists" if os.path.exists("/proc/efi") else "missing"))
+        print("     efivars mounted: %s" % os.path.isdir("/sys/firmware/efi/efivars"))
+        print("     Kernel: %s" % subprocess.getoutput("uname -r"))
+        print("     Kernel command line: %s" % subprocess.getoutput("cat /proc/cmdline"))
+        print("     Virtualization: %s" % subprocess.getoutput("systemd-detect-virt 2>&1"))
+        print(subprocess.getoutput("lsblk -o NAME,SIZE,TYPE,FSTYPE,PTTYPE,PARTTYPENAME,MOUNTPOINTS 2>&1"))
+        if firmware_entries:
+            print(subprocess.getoutput("efibootmgr -v 2>&1"))
+
     def start_installation(self):
 
         # mount the media location.
         print(" --> Installation started")
+        self.log_boot_environment("before installation")
         if(not os.path.exists("/target")):
             if (self.setup.skip_mount):
                 self.set_critical_error(message=_("ERROR: You must first manually mount your target filesystem(s) at /target to do a custom install!"))
@@ -983,6 +1000,7 @@ class InstallerEngine:
         self.update_progress(95, True, False, _("Cleaning APT"))
         self.clean_apt()
 
+        self.log_boot_environment("after installation", firmware_entries=True)
         self.write_choices("choices.log")
         self.copy_logs()
 
