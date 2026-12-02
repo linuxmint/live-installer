@@ -626,7 +626,7 @@ class InstallerEngine:
         self.update_progress(25, False, False, _("Creating partitions on %s") % self.setup.disk)
         print(" --> Creating partitions on %s" % self.setup.disk)
         disk_device = parted.getDevice(self.setup.disk)
-        partitioning.full_disk_format(disk_device, create_boot=(self.auto_boot_partition is not None), create_swap=False)
+        partitioning.full_disk_format(disk_device, create_boot=(self.auto_boot_partition is not None))
 
         # Encrypt root partition. The passphrase is fed to cryptsetup on
         # stdin (--key-file -), never as a command argument: this keeps it

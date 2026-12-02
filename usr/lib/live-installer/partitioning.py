@@ -513,10 +513,6 @@ def get_device_naming_scheme_prefix(device_name):
     else:
         return ""
 
-def get_swap_size_mb():
-    # equal to RAM for hibernate to work well (but capped at ~8GB)
-    return min(8800, int(round(1.1/1024 * int(getoutput("awk '/^MemTotal/{ print $2 }' /proc/meminfo")), -2)))
-
 def is_laptop():
     # A system battery or a portable chassis (laptop, notebook, tablet, convertible...)
     for battery_type in glob.glob("/sys/class/power_supply/*/type"):
@@ -561,7 +557,7 @@ def get_swapfile_size_mb(path="/target"):
     stat = os.statvfs(path)
     return get_swapfile_recommended_mb(get_ram_mb(), stat.f_blocks * stat.f_frsize / (1024 * 1024), is_laptop())
 
-def full_disk_format(device, create_boot=False, create_swap=True):
+def full_disk_format(device, create_boot=False):
     # If some LVM volumes use the selected device, remove them.
     try:
         output = subprocess.getoutput("pvs --reportformat json")
@@ -594,8 +590,6 @@ def full_disk_format(device, create_boot=False, create_swap=True):
         (True, EFI_MOUNT_POINT, 'vfat', 'mkfs.vfat {} -F 32 ', 538),
         # boot
         (create_boot, '/boot', 'ext4', 'mkfs.ext4 -F {}', 2048),
-        # swap - equal to RAM for hibernate to work well (but capped at ~8GB)
-        (create_swap, SWAP_MOUNT_POINT, 'swap', 'mkswap {}', get_swap_size_mb()),
         # root
         (True, '/', 'ext4', 'mkfs.ext4 -F {}', 0),
     )
