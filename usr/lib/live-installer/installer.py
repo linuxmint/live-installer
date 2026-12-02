@@ -606,32 +606,19 @@ class InstallerEngine:
     def create_partitions(self):
         # Create partitions on the selected disk (automated installation)
         partition_prefix = partitioning.get_device_naming_scheme_prefix(self.setup.disk)
+        # The partitions in order: BIOS boot (BIOS computers only), EFI System Partition, boot (encrypted installs only), root
+        number = 0
+        if not self.setup.gptonefi:
+            number += 1
+        number += 1
+        self.auto_efi_partition = self.setup.disk + partition_prefix + str(number)
         if self.setup.luks:
-            if self.setup.gptonefi:
-                # EFI+LUKS
-                # sdx1=EFI, sdx2=BOOT, sdx3=ROOT
-                self.auto_efi_partition  = self.setup.disk + partition_prefix + "1"
-                self.auto_boot_partition = self.setup.disk + partition_prefix + "2"
-                self.auto_root_partition = self.setup.disk + partition_prefix + "3"
-            else:
-                # BIOS+LUKS
-                # sdx1=BOOT, sdx2=ROOT
-                self.auto_efi_partition  = None
-                self.auto_boot_partition = self.setup.disk + partition_prefix + "1"
-                self.auto_root_partition = self.setup.disk + partition_prefix + "2"
+            number += 1
+            self.auto_boot_partition = self.setup.disk + partition_prefix + str(number)
         else:
-            if self.setup.gptonefi:
-                # EFI
-                # sdx1=EFI, sdx2=ROOT
-                self.auto_efi_partition  = self.setup.disk + partition_prefix + "1"
-                self.auto_boot_partition = None
-                self.auto_root_partition = self.setup.disk + partition_prefix + "2"
-            else:
-                # BIOS:
-                # sdx1=ROOT
-                self.auto_efi_partition  = None
-                self.auto_boot_partition = None
-                self.auto_root_partition = self.setup.disk + partition_prefix + "1"
+            self.auto_boot_partition = None
+        number += 1
+        self.auto_root_partition = self.setup.disk + partition_prefix + str(number)
 
         self.auto_root_physical_partition = self.auto_root_partition
 
@@ -1025,8 +1012,8 @@ class InstallerEngine:
 
         os.system("umount --force /target/dev/shm")
         os.system("umount --force /target/dev/pts")
+        os.system("umount --force /target/boot/efi")
         if self.setup.gptonefi:
-            os.system("umount --force /target/boot/efi")
             os.system("umount --force /target/media/cdrom")
         os.system("umount --force /target/boot")
         os.system("umount --force /target/dev/")

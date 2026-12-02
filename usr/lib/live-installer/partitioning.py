@@ -577,18 +577,17 @@ def full_disk_format(device, create_boot=False, create_swap=True):
     os.system("swapoff -a")
     # If the previous install failed some partitions will be mounted in /target, which also causes parted mklabel to fail. Unmount them.
     os.system("umount -R /target 2>/dev/null || true")
-    # Create a default partition set up
-    disk_label = ('gpt' if device.getLength('B') > 2**32*.9 * device.sectorSize  # size of disk > ~2TB
-                           or installer.setup.gptonefi
-                        else 'msdos')
-    return_code = os.system("parted -s %s mklabel %s" % (device.path, disk_label))
+    # Create a default partition set up: GPT on every computer, BIOS or UEFI, as in Ubuntu
+    return_code = os.system("parted -s %s mklabel gpt" % device.path)
     if return_code != 0:
         raise Exception(_("The partition table couldn't be written for %s. Restart the computer and try again.") % device.path)
 
     mkpart = (
         # (condition, mount_as, format_as, mkfs command, size_mb)
-        # EFI
-        (installer.setup.gptonefi, EFI_MOUNT_POINT, 'vfat', 'mkfs.vfat {} -F 32 ', 300),
+        # BIOS boot partition: GRUB keeps its core image in it, as a GPT disk has no room for it after the MBR
+        (not installer.setup.gptonefi, None, None, None, 1),
+        # EFI System Partition, 538 MB (513 MiB) as in Ubuntu. BIOS computers have one too, in case the disk is moved to a UEFI one
+        (True, EFI_MOUNT_POINT, 'vfat', 'mkfs.vfat {} -F 32 ', 538),
         # boot
         (create_boot, '/boot', 'ext4', 'mkfs.ext4 -F {}', 2048),
         # swap - equal to RAM for hibernate to work well (but capped at ~8GB)
@@ -603,6 +602,8 @@ def full_disk_format(device, create_boot=False, create_swap=True):
     for partition in mkpart:
         if partition[0]:
             partition_number = partition_number + 1
+            if partition[1] == EFI_MOUNT_POINT:
+                esp_number = partition_number
             mkfs = partition[3]
             size_mb = partition[4]
             end = '{}MB'.format(start_mb + size_mb) if size_mb else '100%'
@@ -625,6 +626,11 @@ def full_disk_format(device, create_boot=False, create_swap=True):
                     time.sleep(1)
                 else:
                     raise Exception(_("The partition %s could not be created. The installation will stop. Restart the computer and try again.") % partition_path)
+            if mkfs is None:
+                # The BIOS boot partition has no filesystem
+                run_parted('set %d bios_grub on' % partition_number)
+                start_mb += size_mb + 1
+                continue
             mkfs = mkfs.format(partition_path)
             print(mkfs)
             if os.system(mkfs) != 0:
@@ -633,9 +639,8 @@ def full_disk_format(device, create_boot=False, create_swap=True):
                 # in the live session's tmpfs until it fills up.
                 raise Exception(_("The partition %s could not be formatted. The installation will stop. Restart the computer and try again.") % partition_path)
             start_mb += size_mb + 1
-    if installer.setup.gptonefi:
-        run_parted('set 1 boot on')
-    return ((i[1], i[2]) for i in mkpart if i[0])
+    run_parted('set %d boot on' % esp_number)
+    return ((i[1], i[2]) for i in mkpart if i[0] and i[3])  # the partitions with a filesystem
 
 
 def to_human_readable(size):
