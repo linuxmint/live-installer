@@ -363,8 +363,12 @@ def manually_edit_partitions(widget):
 
 def build_grub_partitions():
     grub_model = Gtk.ListStore(str)
-    try: preferred = [p.partition.disk.device.path for p in installer.setup.partitions if p.mount_as == '/'][0]
-    except IndexError: preferred = ''
+    preferred = ''
+    if installer.setup.automated:
+        preferred = installer.setup.disk
+    else:
+        try: preferred = [p.partition.disk.device.path for p in installer.setup.partitions if p.mount_as == '/'][0]
+        except IndexError: pass
     devices = sorted(list(d[0] for d in installer.setup.partition_setup.disks) +
                      list([_f for _f in (p.name for p in installer.setup.partitions) if _f]),
                      key=lambda path: path != None and path != preferred)
