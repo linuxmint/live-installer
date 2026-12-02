@@ -8,6 +8,7 @@ import partitioning
 import gettext
 import os
 import re
+import setproctitle
 import subprocess
 import sys
 import threading
@@ -1712,6 +1713,7 @@ class InstallerWindow:
 
 # main entry
 if __name__ == "__main__":
+    setproctitle.setproctitle("live-installer")
     expert_mode = "--expert-mode" in sys.argv
     oem_mode = "--oem-mode" in sys.argv
     oem_config = "--oem-config" in sys.argv

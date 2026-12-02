@@ -28,6 +28,7 @@ Depends: ${misc:Depends},
          python3-gi-cairo,
          python3-parted,
          python3-pil,
+         python3-setproctitle,
          rsync,
          shared-mime-info
 Description: Live Installer
