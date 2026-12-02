@@ -235,18 +235,16 @@ class InstallerEngine:
                         continue
                     dependency, package = columns[2], columns[3]
                     names = [package + "LANG", package + "LANG-COUNTRY"] if package.endswith("-") else [package]
+                    if package.endswith("-") and language == "zh":
+                        # The packages of Chinese are also named after the script, as in check-language-support
+                        if country in ("cn", "sg"):
+                            names.append(package + "zh-hans")
+                        else:
+                            names.append(package + "zh-hant")
                     for name in names:
                         packages.append((name.replace("LANG", language).replace("COUNTRY", country), dependency))
         except OSError as e:
             print("Could not read the mintlocale language packs: %s" % e)
-        if language == "zh":
-            # The language packs of Chinese are named after the script, not the language or the country
-            if country in ("tw", "hk"):
-                script = "hant"
-            else:
-                script = "hans"
-            packages.append(("language-pack-zh-%s" % script, ""))
-            packages.append(("language-pack-gnome-zh-%s" % script, "gvfs"))
         return packages
 
     def keep_language_packages(self, packages):
