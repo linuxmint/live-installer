@@ -289,8 +289,11 @@ class InstallerEngine:
         if self.setup.oem_mode or self.setup.language == "en_US":
             return
         try:
-            # Without a network connection nothing is installed and the installation carries on
-            self.do_run_in_chroot("apt-get update")
+            # Without a network connection nothing is installed and the installation carries on.
+            # A connection without working DNS would keep apt waiting for minutes: give up after a minute.
+            if os.waitstatus_to_exitcode(self.do_run_in_chroot("timeout 60 apt-get update")) == 124:
+                print("    Language support installation timed out")
+                return
             cache = apt.Cache(rootdir="/target")
             packages = []
             for name, dependency in self.get_language_packages():
