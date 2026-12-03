@@ -816,7 +816,7 @@ class InstallerWindow:
             if translated != name:
                 name = translated
                 break
-        return name.split(",")[0].split("(")[0]
+        return name.split(";")[0].split(",")[0].split("(")[0]
 
     def translate_keyboard_name(self, name):
         translation = get_translation("xkeyboard-config", self.setup.language or "en_US").gettext
@@ -861,14 +861,12 @@ class InstallerWindow:
         for line in subprocess.getoutput("isoquery --iso %s | cut -f3,4-" % iso_standard).split('\n'):
             cols = line.split(None, 1)
             if len(cols) > 1:
-                name = cols[1].replace(";", ",")
-                languages[cols[0]] = name
+                languages[cols[0]] = cols[1]
         for line in subprocess.getoutput("isoquery --iso %s | cut -f1,4-" % iso_standard).split('\n'):
             cols = line.split(None, 1)
             if len(cols) > 1:
                 if cols[0] not in languages:
-                    name = cols[1].replace(";", ",")
-                    languages[cols[0]] = name
+                    languages[cols[0]] = cols[1]
 
         # Gather the locales by language
         self.locales = {}
@@ -898,7 +896,7 @@ class InstallerWindow:
                     continue
                 country = ''
             self.locale_iso_names[locale] = (language, country)
-            language = language.split(",")[0].split("(")[0]
+            language = language.split(";")[0].split(",")[0].split("(")[0]
             country = country.split(",")[0].split("(")[0]
             if country == '':
                 continue
