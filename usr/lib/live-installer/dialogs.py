@@ -28,7 +28,7 @@ class Dialog(Gtk.MessageDialog):
             self.set_transient_for(parent)
             self.set_modal(True)
 
-    def close(self):
+    def finish(self):
         self.destroy()
         if self.parent_window is not None:
             self.parent_window.present()
@@ -37,7 +37,7 @@ class Dialog(Gtk.MessageDialog):
         ''' With a callback, the dialog isn't modal and its answer is passed to the callback '''
         if callback is not None:
             def on_response(dialog, response):
-                self.close()
+                self.finish()
                 callback(response in ACCEPT_RESPONSES)
             self.set_modal(False)
             self.connect("response", on_response)
@@ -46,7 +46,7 @@ class Dialog(Gtk.MessageDialog):
         try:
             return self.run() in ACCEPT_RESPONSES
         finally:
-            self.close()
+            self.finish()
 
 def MessageDialog(*args):
     dialog = Dialog(Gtk.MessageType.INFO, Gtk.ButtonsType.NONE, *args)

@@ -155,50 +155,50 @@ class InstallerEngine:
 
     def write_choices(self, name):
         print(" --> Writing the installation choices")
-        setup = self.setup
-        lines = ["Language: %s" % setup.language,
-                 "Timezone: %s" % setup.timezone,
-                 "Keyboard model: %s (%s)" % (setup.keyboard_model_description, setup.keyboard_model),
-                 "Keyboard layout: %s (%s)" % (setup.keyboard_layout_description, setup.keyboard_layout),
-                 "Keyboard variant: %s (%s)" % (setup.keyboard_variant_description, setup.keyboard_variant),
-                 "",
-                 "Real name: %s" % setup.real_name,
-                 "Username: %s" % setup.username,
-                 "Automatic login: %s" % setup.autologin,
-                 "Home encryption: %s" % setup.ecryptfs,
-                 "Computer's name: %s" % setup.hostname,
-                 ""]
-        if not setup.oem_config:
-            if setup.skip_mount:
-                lines.append("Installation type: custom, using the filesystems already mounted at /target")
-            elif setup.automated:
-                lines.append("Installation type: automated, on %s (%s)" % (setup.disk, setup.diskname))
-                lines.append("Disk encryption: %s" % setup.luks)
-            else:
-                lines.append("Installation type: manual partitioning")
-                for partition in setup.partitions:
-                    if partition.keep_subvolumes:
-                        lines.append("Replace the @ subvolume of %s and keep the other subvolumes" % partition.path)
-                    elif partition.format_as:
-                        lines.append("Format %s as %s" % (partition.path, partition.format_as))
-                for partition in setup.partitions:
-                    if partition.mount_as:
-                        lines.append("Mount %s as %s" % (partition.path, partition.mount_as))
-            lines.append("Boot mode: %s" % ("UEFI" if setup.gptonefi else "BIOS"))
-            lines.append("Bootloader: %s" % (setup.grub_device or "not installed"))
-            if self.swapfile_created:
-                lines.append("Swapfile: %d MB" % (os.path.getsize("/target/swapfile") // (1024 * 1024)))
-            else:
-                lines.append("Swapfile: none")
-            if self.resume_arguments:
-                lines.append("Hibernation: %s" % " ".join(self.resume_arguments))
-            lines.append("")
-        lines.append("Packages installed from the network:")
-        if self.online_packages:
-            lines.extend("  " + package for package in self.online_packages)
-        else:
-            lines.append("  none")
         try:
+            setup = self.setup
+            lines = ["Language: %s" % setup.language,
+                     "Timezone: %s" % setup.timezone,
+                     "Keyboard model: %s (%s)" % (setup.keyboard_model_description, setup.keyboard_model),
+                     "Keyboard layout: %s (%s)" % (setup.keyboard_layout_description, setup.keyboard_layout),
+                     "Keyboard variant: %s (%s)" % (setup.keyboard_variant_description, setup.keyboard_variant),
+                     "",
+                     "Real name: %s" % setup.real_name,
+                     "Username: %s" % setup.username,
+                     "Automatic login: %s" % setup.autologin,
+                     "Home encryption: %s" % setup.ecryptfs,
+                     "Computer's name: %s" % setup.hostname,
+                     ""]
+            if not setup.oem_config:
+                if setup.skip_mount:
+                    lines.append("Installation type: custom, using the filesystems already mounted at /target")
+                elif setup.automated:
+                    lines.append("Installation type: automated, on %s (%s)" % (setup.disk, setup.diskname))
+                    lines.append("Disk encryption: %s" % setup.luks)
+                else:
+                    lines.append("Installation type: manual partitioning")
+                    for partition in setup.partitions:
+                        if partition.keep_subvolumes:
+                            lines.append("Replace the @ subvolume of %s and keep the other subvolumes" % partition.path)
+                        elif partition.format_as:
+                            lines.append("Format %s as %s" % (partition.path, partition.format_as))
+                    for partition in setup.partitions:
+                        if partition.mount_as:
+                            lines.append("Mount %s as %s" % (partition.path, partition.mount_as))
+                lines.append("Boot mode: %s" % ("UEFI" if setup.gptonefi else "BIOS"))
+                lines.append("Bootloader: %s" % (setup.grub_device or "not installed"))
+                if self.swapfile_created:
+                    lines.append("Swapfile: %d MB" % (os.path.getsize("/target/swapfile") // (1024 * 1024)))
+                else:
+                    lines.append("Swapfile: none")
+                if self.resume_arguments:
+                    lines.append("Hibernation: %s" % " ".join(self.resume_arguments))
+                lines.append("")
+            lines.append("Packages installed from the network:")
+            if self.online_packages:
+                lines.extend("  " + package for package in self.online_packages)
+            else:
+                lines.append("  none")
             os.makedirs("/target/var/log/installer", exist_ok=True)
             path = "/target/var/log/installer/" + name
             with open(path, "w", encoding="utf-8") as fd:
@@ -288,33 +288,36 @@ class InstallerEngine:
         print(" --> Installing language support")
         if self.setup.oem_mode or self.setup.language == "en_US":
             return
-        # Without a network connection nothing is installed and the installation carries on
-        self.do_run_in_chroot("apt-get update")
-        cache = apt.Cache(rootdir="/target")
-        packages = []
-        for name, dependency in self.get_language_packages():
-            if name not in cache or cache[name].is_installed or name in packages:
-                continue
-            # The translations of an application are only installed with the application
-            if dependency != "" and (dependency not in cache or not cache[dependency].is_installed):
-                continue
-            packages.append(name)
-        if not packages:
-            print("    No language packages to install")
-            return
-        print("    Installing %s" % " ".join(packages))
-        installed_before = {package.name for package in cache if package.is_installed}
-        if self.do_run_in_chroot("DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends %s" % " ".join(packages)) != 0:
-            print("    The language packages could not be installed")
-        # The packages we asked for, and the ones apt added to them
-        cache = apt.Cache(rootdir="/target")
-        names = set(packages) | {package.name for package in cache if package.is_installed and package.name not in installed_before}
-        self.online_packages = []
-        for name in sorted(names):
-            if cache[name].is_installed:
-                self.online_packages.append("%s %s" % (name, cache[name].installed.version))
-            else:
-                self.online_packages.append("%s [Failed]" % name)
+        try:
+            # Without a network connection nothing is installed and the installation carries on
+            self.do_run_in_chroot("apt-get update")
+            cache = apt.Cache(rootdir="/target")
+            packages = []
+            for name, dependency in self.get_language_packages():
+                if name not in cache or cache[name].is_installed or name in packages:
+                    continue
+                # The translations of an application are only installed with the application
+                if dependency != "" and (dependency not in cache or not cache[dependency].is_installed):
+                    continue
+                packages.append(name)
+            if not packages:
+                print("    No language packages to install")
+                return
+            print("    Installing %s" % " ".join(packages))
+            installed_before = {package.name for package in cache if package.is_installed}
+            if self.do_run_in_chroot("DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends %s" % " ".join(packages)) != 0:
+                print("    The language packages could not be installed")
+            # The packages we asked for, and the ones apt added to them
+            cache = apt.Cache(rootdir="/target")
+            names = set(packages) | {package.name for package in cache if package.is_installed and package.name not in installed_before}
+            self.online_packages = []
+            for name in sorted(names):
+                if cache[name].is_installed:
+                    self.online_packages.append("%s %s" % (name, cache[name].installed.version))
+                else:
+                    self.online_packages.append("%s [Failed]" % name)
+        except Exception as e:
+            print("    Language support could not be installed: %s" % e)
 
     def setup_keyboard(self):
         print(" --> Setting the keyboard")

@@ -698,7 +698,7 @@ class InstallerWindow:
 
     def get_password_regex(self):
         # Passwords and passphrases have to be typeable on the English (US) layout which is added to the non-Latin ones
-        if "us," in self.setup.keyboard_layout:
+        if "us," in (self.setup.keyboard_layout or ""):
             return PASSWORD_REGEX
         return None
 
