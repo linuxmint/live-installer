@@ -1,3 +1,10 @@
+live-installer (2026.12.03) adrien; urgency=medium
+
+  * partitioning: Wipe the BIOS boot partition
+  * manual partitioning: Don't create a swap partition on blank disks
+
+ -- Clement Lefebvre <root@linuxmint.com>  Thu, 03 Dec 2026 09:37:34 +0000
+
 live-installer (2026.12.02.1) adrien; urgency=medium
 
   [ Michael Webster ]
