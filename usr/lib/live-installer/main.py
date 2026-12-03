@@ -547,11 +547,12 @@ class InstallerWindow:
         self.builder.get_object("button_gparted").set_label(_("Launch GParted"))
         self.builder.get_object("button_refresh").set_label(_("Refresh"))
         self.builder.get_object("button_expert").set_label(_("Expert mode"))
+        self.builder.get_object("label_partitions_intro").set_label(_("Select partitions and click Edit to set where they will be mounted and how they will be formatted during the installation."))
         for col, title in zip(self.builder.get_object("treeview_disks").get_columns(),
                               (_("Device"),
                                _("Type"),
                                _("Mount point"),
-                               _("Format as"),
+                               _("Format"),
                                _("Operating system"),
                                _("Size"),
                                _("Free space"))):
@@ -1363,14 +1364,11 @@ class InstallerWindow:
                     if(partition.mount_as == "/"):
                         found_root_partition = True
                         if partition.format_as is None or partition.format_as == "":
-                            ErrorDialog(_("Installer"), _("Please indicate a filesystem to format the root (/) partition with before proceeding."))
+                            ErrorDialog(_("Installer"), _("The partition assigned to %s must be formatted. Please select a format for it.") % "<b>/</b>")
                             return
 
                 if not found_root_partition:
-                    ErrorDialog(_("Installer"), "<b>%s</b>" % _("Please select a root (/) partition."), _(
-                        "A root partition is needed to install Linux Mint on.\n\n"
-                        " - Mount point: /\n - Recommended size: 30GB\n"
-                        " - Recommended filesystem format: ext4\n"))
+                    ErrorDialog(_("Installer"), _("One of the partitions needs to have %s set as its mount point.") % "<b>/</b>")
                     return
 
                 if self.setup.gptonefi:

@@ -845,8 +845,11 @@ class PartitionDialog(object):
         self.window.set_title(_("Edit partition"))
         self.builder.get_object("label_partition").set_markup("<b>%s</b>" % _("Device:"))
         self.builder.get_object("label_partition_value").set_label(path)
-        self.builder.get_object("label_use_as").set_markup(_("Format as:"))
+        self.builder.get_object("label_use_as").set_markup(_("Format:"))
         self.builder.get_object("label_mount_point").set_markup(_("Mount point:"))
+        self.builder.get_object("label_mount_hint").set_label(_("Leave this field empty if you don't want this partition to be mounted."))
+        self.builder.get_object("label_format_hint").set_label(_("Leave this field empty if you don't want this partition to be formatted."))
+        self.builder.get_object("label_ext4_hint").set_label(_("If you are not sure which format to use, choose ext4."))
         self.builder.get_object("button_cancel").set_label(_("Cancel"))
         self.builder.get_object("button_ok").set_label(_("OK"))
         # Build supported filesystems list: what is shown, the filesystem and whether the subvolumes are kept
