@@ -631,9 +631,8 @@ def full_disk_format(device, create_boot=False):
                 else:
                     raise Exception(_("The partition %s could not be created. The installation will stop. Restart the computer and try again.") % partition_path)
             if mkfs is None:
-                # The BIOS boot partition has no filesystem. Remove any signature left by a previous one at the same place
+                # The BIOS boot partition has no filesystem
                 run_parted('set %d bios_grub on' % partition_number)
-                os.system("wipefs -a %s" % partition_path)
                 start_mb += size_mb + 1
                 continue
             mkfs = mkfs.format(partition_path)
