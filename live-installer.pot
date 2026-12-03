@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:03+0000\n"
+"POT-Creation-Date: 2026-12-03 11:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #: usr/lib/live-installer/dialogs.py:53 usr/lib/live-installer/dialogs.py:64
 #: usr/lib/live-installer/dialogs.py:69
-#: usr/lib/live-installer/partitioning.py:836
+#: usr/lib/live-installer/partitioning.py:852
 msgid "OK"
 msgstr ""
 
@@ -120,7 +120,7 @@ msgid "Creating partitions on %s"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:647
-#: usr/lib/live-installer/partitioning.py:644
+#: usr/lib/live-installer/partitioning.py:645
 #, python-format
 msgid ""
 "The partition %s could not be formatted. The installation will stop. Restart "
@@ -195,7 +195,8 @@ msgstr ""
 #: usr/lib/live-installer/main.py:1372 usr/lib/live-installer/main.py:1383
 #: usr/lib/live-installer/main.py:1386 usr/lib/live-installer/main.py:1393
 #: usr/lib/live-installer/main.py:1397 usr/lib/live-installer/main.py:1405
-#: usr/lib/live-installer/partitioning.py:417
+#: usr/lib/live-installer/partitioning.py:264
+#: usr/lib/live-installer/partitioning.py:424
 msgid "Installer"
 msgstr ""
 
@@ -434,7 +435,7 @@ msgid ""
 msgstr ""
 
 #: usr/lib/live-installer/main.py:546
-#: usr/lib/live-installer/partitioning.py:328
+#: usr/lib/live-installer/partitioning.py:333
 #: usr/share/live-installer/interface.ui:1476
 msgid "Edit"
 msgstr ""
@@ -473,7 +474,7 @@ msgid "Size"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:557
-#: usr/lib/live-installer/partitioning.py:700
+#: usr/lib/live-installer/partitioning.py:702
 msgid "Free space"
 msgstr ""
 
@@ -611,7 +612,7 @@ msgstr ""
 
 #: usr/lib/live-installer/main.py:1110 usr/lib/live-installer/main.py:1562
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:651
+#: usr/lib/live-installer/partitioning.py:652
 msgid "GB"
 msgstr ""
 
@@ -649,7 +650,7 @@ msgid "Unmount"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:1290
-#: usr/lib/live-installer/partitioning.py:835
+#: usr/lib/live-installer/partitioning.py:851
 msgid "Cancel"
 msgstr ""
 
@@ -854,17 +855,17 @@ msgid "B"
 msgstr ""
 
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:651
+#: usr/lib/live-installer/partitioning.py:652
 msgid "kB"
 msgstr ""
 
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:651
+#: usr/lib/live-installer/partitioning.py:652
 msgid "MB"
 msgstr ""
 
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:651
+#: usr/lib/live-installer/partitioning.py:652
 msgid "TB"
 msgstr ""
 
@@ -878,23 +879,33 @@ msgstr ""
 msgid "Subvolumes: %s"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:335
+#: usr/lib/live-installer/partitioning.py:264
+msgid ""
+"To install on an encrypted or LVM partition, you'll need Expert mode. In "
+"this mode, you mount the partitions and write fstab and crypttab yourself."
+msgstr ""
+
+#: usr/lib/live-installer/partitioning.py:265
+msgid "Do you want to switch to Expert mode?"
+msgstr ""
+
+#: usr/lib/live-installer/partitioning.py:342
 msgid "Assign to /"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:338
+#: usr/lib/live-installer/partitioning.py:345
 msgid "Assign to /home"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:344
+#: usr/lib/live-installer/partitioning.py:351
 msgid "Assign to /boot/efi"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:350
+#: usr/lib/live-installer/partitioning.py:357
 msgid "Assign to swap"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:418
+#: usr/lib/live-installer/partitioning.py:425
 #, python-format
 msgid ""
 "No partition table was found on the hard drive: %s. Do you want the "
@@ -902,7 +913,7 @@ msgid ""
 "DATA present on this disk."
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:587
+#: usr/lib/live-installer/partitioning.py:589
 #, python-format
 msgid ""
 "The partition table couldn't be written for %s. Restart the computer and try "
@@ -916,35 +927,36 @@ msgid ""
 "the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:698
+#: usr/lib/live-installer/partitioning.py:700
 msgid "Logical partition"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:699
+#: usr/lib/live-installer/partitioning.py:701
 msgid "Extended partition"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:703
+#: usr/lib/live-installer/partitioning.py:705
+#: usr/lib/live-installer/partitioning.py:710
 msgid "Unknown"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:830
+#: usr/lib/live-installer/partitioning.py:846
 msgid "Edit partition"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:831
+#: usr/lib/live-installer/partitioning.py:847
 msgid "Device:"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:833
+#: usr/lib/live-installer/partitioning.py:849
 msgid "Format as:"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:834
+#: usr/lib/live-installer/partitioning.py:850
 msgid "Mount point:"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:844
+#: usr/lib/live-installer/partitioning.py:860
 msgid "btrfs (preserve subvolumes except @)"
 msgstr ""
 
