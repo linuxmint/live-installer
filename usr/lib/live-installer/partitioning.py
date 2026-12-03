@@ -260,6 +260,11 @@ def edit_partition_dialog(*args):
     partition = row[IDX_PART_OBJECT]
     if partition is None:
         return  # a disk
+    if partition.type in ('LUKS', 'LVM'):
+        if QuestionDialog(_("Installer"), _("To install on an encrypted or LVM partition, you'll need Expert mode. In this mode, you mount the partitions and write fstab and crypttab yourself."),
+                          "<b>%s</b>" % _("Do you want to switch to Expert mode?"), installer.window):
+            installer.activate_page(installer.PAGE_CUSTOMWARNING)
+        return
     if (partition.partition.type != parted.PARTITION_EXTENDED and
         partition.partition.number != -1):
         # The system of a btrfs partition can be replaced, with its @ subvolume, while keeping the others
@@ -329,7 +334,9 @@ def partitions_popup_menu(widget, event):
     menuItem.connect("activate", edit_partition_dialog, None, None)
     menu.append(menuItem)
 
-    if "swap" not in partition_type:
+    if partition.type in ('LUKS', 'LVM'):
+        pass  # Editing it explains why it can't be assigned
+    elif "swap" not in partition_type:
         menuItem = Gtk.SeparatorMenuItem()
         menu.append(menuItem)
         menuItem = Gtk.MenuItem(_("Assign to /"))
@@ -449,12 +456,9 @@ class PartitionSetup(Gtk.TreeStore):
             print("           -> %d primary partitions" % len(primary_partitions))
             logical_partitions = disk.getLogicalPartitions()
             print("           -> %d logical partitions" % len(logical_partitions))
-            raid_partitions = disk.getRaidPartitions()
-            print("           -> %d raid partitions" % len(raid_partitions))
-            lvm_partitions = disk.getLVMPartitions()
-            print("           -> %d LVM partitions" % len(lvm_partitions))
 
-            partition_set = tuple(free_space_partition + primary_partitions + logical_partitions + raid_partitions + lvm_partitions)
+            # The RAID and LVM partitions are primary or logical ones, adding them would list them twice
+            partition_set = tuple(free_space_partition + primary_partitions + logical_partitions)
             print("           -> set of %d partitions" % len(partition_set))
 
             partitions = []
@@ -485,6 +489,8 @@ class PartitionSetup(Gtk.TreeStore):
                 type_markup = '<span foreground="{}">{}</span>'.format(partition.color, partition.type)
                 if partition.subvolumes:
                     type_markup += " (%s)" % GLib.markup_escape_text(", ".join(partition.subvolumes))
+                if partition.encrypted_fs:
+                    type_markup += " (%s)" % GLib.markup_escape_text(partition.encrypted_fs)
                 self.append(disk_iter, (os.path.basename(partition.name),
                                         type_markup,
                                         partition.description,
@@ -654,6 +660,7 @@ class Partition(object):
     auto_mount_as = ''
     subvolumes = []
     keep_subvolumes = False  # a btrfs partition which keeps its subvolumes, except @, instead of being formatted
+    encrypted_fs = ''  # the filesystem inside a LUKS partition which was unlocked
 
     def __init__(self, partition):
         assert partition.type not in (parted.PARTITION_METADATA, parted.PARTITION_EXTENDED)
@@ -700,6 +707,18 @@ class Partition(object):
                 parted.PARTITION_SWAP: 'swap',
                 parted.PARTITION_FREESPACE: 'freespace',
             }.get(partition.type, '')
+            if self.type == _('Unknown'):
+                filesystem = getoutput("blkid -p -s TYPE -o value %s" % self.path)
+                if filesystem == 'LVM2_member':
+                    self.type = 'LVM'
+                    self.style = 'luks'
+                elif filesystem == 'crypto_LUKS':
+                    self.type = 'LUKS'
+                    self.style = 'luks'
+                    # Once unlocked, a device mapper device sits on the partition: show what it holds
+                    holders = glob.glob("/sys/class/block/%s/holders/*" % os.path.basename(self.path))
+                    if holders:
+                        self.encrypted_fs = getoutput("blkid -p -s TYPE -o value /dev/%s" % os.path.basename(holders[0]))
             print("                  . type %s" % self.type)
 
         # The ESP flag is the partition type (GPT GUID or MBR 0xEF) on both label types,
@@ -804,6 +823,8 @@ class Partition(object):
             'hfs':   '#636363',
             'jfs':   '#636363',
             'swap':  '#be3a37',
+            'LUKS':  '#625b81',
+            'LVM':   '#625b81',
             'ntfs':  '#66a6a8',
             'reiserfs': '#636363',
             'ufs':   '#636363',
