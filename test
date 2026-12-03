@@ -2,6 +2,11 @@
 
 # A dummy disk, attached as a loop device, to try the partitions page. The installer finds it in debug mode.
 DUMMY_DISK=/tmp/live-installer/dummy-disk.img
+LUKS_PASSPHRASE=password
+LUKS_NAME=dummy-luks            # LUKS holding btrfs
+LUKS_LVM_NAME=dummy-luks-lvm    # LUKS holding LVM
+LUKS_LVM_GROUP=dummyluksvg      # the volume group inside LUKS
+LVM_GROUP=dummyvg               # the volume group straight on the partition
 
 make_btrfs() {
     # make_btrfs partition subvolume...
@@ -17,6 +22,34 @@ make_btrfs() {
     rm -rf "$directory"
 }
 
+make_lvm() {
+    # make_lvm group device: a volume group with an ext4 volume and a swap volume, left inactive
+    local group=$1
+    local device=$2
+    sudo pvcreate -q -y $device > /dev/null
+    sudo vgcreate -q $group $device > /dev/null
+    sudo lvcreate -q -y -L 3G -n root $group > /dev/null
+    sudo lvcreate -q -y -L 1G -n swap $group > /dev/null
+    sudo mkfs.ext4 -q -F /dev/$group/root
+    sudo mkswap -q /dev/$group/swap > /dev/null
+    sudo vgchange -q -an $group > /dev/null
+}
+
+release_dummy_disk() {
+    # Take down whatever a previous run left attached, or the desktop keeps listing it.
+    # Match the name of the file, as losetup -j can't find the devices of an image which was deleted
+    for loop in $(losetup -nO NAME,BACK-FILE | grep -F $DUMMY_DISK | awk '{print $1}'); do
+        # The LUKS containers and LVM volumes on the disk, whoever opened them and under whatever name, the deepest first
+        mappers=$(lsblk -rno NAME,TYPE $loop | awk '$2 == "crypt" || $2 == "lvm" {print $1}' | tac)
+        for mapper in $mappers; do
+            sudo umount /dev/mapper/$mapper 2>/dev/null
+            sudo dmsetup remove $mapper
+        done
+        sudo umount ${loop}p* 2>/dev/null
+        sudo losetup -d $loop
+    done
+}
+
 use_dummy=false
 created=false
 if [ -e $DUMMY_DISK ]; then
@@ -26,22 +59,26 @@ else
     read -p "No dummy HDD found at $DUMMY_DISK. Do you want to create it? [y/N] " answer
     if [ "$answer" = "y" ] || [ "$answer" = "Y" ]; then
         sudo mkdir -p $(dirname $DUMMY_DISK)
-        sudo truncate -s 30G $DUMMY_DISK
+        sudo truncate -s 48G $DUMMY_DISK
         sudo parted -s $DUMMY_DISK mklabel gpt \
             mkpart ESP fat32 1MiB 513MiB set 1 esp on \
             mkpart btrfs-both btrfs 513MiB 10GiB \
             mkpart btrfs-home btrfs 10GiB 14GiB \
             mkpart btrfs-root btrfs 14GiB 18GiB \
             mkpart home ext4 18GiB 26GiB \
-            mkpart swap linux-swap 26GiB 100%
+            mkpart swap linux-swap 26GiB 30GiB \
+            mkpart luks-btrfs 30GiB 36GiB \
+            mkpart luks-lvm 36GiB 42GiB \
+            mkpart lvm 42GiB 100% set 9 lvm on
         use_dummy=true
         created=true
     fi
 fi
 
 if $use_dummy; then
+    release_dummy_disk
+    trap release_dummy_disk EXIT
     LOOP=$(sudo losetup -fP --show $DUMMY_DISK)
-    trap 'sudo losetup -d $LOOP' EXIT
     sudo udevadm settle
     if $created; then
         sudo mkfs.fat -F32 ${LOOP}p1 > /dev/null
@@ -50,6 +87,19 @@ if $use_dummy; then
         make_btrfs ${LOOP}p4 @
         sudo mkfs.ext4 -q -F ${LOOP}p5
         sudo mkswap -q ${LOOP}p6 > /dev/null
+
+        # The LUKS containers are opened to be filled, then closed: they stay locked, as in a new live session
+        echo -n $LUKS_PASSPHRASE | sudo cryptsetup luksFormat -q --key-file - ${LOOP}p7
+        echo -n $LUKS_PASSPHRASE | sudo cryptsetup open --key-file - ${LOOP}p7 $LUKS_NAME
+        make_btrfs /dev/mapper/$LUKS_NAME @ @home
+        sudo cryptsetup close $LUKS_NAME
+
+        echo -n $LUKS_PASSPHRASE | sudo cryptsetup luksFormat -q --key-file - ${LOOP}p8
+        echo -n $LUKS_PASSPHRASE | sudo cryptsetup open --key-file - ${LOOP}p8 $LUKS_LVM_NAME
+        make_lvm $LUKS_LVM_GROUP /dev/mapper/$LUKS_LVM_NAME
+        sudo cryptsetup close $LUKS_LVM_NAME
+
+        make_lvm $LVM_GROUP ${LOOP}p9
     fi
 fi
 
