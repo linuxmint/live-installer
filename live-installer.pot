@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:20+0000\n"
+"POT-Creation-Date: 2026-12-03 15:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #: usr/lib/live-installer/dialogs.py:53 usr/lib/live-installer/dialogs.py:64
 #: usr/lib/live-installer/dialogs.py:69
-#: usr/lib/live-installer/partitioning.py:852
+#: usr/lib/live-installer/partitioning.py:854
 msgid "OK"
 msgstr ""
 
@@ -35,140 +35,140 @@ msgstr ""
 msgid "The password could not be set. The installation will stop."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:372
-#: usr/lib/live-installer/installer.py:592
-msgid "Adding new user to the system"
-msgstr ""
-
-#: usr/lib/live-installer/installer.py:375
-#: usr/lib/live-installer/installer.py:880
-msgid "Setting hostname"
-msgstr ""
-
 #: usr/lib/live-installer/installer.py:378
-#: usr/lib/live-installer/installer.py:883
-msgid "Setting locale"
+#: usr/lib/live-installer/installer.py:598
+msgid "Adding new user to the system"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:381
 #: usr/lib/live-installer/installer.py:886
-msgid "Setting timezone"
+msgid "Setting hostname"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:384
 #: usr/lib/live-installer/installer.py:889
-msgid "Localizing packages"
+msgid "Setting locale"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:387
 #: usr/lib/live-installer/installer.py:892
-msgid "Installing language support..."
+msgid "Setting timezone"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:390
-#: usr/lib/live-installer/installer.py:927
-msgid "Setting keyboard options"
+#: usr/lib/live-installer/installer.py:895
+msgid "Localizing packages"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:393
-#: usr/lib/live-installer/installer.py:1000
+#: usr/lib/live-installer/installer.py:898
+msgid "Installing language support..."
+msgstr ""
+
+#: usr/lib/live-installer/installer.py:396
+#: usr/lib/live-installer/installer.py:933
+msgid "Setting keyboard options"
+msgstr ""
+
+#: usr/lib/live-installer/installer.py:399
+#: usr/lib/live-installer/installer.py:1006
 msgid "Cleaning APT"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:398
+#: usr/lib/live-installer/installer.py:404
 msgid "Cleaning OEM configuration"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:409
-#: usr/lib/live-installer/installer.py:1037 usr/lib/live-installer/main.py:1577
+#: usr/lib/live-installer/installer.py:415
+#: usr/lib/live-installer/installer.py:1043 usr/lib/live-installer/main.py:1573
 msgid "Installation finished"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:435
+#: usr/lib/live-installer/installer.py:441
 msgid ""
 "ERROR: You must first manually mount your target filesystem(s) at /target to "
 "do a custom install!"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:451
+#: usr/lib/live-installer/installer.py:457
 msgid "Mounting partitions..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:455
+#: usr/lib/live-installer/installer.py:461
 msgid "Live medium not found!"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:513
+#: usr/lib/live-installer/installer.py:519
 msgid "Copying files..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:518
+#: usr/lib/live-installer/installer.py:524
 msgid "Entering the system..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:573
+#: usr/lib/live-installer/installer.py:579
 msgid "Removing live configuration (packages)"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:602
+#: usr/lib/live-installer/installer.py:608
 msgid "Writing filesystem mount information to /etc/fstab"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:626
+#: usr/lib/live-installer/installer.py:632
 #, python-format
 msgid "Creating partitions on %s"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:647
-#: usr/lib/live-installer/partitioning.py:645
+#: usr/lib/live-installer/installer.py:653
+#: usr/lib/live-installer/partitioning.py:644
 #, python-format
 msgid ""
 "The partition %s could not be formatted. The installation will stop. Restart "
 "the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:697
+#: usr/lib/live-installer/installer.py:703
 msgid "Formatting partitions..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:704
+#: usr/lib/live-installer/installer.py:710
 #, python-format
 msgid ""
 "The partition %s could not be mounted. The installation will stop. Restart "
 "the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:708
+#: usr/lib/live-installer/installer.py:714
 #, python-format
 msgid ""
 "The @ subvolume of %s could not be deleted. The installation will stop. "
 "Restart the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:736
+#: usr/lib/live-installer/installer.py:742
 #, python-format
 msgid "Mounting %(partition)s on %(mountpoint)s"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:898
+#: usr/lib/live-installer/installer.py:904
 msgid "Installing drivers"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:958
+#: usr/lib/live-installer/installer.py:964
 msgid "Installing bootloader"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:971
+#: usr/lib/live-installer/installer.py:977
 msgid ""
 "WARNING: The grub bootloader was not configured properly! You need to "
 "configure it manually."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:1046
+#: usr/lib/live-installer/installer.py:1052
 msgid "Configuring bootloader"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:1055
+#: usr/lib/live-installer/installer.py:1061
 msgid "Checking bootloader"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgid "Language"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:228 usr/lib/live-installer/main.py:308
-#: usr/lib/live-installer/main.py:636
+#: usr/lib/live-installer/main.py:637
 msgid "Show the password"
 msgstr ""
 
@@ -190,11 +190,11 @@ msgstr ""
 msgid "Variant"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:438 usr/lib/live-installer/main.py:1297
-#: usr/lib/live-installer/main.py:1310 usr/lib/live-installer/main.py:1368
-#: usr/lib/live-installer/main.py:1372 usr/lib/live-installer/main.py:1383
-#: usr/lib/live-installer/main.py:1386 usr/lib/live-installer/main.py:1393
-#: usr/lib/live-installer/main.py:1397 usr/lib/live-installer/main.py:1405
+#: usr/lib/live-installer/main.py:438 usr/lib/live-installer/main.py:1296
+#: usr/lib/live-installer/main.py:1309 usr/lib/live-installer/main.py:1367
+#: usr/lib/live-installer/main.py:1371 usr/lib/live-installer/main.py:1379
+#: usr/lib/live-installer/main.py:1382 usr/lib/live-installer/main.py:1389
+#: usr/lib/live-installer/main.py:1393 usr/lib/live-installer/main.py:1401
 #: usr/lib/live-installer/partitioning.py:264
 #: usr/lib/live-installer/partitioning.py:424
 msgid "Installer"
@@ -266,11 +266,11 @@ msgid "Installing"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:465 usr/lib/live-installer/main.py:549
-#: usr/share/live-installer/interface.ui:1463
+#: usr/share/live-installer/interface.ui:1482
 msgid "Expert mode"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:466 usr/lib/live-installer/main.py:1588
+#: usr/lib/live-installer/main.py:466 usr/lib/live-installer/main.py:1584
 msgid "Installation paused"
 msgstr ""
 
@@ -282,8 +282,8 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:471 usr/lib/live-installer/main.py:1445
-#: usr/lib/live-installer/main.py:1583
+#: usr/lib/live-installer/main.py:471 usr/lib/live-installer/main.py:1441
+#: usr/lib/live-installer/main.py:1579
 msgid "Next"
 msgstr ""
 
@@ -373,7 +373,7 @@ msgstr ""
 msgid "Disk:"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:527 usr/lib/live-installer/main.py:1511
+#: usr/lib/live-installer/main.py:527 usr/lib/live-installer/main.py:1507
 #: usr/share/live-installer/interface.ui:1289
 msgid "All data on the selected disk will be erased."
 msgstr ""
@@ -436,12 +436,12 @@ msgstr ""
 
 #: usr/lib/live-installer/main.py:546
 #: usr/lib/live-installer/partitioning.py:333
-#: usr/share/live-installer/interface.ui:1476
+#: usr/share/live-installer/interface.ui:1495
 msgid "Edit"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:547
-#: usr/share/live-installer/interface.ui:1503
+#: usr/share/live-installer/interface.ui:1522
 msgid "Launch GParted"
 msgstr ""
 
@@ -449,88 +449,94 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:551
-msgid "Device"
+#: usr/lib/live-installer/main.py:550
+msgid ""
+"Select partitions and click Edit to set where they will be mounted and how "
+"they will be formatted during the installation."
 msgstr ""
 
 #: usr/lib/live-installer/main.py:552
-msgid "Type"
+msgid "Device"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:553
-msgid "Mount point"
+msgid "Type"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:554
-msgid "Format as"
+msgid "Mount point"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:555
-msgid "Operating system"
+msgid "Format"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:556
-msgid "Size"
+msgid "Operating system"
 msgstr ""
 
 #: usr/lib/live-installer/main.py:557
-#: usr/lib/live-installer/partitioning.py:702
+msgid "Size"
+msgstr ""
+
+#: usr/lib/live-installer/main.py:558
+#: usr/lib/live-installer/partitioning.py:701
 msgid "Free space"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:565
+#: usr/lib/live-installer/main.py:566
 msgid "Install the GRUB boot menu"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:566
+#: usr/lib/live-installer/main.py:567
 msgid "Install on:"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:567
+#: usr/lib/live-installer/main.py:568
 msgid ""
 "Change this only if you know your computer starts from another disk, or if "
 "you use a different boot manager."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:570
-#: usr/share/live-installer/interface.ui:2117
+#: usr/lib/live-installer/main.py:571
+#: usr/share/live-installer/interface.ui:2136
 msgid ""
 "You selected to manage your partitions manually, this feature is for "
 "ADVANCED USERS ONLY."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:571 usr/lib/live-installer/main.py:1405
-#: usr/share/live-installer/interface.ui:2155
+#: usr/lib/live-installer/main.py:572 usr/lib/live-installer/main.py:1401
+#: usr/share/live-installer/interface.ui:2174
 msgid "Before continuing, mount your target filesystem(s) on /target."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:572
-#: usr/share/live-installer/interface.ui:2193
+#: usr/lib/live-installer/main.py:573
+#: usr/share/live-installer/interface.ui:2212
 msgid ""
 "Do NOT mount virtual devices such as /dev, /proc, /sys, etc on /target/."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:573
-#: usr/share/live-installer/interface.ui:2231
+#: usr/lib/live-installer/main.py:574
+#: usr/share/live-installer/interface.ui:2250
 msgid ""
 "During the install, you will be given time to chroot into /target and "
 "install any packages that will be needed to boot your new system."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:574
-#: usr/share/live-installer/interface.ui:2269
+#: usr/lib/live-installer/main.py:575
+#: usr/share/live-installer/interface.ui:2288
 msgid ""
 "During the install, you will be required to write your own /etc/fstab, and "
 "your own /etc/crypttab if you use encryption."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:577
-#: usr/share/live-installer/interface.ui:2306
+#: usr/lib/live-installer/main.py:578
+#: usr/share/live-installer/interface.ui:2325
 msgid "Do the following and then click Next to finish installation:"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:578
-#: usr/share/live-installer/interface.ui:2337
+#: usr/lib/live-installer/main.py:579
+#: usr/share/live-installer/interface.ui:2356
 msgid ""
 "Create /target/etc/fstab for the filesystems as they will be mounted in your "
 "new system, matching those currently mounted at /target (without using the /"
@@ -538,184 +544,177 @@ msgid ""
 "create /target/etc/crypttab."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:579
-#: usr/share/live-installer/interface.ui:2375
+#: usr/lib/live-installer/main.py:580
+#: usr/share/live-installer/interface.ui:2394
 msgid ""
 "Install any packages that may be needed for first boot (mdadm, cryptsetup, "
 "dmraid, etc) by calling \"sudo chroot /target\" followed by the relevant apt-"
 "get/aptitude installations."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:580
-#: usr/share/live-installer/interface.ui:2413
+#: usr/lib/live-installer/main.py:581
+#: usr/share/live-installer/interface.ui:2432
 msgid ""
 "Note that in order for update-initramfs to work properly in some cases (such "
 "as dm-crypt), you may need to have drives currently mounted using the same "
 "block device name as they appear in /target/etc/fstab."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:581
-#: usr/share/live-installer/interface.ui:2451
+#: usr/lib/live-installer/main.py:582
+#: usr/share/live-installer/interface.ui:2470
 msgid ""
 "Double-check that your /target/etc/fstab is correct, matches what your new "
 "system will have at first boot, and matches what is currently mounted at /"
 "target."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:583
+#: usr/lib/live-installer/main.py:584
 msgid "Calculating file indexes ..."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:594
+#: usr/lib/live-installer/main.py:595
 msgid "The values do not match."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:597
+#: usr/lib/live-installer/main.py:598
 msgid "This field cannot be empty."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:600
+#: usr/lib/live-installer/main.py:601
 msgid "This field may not contain space characters."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:603
+#: usr/lib/live-installer/main.py:604
 msgid "This field must be lower case."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:606
+#: usr/lib/live-installer/main.py:607
 msgid "This field cannot start or end with a hyphen or period."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:610
+#: usr/lib/live-installer/main.py:611
 msgid "The entry is too short."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:612
+#: usr/lib/live-installer/main.py:613
 msgid "The entry is too long."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:616
+#: usr/lib/live-installer/main.py:617
 msgid "This field contains invalid characters."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:636
+#: usr/lib/live-installer/main.py:637
 msgid "Hide the password"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:780
+#: usr/lib/live-installer/main.py:781
 msgid "Quit?"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:780
+#: usr/lib/live-installer/main.py:781
 msgid "Are you sure you want to quit?"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1110 usr/lib/live-installer/main.py:1562
+#: usr/lib/live-installer/main.py:1109 usr/lib/live-installer/main.py:1558
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:652
+#: usr/lib/live-installer/partitioning.py:651
 msgid "GB"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1113
+#: usr/lib/live-installer/main.py:1112
 #, python-format
 msgid ""
 "This computer seems to be a laptop. A large swapfile of %(size)s is "
 "recommended for hibernation."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1115
+#: usr/lib/live-installer/main.py:1114
 #, python-format
 msgid ""
 "This computer seems to be a laptop, but there is not enough disk space for "
 "hibernation. A swapfile of %(size)s is recommended."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1117
+#: usr/lib/live-installer/main.py:1116
 #, python-format
 msgid ""
 "This computer doesn't seem to be a laptop, so you probably don't need "
 "hibernation. A small swapfile of %(size)s is recommended."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1287
+#: usr/lib/live-installer/main.py:1286
 msgid "Unmount required"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1288
+#: usr/lib/live-installer/main.py:1287
 msgid "The following partitions must be unmounted before proceeding:"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1290
+#: usr/lib/live-installer/main.py:1289
 msgid "Unmount"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1290
-#: usr/lib/live-installer/partitioning.py:851
+#: usr/lib/live-installer/main.py:1289
+#: usr/lib/live-installer/partitioning.py:853
 msgid "Cancel"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1297
+#: usr/lib/live-installer/main.py:1296
 msgid "Failed to unmount one or more partitions."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1310
+#: usr/lib/live-installer/main.py:1309
 msgid "Please choose a language"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1341 usr/lib/live-installer/main.py:1412
+#: usr/lib/live-installer/main.py:1340 usr/lib/live-installer/main.py:1408
 msgid "Install"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1347
+#: usr/lib/live-installer/main.py:1346
 msgid "Warning"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1347
+#: usr/lib/live-installer/main.py:1346
 #, python-format
 msgid "This will delete all the data on %s. Are you sure?"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1368
+#: usr/lib/live-installer/main.py:1367
+#, python-format
 msgid ""
-"Please indicate a filesystem to format the root (/) partition with before "
-"proceeding."
+"The partition assigned to %s must be formatted. Please select a format for "
+"it."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1372
-msgid "Please select a root (/) partition."
+#: usr/lib/live-installer/main.py:1371
+#, python-format
+msgid "One of the partitions needs to have %s set as its mount point."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1373
-msgid ""
-"A root partition is needed to install Linux Mint on.\n"
-"\n"
-" - Mount point: /\n"
-" - Recommended size: 30GB\n"
-" - Recommended filesystem format: ext4\n"
-msgstr ""
-
-#: usr/lib/live-installer/main.py:1383
+#: usr/lib/live-installer/main.py:1379
 #, python-format
 msgid ""
 "%s is not an EFI System Partition. Please edit the partition type or flags, "
 "or select another partition."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1386
+#: usr/lib/live-installer/main.py:1382
 #, python-format
 msgid "The EFI partition (%s) is too small. It must be at least 35MB."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1393
+#: usr/lib/live-installer/main.py:1389
 #, python-format
 msgid "The EFI partition (%s) must be formatted as vfat."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1397
+#: usr/lib/live-installer/main.py:1393
 msgid "Please select an EFI partition."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1397
+#: usr/lib/live-installer/main.py:1393
 msgid ""
 "An EFI system partition is needed with the following requirements:\n"
 "\n"
@@ -729,120 +728,120 @@ msgid ""
 " "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1478
+#: usr/lib/live-installer/main.py:1474
 msgid "On"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1478
+#: usr/lib/live-installer/main.py:1474
 msgid "Off"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1530
+#: usr/lib/live-installer/main.py:1526
 msgid "Localization"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1531
+#: usr/lib/live-installer/main.py:1527
 msgid "Language: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1532
+#: usr/lib/live-installer/main.py:1528
 msgid "Timezone: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1533
+#: usr/lib/live-installer/main.py:1529
 msgid "Keyboard layout: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1535
+#: usr/lib/live-installer/main.py:1531
 msgid "User settings"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1536
+#: usr/lib/live-installer/main.py:1532
 msgid "Real name: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1537
+#: usr/lib/live-installer/main.py:1533
 msgid "Username: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1538
+#: usr/lib/live-installer/main.py:1534
 msgid "Automatic login: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1539
+#: usr/lib/live-installer/main.py:1535
 msgid "Home encryption: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1541
+#: usr/lib/live-installer/main.py:1537
 msgid "System settings"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1542
+#: usr/lib/live-installer/main.py:1538
 msgid "Computer's name: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1545
+#: usr/lib/live-installer/main.py:1541
 msgid "Filesystem operations"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1546
+#: usr/lib/live-installer/main.py:1542
 #, python-format
 msgid "Install bootloader on %s"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1546
+#: usr/lib/live-installer/main.py:1542
 msgid "Do not install bootloader"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1548
+#: usr/lib/live-installer/main.py:1544
 msgid "Use already-mounted /target."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1550
+#: usr/lib/live-installer/main.py:1546
 #, python-format
 msgid "Automated installation on %s"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1551
+#: usr/lib/live-installer/main.py:1547
 msgid "Disk Encryption: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1555
+#: usr/lib/live-installer/main.py:1551
 #, python-format
 msgid "Replace the @ subvolume of %s and keep the other subvolumes"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1557
+#: usr/lib/live-installer/main.py:1553
 #, python-format
 msgid "Format %(path)s as %(filesystem)s"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1560
+#: usr/lib/live-installer/main.py:1556
 #, python-format
 msgid "Mount %(path)s as %(mount)s"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1562
+#: usr/lib/live-installer/main.py:1558
 msgid "Swapfile: "
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1577
+#: usr/lib/live-installer/main.py:1573
 msgid ""
 "The installation is now complete. Do you want to restart your computer to "
 "use the new system?"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1588
+#: usr/lib/live-installer/main.py:1584
 msgid ""
 "The installation is now paused. Please read the instructions on the page "
 "carefully before clicking Next to finish the installation."
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1612
+#: usr/lib/live-installer/main.py:1608
 msgid "OEM config error"
 msgstr ""
 
-#: usr/lib/live-installer/main.py:1667
+#: usr/lib/live-installer/main.py:1663
 msgid "Installation error"
 msgstr ""
 
@@ -855,17 +854,17 @@ msgid "B"
 msgstr ""
 
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:652
+#: usr/lib/live-installer/partitioning.py:651
 msgid "kB"
 msgstr ""
 
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:652
+#: usr/lib/live-installer/partitioning.py:651
 msgid "MB"
 msgstr ""
 
 #: usr/lib/live-installer/partitioning.py:178
-#: usr/lib/live-installer/partitioning.py:652
+#: usr/lib/live-installer/partitioning.py:651
 msgid "TB"
 msgstr ""
 
@@ -927,36 +926,49 @@ msgid ""
 "the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:700
+#: usr/lib/live-installer/partitioning.py:699
 msgid "Logical partition"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:701
+#: usr/lib/live-installer/partitioning.py:700
 msgid "Extended partition"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:705
-#: usr/lib/live-installer/partitioning.py:710
+#: usr/lib/live-installer/partitioning.py:704
+#: usr/lib/live-installer/partitioning.py:709
 msgid "Unknown"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:846
+#: usr/lib/live-installer/partitioning.py:845
 msgid "Edit partition"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:847
+#: usr/lib/live-installer/partitioning.py:846
 msgid "Device:"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:849
-msgid "Format as:"
+#: usr/lib/live-installer/partitioning.py:848
+msgid "Format:"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:850
+#: usr/lib/live-installer/partitioning.py:849
 msgid "Mount point:"
 msgstr ""
 
-#: usr/lib/live-installer/partitioning.py:860
+#: usr/lib/live-installer/partitioning.py:850
+msgid "Leave this field empty if you don't want this partition to be mounted."
+msgstr ""
+
+#: usr/lib/live-installer/partitioning.py:851
+msgid ""
+"Leave this field empty if you don't want this partition to be formatted."
+msgstr ""
+
+#: usr/lib/live-installer/partitioning.py:852
+msgid "If you are not sure which format to use, choose ext4."
+msgstr ""
+
+#: usr/lib/live-installer/partitioning.py:862
 msgid "btrfs (preserve subvolumes except @)"
 msgstr ""
 
