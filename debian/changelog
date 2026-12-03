@@ -1,3 +1,11 @@
+live-installer (2026.12.03.1) adrien; urgency=medium
+
+  * test: Add various partitions to the dummy disk
+  * manual partitioning: Identify LUKS/LVM partitions
+  * l10n: Update POT
+
+ -- Clement Lefebvre <root@linuxmint.com>  Thu, 03 Dec 2026 11:20:59 +0000
+
 live-installer (2026.12.03) adrien; urgency=medium
 
   * partitioning: Wipe the BIOS boot partition
