@@ -518,6 +518,14 @@ class InstallerEngine:
                 percentage = int(float(num_copied) / float(num_files) * 100)
                 self.update_progress(percentage, False, False, _("Copying files..."))
         print("rsync exited with returncode: " + str(rsync.poll()))
+        # Detect rsync errors
+        # 23 and 24 are partial transfers, not critical errors
+        # the other non-zero codes are rsync failing
+        if rsync.poll() not in (0, 23, 24):
+            message = _("The system files could not be copied to the disk.")
+            if shutil.disk_usage("/target").total < 20 * 1000 ** 3:
+                message += " " + _("The partition is probably too small.")
+            raise Exception(message + " " + _("The installation will stop."))
 
         # chroot
         print(" --> Chrooting")
