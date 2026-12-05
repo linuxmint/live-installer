@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 15:49+0000\n"
+"POT-Creation-Date: 2026-12-05 16:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,42 +36,42 @@ msgid "The password could not be set. The installation will stop."
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:378
-#: usr/lib/live-installer/installer.py:598
+#: usr/lib/live-installer/installer.py:606
 msgid "Adding new user to the system"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:381
-#: usr/lib/live-installer/installer.py:886
+#: usr/lib/live-installer/installer.py:894
 msgid "Setting hostname"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:384
-#: usr/lib/live-installer/installer.py:889
+#: usr/lib/live-installer/installer.py:897
 msgid "Setting locale"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:387
-#: usr/lib/live-installer/installer.py:892
+#: usr/lib/live-installer/installer.py:900
 msgid "Setting timezone"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:390
-#: usr/lib/live-installer/installer.py:895
+#: usr/lib/live-installer/installer.py:903
 msgid "Localizing packages"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:393
-#: usr/lib/live-installer/installer.py:898
+#: usr/lib/live-installer/installer.py:906
 msgid "Installing language support..."
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:396
-#: usr/lib/live-installer/installer.py:933
+#: usr/lib/live-installer/installer.py:941
 msgid "Setting keyboard options"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:399
-#: usr/lib/live-installer/installer.py:1006
+#: usr/lib/live-installer/installer.py:1014
 msgid "Cleaning APT"
 msgstr ""
 
@@ -80,7 +80,7 @@ msgid "Cleaning OEM configuration"
 msgstr ""
 
 #: usr/lib/live-installer/installer.py:415
-#: usr/lib/live-installer/installer.py:1043 usr/lib/live-installer/main.py:1573
+#: usr/lib/live-installer/installer.py:1051 usr/lib/live-installer/main.py:1573
 msgid "Installation finished"
 msgstr ""
 
@@ -102,24 +102,36 @@ msgstr ""
 msgid "Copying files..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:524
+#: usr/lib/live-installer/installer.py:525
+msgid "The system files could not be copied to the disk."
+msgstr ""
+
+#: usr/lib/live-installer/installer.py:527
+msgid "The partition is probably too small."
+msgstr ""
+
+#: usr/lib/live-installer/installer.py:528
+msgid "The installation will stop."
+msgstr ""
+
+#: usr/lib/live-installer/installer.py:532
 msgid "Entering the system..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:579
+#: usr/lib/live-installer/installer.py:587
 msgid "Removing live configuration (packages)"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:608
+#: usr/lib/live-installer/installer.py:616
 msgid "Writing filesystem mount information to /etc/fstab"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:632
+#: usr/lib/live-installer/installer.py:640
 #, python-format
 msgid "Creating partitions on %s"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:653
+#: usr/lib/live-installer/installer.py:661
 #: usr/lib/live-installer/partitioning.py:644
 #, python-format
 msgid ""
@@ -127,48 +139,48 @@ msgid ""
 "the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:703
+#: usr/lib/live-installer/installer.py:711
 msgid "Formatting partitions..."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:710
+#: usr/lib/live-installer/installer.py:718
 #, python-format
 msgid ""
 "The partition %s could not be mounted. The installation will stop. Restart "
 "the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:714
+#: usr/lib/live-installer/installer.py:722
 #, python-format
 msgid ""
 "The @ subvolume of %s could not be deleted. The installation will stop. "
 "Restart the computer and try again."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:742
+#: usr/lib/live-installer/installer.py:750
 #, python-format
 msgid "Mounting %(partition)s on %(mountpoint)s"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:904
+#: usr/lib/live-installer/installer.py:912
 msgid "Installing drivers"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:964
+#: usr/lib/live-installer/installer.py:972
 msgid "Installing bootloader"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:977
+#: usr/lib/live-installer/installer.py:985
 msgid ""
 "WARNING: The grub bootloader was not configured properly! You need to "
 "configure it manually."
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:1052
+#: usr/lib/live-installer/installer.py:1060
 msgid "Configuring bootloader"
 msgstr ""
 
-#: usr/lib/live-installer/installer.py:1061
+#: usr/lib/live-installer/installer.py:1069
 msgid "Checking bootloader"
 msgstr ""
 
