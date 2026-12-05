@@ -603,7 +603,7 @@ class InstallerWindow:
             if check_lower and re.search(HAS_LOWER_REGEX, value):
                 error = _("This field must be lower case.")
                 break
-            if check_hyphens and value[0] in ("-", ".") or value[-1] in ("-", "."):
+            if check_hyphens and (value[0] in ("-", ".") or value[-1] in ("-", ".")):
                 error = _("This field cannot start or end with a hyphen or period.")
                 break
             if len_range:
