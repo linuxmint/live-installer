@@ -589,18 +589,18 @@ def full_disk_format(device, create_boot=False):
         raise Exception(_("The partition table couldn't be written for %s. Restart the computer and try again.") % device.path)
 
     mkpart = (
-        # (condition, mount_as, format_as, mkfs command, size_mb)
+        # (condition, mount_as, format_as, mkfs command, size_mib)
         # BIOS boot partition: GRUB keeps its core image in it, as a GPT disk has no room for it after the MBR
         (not installer.setup.gptonefi, None, None, None, 1),
-        # EFI System Partition, 538 MB (513 MiB) as in Ubuntu. BIOS computers have one too, in case the disk is moved to a UEFI one
-        (True, EFI_MOUNT_POINT, 'vfat', 'mkfs.vfat {} -F 32 ', 538),
+        # EFI System Partition, 513 MiB as in Ubuntu. BIOS computers have one too, in case the disk is moved to a UEFI one
+        (True, EFI_MOUNT_POINT, 'vfat', 'mkfs.vfat {} -F 32 ', 513),
         # boot
         (create_boot, '/boot', 'ext4', 'mkfs.ext4 -F {}', 2048),
         # root
         (True, '/', 'ext4', 'mkfs.ext4 -F {}', 0),
     )
     run_parted = lambda cmd: os.system('parted --script --align optimal {} {} ; sync'.format(device.path, cmd))
-    start_mb = 2
+    start_mib = 1
     partition_number = 0
     partition_prefix = get_device_naming_scheme_prefix(device.path)
     for partition in mkpart:
@@ -609,9 +609,9 @@ def full_disk_format(device, create_boot=False):
             if partition[1] == EFI_MOUNT_POINT:
                 esp_number = partition_number
             mkfs = partition[3]
-            size_mb = partition[4]
-            end = '{}MB'.format(start_mb + size_mb) if size_mb else '100%'
-            mkpart_cmd = 'mkpart primary {}MB {}'.format(start_mb, end)
+            size_mib = partition[4]
+            end = '{}MiB'.format(start_mib + size_mib) if size_mib else '100%'
+            mkpart_cmd = 'mkpart primary {}MiB {}'.format(start_mib, end)
             print(mkpart_cmd)
             run_parted(mkpart_cmd)
             partition_path = "%s%s%d" % (device.path, partition_prefix, partition_number)
@@ -633,7 +633,7 @@ def full_disk_format(device, create_boot=False):
             if mkfs is None:
                 # The BIOS boot partition has no filesystem
                 run_parted('set %d bios_grub on' % partition_number)
-                start_mb += size_mb + 1
+                start_mib += size_mib
                 continue
             mkfs = mkfs.format(partition_path)
             print(mkfs)
@@ -642,7 +642,7 @@ def full_disk_format(device, create_boot=False):
                 # tolerated, mounting fails silently and the file copy lands
                 # in the live session's tmpfs until it fills up.
                 raise Exception(_("The partition %s could not be formatted. The installation will stop. Restart the computer and try again.") % partition_path)
-            start_mb += size_mb + 1
+            start_mib += size_mib
     run_parted('set %d boot on' % esp_number)
     return ((i[1], i[2]) for i in mkpart if i[0] and i[3])  # the partitions with a filesystem
 
