@@ -609,6 +609,7 @@ class InstallerWindow:
             if len_range:
                 if len(value) < len_range[0]:
                     error = _("The entry is too short.")
+                    break
                 elif len(value) > len_range[1]:
                     error = _("The entry is too long.")
                     break
