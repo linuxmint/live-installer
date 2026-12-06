@@ -1258,6 +1258,7 @@ class InstallerWindow:
         self.builder.get_object("help_label").set_markup("<big><b>%s</b></big>" % help_text)
         self.builder.get_object("help_icon").set_from_icon_name(self.wizard_pages[index].icon, Gtk.IconSize.LARGE_TOOLBAR)
         self.builder.get_object("help_question").set_text(self.wizard_pages[index].question)
+        previous_page = self.builder.get_object("notebook1").get_current_page()
         self.builder.get_object("notebook1").set_current_page(index)
         # TODO: move other page-depended actions from the wizard_cb into here below
         if index == self.PAGE_LANGUAGE:
@@ -1269,7 +1270,7 @@ class InstallerWindow:
         if index in (self.PAGE_TYPE, self.PAGE_ADVANCED):
             self.builder.get_object("revealer_disk_options").set_reveal_child(self.setup.automated)
             self.update_next_button()
-        if index == self.PAGE_ADVANCED:
+        if index == self.PAGE_ADVANCED and previous_page != self.PAGE_OVERVIEW:
             self.update_swapfile_options()
         if index == self.PAGE_CUSTOMWARNING:
             self.setup.skip_mount = True
