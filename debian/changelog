@@ -1,3 +1,9 @@
+live-installer (2026.12.06.1) adrien; urgency=medium
+
+  * Fix unicode errors when reading process output
+
+ -- Clement Lefebvre <root@linuxmint.com>  Sun, 06 Dec 2026 20:01:18 +0000
+
 live-installer (2026.12.06) adrien; urgency=medium
 
   * Add missing break clause in error checks
