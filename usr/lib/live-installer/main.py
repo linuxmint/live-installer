@@ -915,11 +915,11 @@ class InstallerWindow:
                 best = (lang, locale)
 
         # Sort by language
-        model = Gtk.ListStore(str, str, str)  # name, language code, English name to sort by
+        model = Gtk.ListStore(str, str, str)  # name, language code, name to sort by
         model.set_sort_column_id(2, Gtk.SortType.ASCENDING)
         selected = None
         for lang, (name, native_name) in language_names.items():
-            iterator = model.append((native_name, lang, name))
+            iterator = model.append((native_name, lang, native_name.casefold()))
             if best and lang == best[0]:
                 selected = iterator
         # Set the model and pre-select the language (and, through it, the location) from the IP
