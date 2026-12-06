@@ -15,6 +15,15 @@ gettext.install("live-installer", "/usr/share/locale")
 # Name of the encrypted root device (/dev/mapper/cryptroot)
 LUKS_NAME = "cryptroot"
 
+def get_process_output(command):
+    ''' Output of a shell command, stderr included. Bytes that are not valid UTF-8 are replaced, and "" is returned if the command cannot be run '''
+    try:
+        result = subprocess.run(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        return result.stdout.decode("utf-8", errors="replace").rstrip("\n")
+    except Exception as detail:
+        print("Could not run %s: %s" % (command, detail))
+        return ""
+
 class InstallerEngine:
     ''' This is central to the live installer '''
 
@@ -424,12 +433,12 @@ class InstallerEngine:
             "exists" if os.path.exists("/sys/firmware/efi") else "missing",
             "exists" if os.path.exists("/proc/efi") else "missing"))
         print("     efivars mounted: %s" % os.path.isdir("/sys/firmware/efi/efivars"))
-        print("     Kernel: %s" % subprocess.getoutput("uname -r"))
-        print("     Kernel command line: %s" % subprocess.getoutput("cat /proc/cmdline"))
-        print("     Virtualization: %s" % subprocess.getoutput("systemd-detect-virt 2>&1"))
-        print(subprocess.getoutput("lsblk -o NAME,SIZE,TYPE,FSTYPE,PTTYPE,PARTTYPENAME,MOUNTPOINTS 2>&1"))
+        print("     Kernel: %s" % get_process_output("uname -r"))
+        print("     Kernel command line: %s" % get_process_output("cat /proc/cmdline"))
+        print("     Virtualization: %s" % get_process_output("systemd-detect-virt"))
+        print(get_process_output("lsblk -o NAME,SIZE,TYPE,FSTYPE,PTTYPE,PARTTYPENAME,MOUNTPOINTS"))
         if firmware_entries:
-            print(subprocess.getoutput("efibootmgr -v 2>&1"))
+            print(get_process_output("efibootmgr -v"))
 
     def start_installation(self):
 
@@ -814,7 +823,7 @@ class InstallerEngine:
 
     def get_blkid(self, path):
         uuid = path # If we can't find the UUID we use the path
-        blkid = subprocess.getoutput('blkid').split('\n')
+        blkid = get_process_output('blkid').split('\n')
         for blkid_line in blkid:
             blkid_elements = blkid_line.split(':')
             if blkid_elements[0] == path:
@@ -1060,7 +1069,7 @@ class InstallerEngine:
         self.update_progress(85, True, False, _("Configuring bootloader"))
         print(" --> Running grub-mkconfig")
         self.do_run_in_chroot("grub-mkconfig -o /boot/grub/grub.cfg")
-        grub_output = subprocess.getoutput("chroot /target/ /bin/sh -c \"grub-mkconfig -o /boot/grub/grub.cfg\"")
+        grub_output = get_process_output("chroot /target/ /bin/sh -c \"grub-mkconfig -o /boot/grub/grub.cfg\"")
         grubfh = open("/var/log/live-installer-grub-output.log", "w")
         grubfh.writelines(grub_output)
         grubfh.close()
@@ -1072,7 +1081,7 @@ class InstallerEngine:
         found_entry = False
         if os.path.exists("/target/boot/grub/grub.cfg"):
             self.do_run_in_chroot(self.grub_adjustment_script)
-            grubfh = open("/target/boot/grub/grub.cfg", "r")
+            grubfh = open("/target/boot/grub/grub.cfg", "r", errors="replace")
             for line in grubfh:
                 line = line.rstrip("\r\n")
                 if ("menuentry" in line and ("class linuxmint" in line or "Linux Mint" in line or "LMDE" in line)):
