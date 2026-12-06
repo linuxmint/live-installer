@@ -1,3 +1,14 @@
+live-installer (2026.12.06.2) adrien; urgency=medium
+
+  [ Michael Webster ]
+  * installer: Save the initial package status
+
+  [ Clement Lefebvre ]
+  * test: Set LANG and LC_CTYPE like in the live-session
+  * language: Sort languages by native names (case-insensitive)
+
+ -- Clement Lefebvre <root@linuxmint.com>  Sun, 06 Dec 2026 20:58:05 +0000
+
 live-installer (2026.12.06.1) adrien; urgency=medium
 
   * Fix unicode errors when reading process output
