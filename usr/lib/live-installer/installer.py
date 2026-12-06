@@ -1,4 +1,5 @@
 from glob import glob
+import gzip
 import os
 import re
 import shutil
@@ -161,6 +162,17 @@ class InstallerEngine:
                     shutil.chown(target, group="adm")
         except Exception as e:
             print("Failed to copy the logs: %s" % e)
+
+    def write_initial_status(self):
+        # Used by mintinstall and mintbackup to tell the packages installed afterwards
+        print(" --> Saving the initial package status")
+        try:
+            os.makedirs("/target/var/log/installer", exist_ok=True)
+            with open("/target/var/lib/dpkg/status", "rb") as status:
+                with gzip.open("/target/var/log/installer/initial-status.gz", "wb") as status_gz:
+                    shutil.copyfileobj(status, status_gz)
+        except Exception as e:
+            print("Failed to save the initial package status: %s" % e)
 
     def write_choices(self, name):
         print(" --> Writing the installation choices")
@@ -418,6 +430,7 @@ class InstallerEngine:
         os.system("apt-get remove --purge --yes --force-yes %s" % " ".join(live_packages))
         os.system("rm -f /oem/live-packages.list")
         self.write_choices("choices-oem-config.log")
+        self.write_initial_status()
         os.system("rm -f /target")
         os.system("touch /oem/done.flag") # Leave a flag for mintsystem to clean up the OEM user account
 
@@ -1025,6 +1038,7 @@ class InstallerEngine:
 
         self.log_boot_environment("after installation", firmware_entries=True)
         self.write_choices("choices.log")
+        self.write_initial_status()
         self.copy_logs()
 
         # now unmount it
