@@ -67,7 +67,11 @@ class InstallerEngine:
         if self.setup.oem_mode:
             # Use a different UID for internal oem user, so that the final user can use FIRST_UID (1000).
             options += ["--firstuid", "2000"]
-        self.do_run_in_chroot('adduser --disabled-password {options} --gecos "{real_name}" {username}'.format(options=" ".join(options), real_name=self.setup.real_name.replace('"', r'\"'), username=self.setup.username))
+        adduser_command = ["chroot", "/target/", "adduser", "--disabled-password"]
+        adduser_command += options
+        adduser_command += ["--gecos", self.setup.real_name, self.setup.username]
+        print(adduser_command)
+        subprocess.run(adduser_command)
         for group in 'adm audio bluetooth cdrom dialout dip fax floppy fuse lpadmin netdev plugdev powerdev sambashare scanner sudo tape users vboxusers video'.split():
             self.do_run_in_chroot("adduser {user} {group}".format(user=self.setup.username, group=group))
 
