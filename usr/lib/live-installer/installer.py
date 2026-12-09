@@ -1007,6 +1007,10 @@ class InstallerEngine:
                 self.do_run_in_chroot("grub-install --force --target=x86_64-efi %s" % self.setup.grub_device)
             else:
                 self.do_run_in_chroot("grub-install --force %s" % self.setup.grub_device)
+                if os.path.ismount("/target/boot/efi"):
+                    # BIOS mode with an ESP, also install the EFI grub so the disk can boot in either mode
+                    print(" --> Running grub-install for EFI")
+                    self.do_run_in_chroot("grub-install --force --target=x86_64-efi %s" % self.setup.grub_device)
             # Remove memtest86+ package (it provides multiple memtest unwanted grub entries)
             self.do_run_in_chroot("apt-get remove --purge --yes --force-yes memtest86+")
             #fix not add windows grub entry
