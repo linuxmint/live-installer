@@ -1,3 +1,16 @@
+live-installer (2026.12.09) adrien; urgency=medium
+
+  * grub: move pkg installations to finish_installation step
+  * grub: simplify code
+  * grub: update pkg installation logic
+  * grub: Pass the target explicitly to grub-install in EFI mode
+  * grub: BIOS+ESP, also install EFI grub so the PC can boot in either mode
+  * grub: Detect failures when calling grub-install
+  * grub: Set the device with debconf
+  * l10n: Update POT
+
+ -- Clement Lefebvre <root@linuxmint.com>  Wed, 09 Dec 2026 11:06:39 +0000
+
 live-installer (2026.12.06.2) adrien; urgency=medium
 
   [ Michael Webster ]
