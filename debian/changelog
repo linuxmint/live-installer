@@ -1,3 +1,11 @@
+live-installer (2026.12.09.1) adrien; urgency=medium
+
+  * full_disk_format: Don't name the partitions "primary"
+  * grub: Don't purge grub-pc
+  * grub: BIOS+MBR -> ensure there's an active partition
+
+ -- Clement Lefebvre <root@linuxmint.com>  Wed, 09 Dec 2026 13:54:21 +0000
+
 live-installer (2026.12.09) adrien; urgency=medium
 
   * grub: move pkg installations to finish_installation step
