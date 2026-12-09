@@ -1002,15 +1002,17 @@ class InstallerEngine:
                     # grub-pc is already in the ISO, so there's nothing to do.
                     pass
 
-            print(" --> Running grub-install")
+            grub_install_commands = []
             if self.setup.gptonefi:
-                self.do_run_in_chroot("grub-install --force --target=x86_64-efi %s" % self.setup.grub_device)
+                grub_install_commands.append("grub-install --force --target=x86_64-efi %s" % self.setup.grub_device)
             else:
-                self.do_run_in_chroot("grub-install --force %s" % self.setup.grub_device)
+                grub_install_commands.append("grub-install --force %s" % self.setup.grub_device)
                 if os.path.ismount("/target/boot/efi"):
                     # BIOS mode with an ESP, also install the EFI grub so the disk can boot in either mode
-                    print(" --> Running grub-install for EFI")
-                    self.do_run_in_chroot("grub-install --force --target=x86_64-efi %s" % self.setup.grub_device)
+                    grub_install_commands.append("grub-install --force --target=x86_64-efi %s" % self.setup.grub_device)
+            for command in grub_install_commands:
+                if self.do_run_in_chroot(command) != 0:
+                    self.set_critical_error(message=_("WARNING: The grub bootloader was not installed properly! The installed system may not boot."))
             # Remove memtest86+ package (it provides multiple memtest unwanted grub entries)
             self.do_run_in_chroot("apt-get remove --purge --yes --force-yes memtest86+")
             #fix not add windows grub entry
