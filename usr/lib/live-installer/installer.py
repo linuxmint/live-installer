@@ -1013,6 +1013,16 @@ class InstallerEngine:
             for command in grub_install_commands:
                 if self.do_run_in_chroot(command) != 0:
                     self.set_critical_error(message=_("WARNING: The grub bootloader was not installed properly! The installed system may not boot."))
+            if not self.setup.gptonefi:
+                # Set the grub device in debconf
+                grub_device_id = self.setup.grub_device
+                for link in sorted(glob("/dev/disk/by-id/*")):
+                    if os.path.realpath(link) == os.path.realpath(self.setup.grub_device):
+                        grub_device_id = link
+                        break
+                self.do_run_in_chroot("echo 'grub-pc grub-pc/install_devices multiselect %s' | debconf-set-selections" % grub_device_id)
+                self.do_run_in_chroot("echo 'grub-pc grub-pc/install_devices_empty boolean false' | debconf-set-selections")
+                self.do_run_in_chroot("echo 'grub-pc grub-pc/install_devices_empty seen false' | debconf-set-selections")
             # Remove memtest86+ package (it provides multiple memtest unwanted grub entries)
             self.do_run_in_chroot("apt-get remove --purge --yes --force-yes memtest86+")
             #fix not add windows grub entry
