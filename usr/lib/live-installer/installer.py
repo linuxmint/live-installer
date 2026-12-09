@@ -974,13 +974,6 @@ class InstallerEngine:
                 print(" --> Installing signed boot loader")
                 os.system("mkdir -p /target/debs")
                 pkgs_to_install = ["grub-efi-amd64-bin", "grub-efi-amd64-unsigned", "grub-efi-amd64-signed", "shim-signed"]
-                pkgs_to_purge = []
-                if self.setup.gptonefi:
-                    # EFI mode, switch to grub-efi-amd64 and purge grub-pc (they conflict with each other)
-                    pkgs_to_install.append("grub-efi-amd64")
-                    pkgs_to_purge = ["grub-pc", "grub-pc-bin", "grub-gfxpayload-lists"]
-                if len(pkgs_to_purge) > 0:
-                    self.do_run_in_chroot("DEBIAN_FRONTEND=noninteractive apt-get remove --purge --yes %s" % " ".join(pkgs_to_purge))
                 for pkg in pkgs_to_install:
                     matches = glob(f"{self.pool}/main/**/{pkg}_*.deb", recursive=True)
                     if not matches:
