@@ -611,7 +611,12 @@ def full_disk_format(device, create_boot=False):
             mkfs = partition[3]
             size_mib = partition[4]
             end = '{}MiB'.format(start_mib + size_mib) if size_mib else '100%'
-            mkpart_cmd = 'mkpart primary {}MiB {}'.format(start_mib, end)
+            if partition[1] == EFI_MOUNT_POINT:
+                part_name = "EFI System Partition"
+            else:
+                part_name = ""
+            # parted reads the quotes itself, so they must get through the shell: it would strip an empty name and split one with spaces
+            mkpart_cmd = f"mkpart \"'{part_name}'\" {start_mib}MiB {end}"
             print(mkpart_cmd)
             run_parted(mkpart_cmd)
             partition_path = "%s%s%d" % (device.path, partition_prefix, partition_number)
