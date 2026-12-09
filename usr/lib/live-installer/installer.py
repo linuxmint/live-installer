@@ -1007,6 +1007,35 @@ class InstallerEngine:
                 if self.do_run_in_chroot(command) != 0:
                     self.set_critical_error(message=_("WARNING: The grub bootloader was not installed properly! The installed system may not boot."))
             if not self.setup.gptonefi:
+                # Special case for BIOS mode with MBR partition table -> ensure a partition is marked as active for booting
+                try:
+                    disk = parted.newDisk(parted.getDevice(self.setup.grub_device))
+                    if disk.type == "msdos":
+                        already_active = False
+                        for partition in disk.partitions:
+                            if partition.getFlag(parted.PARTITION_BOOT):
+                                already_active = True
+                                break
+                        if not already_active:
+                            # Prefer the partition holding /boot (or /), if it is on this disk and primary
+                            if os.path.ismount("/target/boot"):
+                                boot_mountpoint = "/target/boot"
+                            else:
+                                boot_mountpoint = "/target"
+                            boot_path = subprocess.getoutput("findmnt -n -o SOURCE %s" % boot_mountpoint).split("[")[0]
+                            active_partition = disk.getPartitionByPath(boot_path)
+                            if active_partition is None or active_partition.type != parted.PARTITION_NORMAL:
+                                # Otherwise the first primary partition
+                                active_partition = None
+                                for partition in disk.partitions:
+                                    if partition.type == parted.PARTITION_NORMAL:
+                                        active_partition = partition
+                                        break
+                            if active_partition is not None:
+                                print(" --> Setting the boot flag on %s" % active_partition.path)
+                                os.system("parted -s %s set %d boot on" % (self.setup.grub_device, active_partition.number))
+                except Exception as detail:
+                    print("Could not set the active partition on %s: %s" % (self.setup.grub_device, detail))
                 # Set the grub device in debconf
                 grub_device_id = self.setup.grub_device
                 for link in sorted(glob("/dev/disk/by-id/*")):
