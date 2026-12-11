@@ -267,7 +267,11 @@ class InstallerEngine:
                         else:
                             names.append(package + "zh-hant")
                     for name in names:
-                        packages.append((name.replace("LANG", language).replace("COUNTRY", country), dependency))
+                        name = name.replace("LANG", language).replace("COUNTRY", country)
+                        if name in ("hunspell-de-de", "hunspell-de-at", "hunspell-de-ch"):
+                            # hunspell-de-xx-frami is preferred instead, and conflicts with it
+                            continue
+                        packages.append((name, dependency))
         except OSError as e:
             print("Could not read the mintlocale language packs: %s" % e)
         return packages
