@@ -1,3 +1,9 @@
+live-installer (2026.12.14.1) adrien; urgency=medium
+
+  * Update slideshow
+
+ -- Clement Lefebvre <root@linuxmint.com>  Mon, 14 Dec 2026 13:30:31 +0000
+
 live-installer (2026.12.14) adrien; urgency=medium
 
   * l10n: Update translations
